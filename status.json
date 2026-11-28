@@ -1,6 +1,7 @@
 {
   "updated": "2026-11-29 06:30 MYT",
   "running": [
+    "review_curation",
     "social_post"
   ],
   "jobs": {
@@ -13,7 +14,7 @@
       "last": "2026-10-25 06:05 MYT"
     },
     "review_curation": {
-      "state": "idle",
+      "state": "running",
       "last": "2026-11-22 06:42 MYT"
     },
     "seo_outcome": {
