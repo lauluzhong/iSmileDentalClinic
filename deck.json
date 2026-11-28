@@ -1,39 +1,39 @@
 {
- "generated_myt": "2026-11-29 04:30",
- "generated_at": "2026-11-29T04:30:21+08:00",
+ "generated_myt": "2026-11-29 05:00",
+ "generated_at": "2026-11-29T05:00:14+08:00",
  "vps": {
   "hostname": "vmi3374460",
-  "uptime_days": 41.1,
+  "uptime_days": 41.2,
   "nproc": 4,
   "load": [
-   1.98,
-   0.7,
-   0.66
+   0.92,
+   1.0,
+   1.27
   ],
-  "cpu_pct": 49.5,
-  "cpu_pct_sample": 93.3,
+  "cpu_pct": 23.0,
+  "cpu_pct_sample": 2.4,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 3933,
-   "avail_mb": 4007,
-   "pct": 49.5,
+   "used_mb": 3675,
+   "avail_mb": 4266,
+   "pct": 46.3,
    "swap_total_mb": 2047,
-   "swap_used_mb": 1376
+   "swap_used_mb": 224
   },
   "disk": {
    "total_gb": 154.9,
-   "used_gb": 54.4,
-   "pct": 35.1
+   "used_gb": 54.9,
+   "pct": 35.4
   },
-  "gateway_ok": false,
+  "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 1996236,
+    "age_s": 1998026,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 1742264,
+    "age_s": 1744053,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-11-29 04:30 MYT"
+   "status_updated": "2026-11-29 05:00 MYT"
   },
   "last_clinic_push": "2026-11-28"
  },
