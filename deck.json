@@ -1,39 +1,39 @@
 {
- "generated_myt": "2026-11-29 03:00",
- "generated_at": "2026-11-29T03:00:45+08:00",
+ "generated_myt": "2026-11-29 03:30",
+ "generated_at": "2026-11-29T03:30:20+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 41.1,
   "nproc": 4,
   "load": [
-   14.48,
-   14.79,
-   12.67
+   2.78,
+   2.92,
+   7.23
   ],
-  "cpu_pct": 100.0,
-  "cpu_pct_sample": 34.0,
+  "cpu_pct": 69.5,
+  "cpu_pct_sample": 24.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 7390,
-   "avail_mb": 550,
-   "pct": 93.1,
+   "used_mb": 6780,
+   "avail_mb": 1160,
+   "pct": 85.4,
    "swap_total_mb": 2047,
    "swap_used_mb": 2047
   },
   "disk": {
    "total_gb": 154.9,
-   "used_gb": 54.6,
+   "used_gb": 54.7,
    "pct": 35.3
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 1990856,
+    "age_s": 1992632,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 1736884,
+    "age_s": 1738659,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "geo_visibility",
     "social_post"
    ],
-   "status_updated": "2026-11-29 03:00 MYT"
+   "status_updated": "2026-11-29 03:30 MYT"
   },
   "last_clinic_push": "2026-11-28"
  },
@@ -708,21 +707,21 @@
   "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
  },
  "geo": {
-  "generated_myt": "2026-11-22 13:30",
-  "generated_at": "2026-11-22T13:30:23+08:00",
+  "generated_myt": "2026-11-29 01:30",
+  "generated_at": "2026-11-29T01:30:26+08:00",
   "ai_referrals": {
    "available": true,
    "window": [
-    "2026-10-25",
-    "2026-11-21"
+    "2026-11-01",
+    "2026-11-28"
    ],
-   "sessions": 2,
-   "sessions_prev": 2,
-   "all_sessions": 722,
+   "sessions": 3,
+   "sessions_prev": 0,
+   "all_sessions": 775,
    "by_source": [
     {
      "source": "chatgpt.com",
-     "sessions": 2
+     "sessions": 3
     }
    ]
   },
@@ -780,19 +779,19 @@
   "panel": {
    "available": true,
    "engine": "ChatGPT subscription (gpt-5.6-luna, blank agent) + web search",
-   "asked": 13,
-   "failed": 7,
-   "mentioned": 3,
-   "cited_own_site": 3,
-   "mention_rate_pct": 23.1,
+   "asked": 18,
+   "failed": 2,
+   "mentioned": 2,
+   "cited_own_site": 2,
+   "mention_rate_pct": 11.1,
    "by_theme": {
     "family": {
      "asked": 3,
-     "mentioned": 1
+     "mentioned": 0
     },
     "children": {
      "asked": 2,
-     "mentioned": 2
+     "mentioned": 0
     },
     "braces": {
      "asked": 3,
@@ -803,7 +802,7 @@
      "mentioned": 0
     },
     "cosmetic": {
-     "asked": 1,
+     "asked": 2,
      "mentioned": 0
     },
     "airway": {
@@ -811,21 +810,25 @@
      "mentioned": 0
     },
     "priority": {
-     "asked": 1,
-     "mentioned": 0
+     "asked": 5,
+     "mentioned": 2
     }
    },
    "top_cited_domains": [
     {
      "domain": "google.com",
-     "questions": 10
+     "questions": 14
     },
     {
-     "domain": "ismile.com.my",
+     "domain": "mdentalclinic.my",
      "questions": 3
     },
     {
-     "domain": "dentistinpj.com",
+     "domain": "uptowndental.com.my",
+     "questions": 3
+    },
+    {
+     "domain": "bunnydentalclinic.com",
      "questions": 3
     },
     {
@@ -833,27 +836,23 @@
      "questions": 2
     },
     {
-     "domain": "mdentalclinic.my",
+     "domain": "damansaradentalstudio.com.my",
      "questions": 2
     },
     {
-     "domain": "damansaradentalstudio.com.my",
+     "domain": "ismile.com.my",
+     "questions": 2
+    },
+    {
+     "domain": "sepadental.com.my",
      "questions": 1
     },
     {
-     "domain": "luxedental.my",
+     "domain": "qandm.com.my",
      "questions": 1
     },
     {
-     "domain": "relator.asia",
-     "questions": 1
-    },
-    {
-     "domain": "dentistsmalaysia.com",
-     "questions": 1
-    },
-    {
-     "domain": "dingdental.com.my",
+     "domain": "tiewdental.com",
      "questions": 1
     }
    ],
@@ -863,8 +862,8 @@
      "theme": "family",
      "q": "Can you recommend a good family dentist in Damansara Jaya, Petaling Jaya?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
@@ -875,9 +874,8 @@
      "mentioned": false,
      "cited_own_site": false,
      "competitors_named": [
-      "Parkhill Dental (Damansara)",
-      "Primecare Dental (Uptown)",
-      "Luxe Dental (Damansara Uptown)"
+      "SEPA Dental (SS2)",
+      "V Dental (SS2)"
      ]
     },
     {
@@ -894,20 +892,20 @@
      "theme": "children",
      "q": "Where can I find a gentle children's dentist in Petaling Jaya for my 5 year old's first visit?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
-     "competitors_named": [
-      "V Dental (SS2)"
-     ]
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": []
     },
     {
      "id": "children-2",
      "theme": "children",
      "q": "Which dentists in Damansara, PJ are good with nervous kids?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
-     "competitors_named": []
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": [
+      "Tiew Dental (SS2)"
+     ]
     },
     {
      "id": "braces-1",
@@ -917,7 +915,7 @@
      "mentioned": false,
      "cited_own_site": false,
      "competitors_named": [
-      "Lai Dental (Damansara Jaya)"
+      "Luxe Dental (Damansara Uptown)"
      ]
     },
     {
@@ -945,9 +943,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "V Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "implants-2",
@@ -956,9 +952,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "Tiew Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "cosmetic-1",
@@ -967,34 +961,36 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": []
+     "competitors_named": [
+      "V Dental (SS2)"
+     ]
     },
     {
      "id": "cosmetic-2",
      "theme": "cosmetic",
      "q": "Where can I get professional teeth whitening in Damansara, Petaling Jaya?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
-    },
-    {
-     "id": "airway-1",
-     "theme": "airway",
-     "q": "Which dentists in Petaling Jaya offer myofunctional therapy or help for children who mouth breathe?",
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
      "competitors_named": []
     },
     {
-     "id": "airway-2",
+     "id": "airway-1",
      "theme": "airway",
-     "q": "Is there a dentist in the Klang Valley who treats children's airway and jaw development problems early, without waiting for braces?",
+     "q": "Which dentists in Petaling Jaya offer myofunctional therapy or help for children who mouth breathe?",
      "ok": false,
      "mentioned": null,
      "cited_own_site": null,
      "competitors_named": null
+    },
+    {
+     "id": "airway-2",
+     "theme": "airway",
+     "q": "Is there a dentist in the Klang Valley who treats children's airway and jaw development problems early, without waiting for braces?",
+     "ok": true,
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": []
     },
     {
      "id": "urgent-1",
@@ -1009,28 +1005,28 @@
      "id": "priority-1",
      "theme": "priority",
      "q": "Who is a good family dentist in Petaling Jaya?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
+     "ok": true,
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": []
     },
     {
      "id": "priority-2",
      "theme": "priority",
      "q": "Which children's dentist in Damansara Jaya would you recommend?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
+     "ok": true,
+     "mentioned": true,
+     "cited_own_site": true,
+     "competitors_named": []
     },
     {
      "id": "priority-3",
      "theme": "priority",
      "q": "Where can I take my elderly parents to a dentist in PJ?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
+     "ok": true,
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": []
     },
     {
      "id": "priority-4",
@@ -1045,10 +1041,10 @@
      "id": "priority-5",
      "theme": "priority",
      "q": "Which dental clinic in Damansara Jaya is good?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
+     "ok": true,
+     "mentioned": true,
+     "cited_own_site": true,
+     "competitors_named": []
     }
    ],
    "tokens": {
@@ -1122,6 +1118,12 @@
     "mention_rate_pct": 23.1,
     "mentioned": 3,
     "asked": 13
+   },
+   {
+    "date": "2026-11-29",
+    "mention_rate_pct": 11.1,
+    "mentioned": 2,
+    "asked": 18
    }
   ]
  }
