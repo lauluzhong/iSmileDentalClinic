@@ -1,5 +1,5 @@
 {
- "generated_myt": "2026-11-29T18:37:24+08:00",
+ "generated_myt": "2026-11-29T19:37:11+08:00",
  "as_of": "2026-11-29",
  "dedupe": "one person counts once per month per stage. Lead = social/web lead, or a recall/blast recipient who CLICKED (replies not tracked yet). Front desk = carded social/web leads + BTL clickers (on the follow-up list). Booked = a lead who booked within 90 days, credited to that lead's source AND to the month of the lead (cohort), one patient once; btl sent = messages, clicked = unique people who clicked = BTL leads; booked after, not because of. btl.*.booked_after_send = booked after a send with no click (outside the funnel). btl sent/clicked = e10 messages (same source as recall.json). recall.json value.mtd differs on purpose: it counts only matured cohorts (90 days) with production, so a fresh booking shows here first and there later",
  "months": {
@@ -16,9 +16,9 @@
      "replied": null,
      "leads": 12,
      "booked_after_send": 7,
-     "booked_household": 88,
+     "booked_household": 87,
      "booked_household_30d": 7,
-     "came_in": 45
+     "came_in": 43
     },
     "blast": {
      "sent": 0,
@@ -172,9 +172,9 @@
      "replied": null,
      "leads": 40,
      "booked_after_send": 67,
-     "booked_household": 303,
-     "booked_household_30d": 29,
-     "came_in": 157
+     "booked_household": 301,
+     "booked_household_30d": 28,
+     "came_in": 154
     },
     "blast": {
      "sent": 0,
@@ -250,9 +250,9 @@
      "replied": null,
      "leads": 19,
      "booked_after_send": 78,
-     "booked_household": 173,
+     "booked_household": 171,
      "booked_household_30d": 29,
-     "came_in": 103
+     "came_in": 97
     },
     "blast": {
      "sent": 0,
@@ -329,7 +329,7 @@
      "leads": 32,
      "booked_after_send": 75,
      "booked_household": 135,
-     "booked_household_30d": 24,
+     "booked_household_30d": 23,
      "came_in": 74
     },
     "blast": {
@@ -484,8 +484,8 @@
      "replied": null,
      "leads": 24,
      "booked_after_send": 68,
-     "booked_household": 92,
-     "booked_household_30d": 73,
+     "booked_household": 93,
+     "booked_household_30d": 74,
      "came_in": 63
     },
     "blast": {
