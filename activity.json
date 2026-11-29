@@ -3,6 +3,13 @@
   "entries": [
     {
       "ts": "2026-11-29 18:00 MYT",
+      "agent": "edith",
+      "job": "weekly_digest",
+      "event": "started",
+      "result": ""
+    },
+    {
+      "ts": "2026-11-29 18:00 MYT",
       "agent": "analytics",
       "job": "social_post",
       "event": "started",
@@ -1393,13 +1400,6 @@
       "job": "social_post",
       "event": "started",
       "result": ""
-    },
-    {
-      "ts": "2026-11-29 03:22 MYT",
-      "agent": "analytics",
-      "job": "geo_visibility",
-      "event": "finished",
-      "result": "ok"
     }
   ]
 }
