@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-11-30 23:30",
- "generated_at": "2026-11-30T23:30:22+08:00",
+ "generated_myt": "2026-12-01 00:00",
+ "generated_at": "2026-12-01T00:00:18+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 42.9,
   "nproc": 4,
   "load": [
-   0.23,
-   0.17,
-   0.24
+   0.88,
+   0.43,
+   0.3
   ],
-  "cpu_pct": 5.8,
-  "cpu_pct_sample": 3.7,
+  "cpu_pct": 22.0,
+  "cpu_pct_sample": 2.3,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5290,
-   "avail_mb": 2650,
-   "pct": 66.6,
+   "used_mb": 5271,
+   "avail_mb": 2669,
+   "pct": 66.4,
    "swap_total_mb": 2047,
    "swap_used_mb": 708
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2151033,
+    "age_s": 2152829,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 1897061,
+    "age_s": 1898857,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-11-30 23:30 MYT"
+   "status_updated": "2026-12-01 00:00 MYT"
   },
   "last_clinic_push": "2026-11-30"
  },
@@ -58,18 +58,7 @@
   "as_of": "2026-11-30",
   "generated_myt": "2026-11-30 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
-  "mtd": {
-   "production": 296400,
-   "visits": 521,
-   "chair_hours": 370.5,
-   "lab_est": 34054,
-   "locum_est": 69694,
-   "burn_loaded": 59280,
-   "true_margin": 133372,
-   "months": [
-    "2026-11"
-   ]
-  },
+  "mtd": null,
   "ytd": {
    "production": 2585203,
    "visits": 5976,
@@ -234,14 +223,14 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2768027,
+    "revenue": 2795610,
     "direct": {
-     "locum": 854983,
-     "lab": 270018,
-     "materials": 288271,
-     "total": 1413273
+     "locum": 863502,
+     "lab": 272709,
+     "materials": 291140,
+     "total": 1427352
     },
-    "gross_profit": 1354754,
+    "gross_profit": 1368258,
     "fixed": {
      "staff": 490655,
      "director": 339792,
@@ -250,13 +239,13 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 104185,
+    "ebitda": 117689,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -253231,
+    "net_profit": -239727,
     "one_off": {
      "total": 111211,
      "bonus": 39000,
@@ -285,8 +274,8 @@
      "2026-10",
      "2026-11"
     ],
-    "method": "YTD actual + 1.0 remaining months at the last-3-complete-month production run-rate (RM246,235/mo); locum 30.9% and lab 9.8% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
-    "runrate_revenue_month": 246235,
+    "method": "YTD actual + 1.0 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 30.9% and lab 9.8% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
+    "runrate_revenue_month": 273818,
     "remaining_months": 1.0
    },
    "months": [
