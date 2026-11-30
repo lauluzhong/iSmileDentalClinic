@@ -3,6 +3,13 @@
   "entries": [
     {
       "ts": "2026-11-30 10:00 MYT",
+      "agent": "analytics",
+      "job": "deck_stats",
+      "event": "started",
+      "result": ""
+    },
+    {
+      "ts": "2026-11-30 10:00 MYT",
       "agent": "search",
       "job": "search_sprint",
       "event": "started",
@@ -1393,13 +1400,6 @@
       "job": "margin_build",
       "event": "started",
       "result": ""
-    },
-    {
-      "ts": "2026-11-29 19:30 MYT",
-      "agent": "analytics",
-      "job": "deck_stats",
-      "event": "finished",
-      "result": "ok"
     }
   ]
 }
