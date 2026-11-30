@@ -1,24 +1,24 @@
 {
- "generated_myt": "2026-12-01 03:00",
- "generated_at": "2026-12-01T03:00:20+08:00",
+ "generated_myt": "2026-12-01 03:30",
+ "generated_at": "2026-12-01T03:30:23+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 43.1,
   "nproc": 4,
   "load": [
-   1.06,
-   0.99,
-   0.74
+   1.16,
+   0.45,
+   0.47
   ],
-  "cpu_pct": 26.5,
-  "cpu_pct_sample": 2.3,
+  "cpu_pct": 29.0,
+  "cpu_pct_sample": 53.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5279,
-   "avail_mb": 2661,
-   "pct": 66.5,
+   "used_mb": 5344,
+   "avail_mb": 2596,
+   "pct": 67.3,
    "swap_total_mb": 2047,
-   "swap_used_mb": 706
+   "swap_used_mb": 705
   },
   "disk": {
    "total_gb": 154.9,
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2163631,
+    "age_s": 2165434,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 1909659,
+    "age_s": 1911462,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-01 03:00 MYT"
+   "status_updated": "2026-12-01 03:30 MYT"
   },
   "last_clinic_push": "2026-11-30"
  },
@@ -663,37 +663,8 @@
   "checked": "2026-11-30"
  },
  "social": {
-  "available": true,
-  "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2026-11-30",
-  "window_days": 30,
-  "accounts": [
-   {
-    "platform": "linkedin",
-    "username": "iSmile Dental Clinic",
-    "display": "iSmile Dental Clinic",
-    "followers": 47.0,
-    "growth_30d": 29.0,
-    "growth_pct_30d": 161.11,
-    "posts_on_platform": null,
-    "last_updated": "2026-11-30T08:51:44.306000Z",
-    "active": true
-   },
-   {
-    "platform": "facebook",
-    "username": "ismile.com.my",
-    "display": "iSmile Dental",
-    "followers": 1524.0,
-    "growth_30d": -1.0,
-    "growth_pct_30d": -0.07,
-    "posts_on_platform": null,
-    "last_updated": "2026-11-30T08:52:14.900000Z",
-    "active": true
-   }
-  ],
-  "instagram_30d": null,
-  "posts_published_via_zernio": 0,
-  "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
+  "available": false,
+  "note": "Zernio call failed: TimeoutError('The read operation timed out')"
  },
  "geo": {
   "generated_myt": "2026-11-29 01:30",
