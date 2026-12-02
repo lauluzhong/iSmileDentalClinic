@@ -1,9 +1,8 @@
 {
-  "updated": "2026-12-03 07:30 MYT",
+  "updated": "2026-12-03 07:31 MYT",
   "running": [
     "recall_funnel",
-    "deck_stats",
-    "social_post"
+    "deck_stats"
   ],
   "jobs": {
     "gbp_reply": {
@@ -103,8 +102,8 @@
       "last": "2026-11-29 08:18 MYT"
     },
     "social_post": {
-      "state": "running",
-      "last": "2026-12-03 07:15 MYT"
+      "state": "idle",
+      "last": "2026-12-03 07:31 MYT"
     },
     "social_comments": {
       "state": "idle",
