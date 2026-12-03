@@ -95,7 +95,7 @@ const Header = () => {
                 { name: 'Myofunctional Orthodontics', path: '/services/children/myofunctional' },
                 { name: 'Clear Aligners', path: '/services/straighten/clear-aligners' },
                 { name: 'Dental Implants', path: '/services/replace/dental-implants' },
-                { name: 'Crowns & Bridges', path: '/services/protect/root-canal' },
+                { name: 'Wisdom Tooth Removal', path: '/services/protect/wisdom-tooth' },
                 { name: 'Cosmetic Dentistry', path: '/services/enhance/cosmetic-dentistry' },
                 { divider: true },
                 { label: "All Services" },
