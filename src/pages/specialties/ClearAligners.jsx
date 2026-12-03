@@ -15,6 +15,7 @@ const ClearAligners = () => {
 
     return (
         <SpecialtyLayout
+            reviews={["YP Phang", {"author": "Angie Ng", "excerpt": "…detailed in explaining every procedure and solution to my dental (braces) problem."}]}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>

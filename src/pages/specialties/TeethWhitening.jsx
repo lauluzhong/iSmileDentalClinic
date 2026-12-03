@@ -15,6 +15,7 @@ const TeethWhitening = () => {
 
     return (
         <SpecialtyLayout
+            reviews={[{"author": "Max Loh", "excerpt": "…having a brighter smile has definitely helped my confidence when meeting with clients."}]}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>

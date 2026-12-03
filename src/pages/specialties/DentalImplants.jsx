@@ -15,6 +15,7 @@ const DentalImplants = () => {
 
     return (
         <SpecialtyLayout
+            reviews={[{"author": "Christina Phang", "excerpt": "3 implants done in a jiffy and very well done too"}, {"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}]}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>

@@ -15,6 +15,7 @@ const RootCanalTreatment = () => {
 
     return (
         <SpecialtyLayout
+            reviews={[{"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}, "Rosniza Tahir"]}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>

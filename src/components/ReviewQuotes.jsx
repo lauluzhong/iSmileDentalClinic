@@ -2,15 +2,30 @@ import React from 'react';
 import reviewData from '../data/google-reviews.json';
 
 /**
- * Shows 1-3 Google review lines, verbatim from src/data/google-reviews.json
- * (looked up by author, never retyped). Only pass reviews that name no dentist.
- * Testimonial format: quote + attribution, no title line.
+ * Shows 1-3 Google review lines from src/data/google-reviews.json.
+ * Each item is an author name (whole review) or { author, excerpt }.
+ * An excerpt may skip words with "…" (e.g. to leave out a dentist's name,
+ * owner-approved 3 Dec 2026); every fragment between "…" must appear
+ * verbatim in the review text, or the quote is dropped. Never retype.
  */
-export default function ReviewQuotes({ authors = [] }) {
-    const picks = authors
-        .map((a) => reviewData.reviews.find((r) => r.author === a))
+const norm = (s) => s.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
+
+function resolve(item) {
+    const author = typeof item === 'string' ? item : item.author;
+    const r = reviewData.reviews.find((x) => x.author === author);
+    if (!r) return null;
+    if (typeof item === 'string') return { author, text: r.text };
+    const full = norm(r.text);
+    const ok = item.excerpt
+        .split('…')
+        .map((f) => norm(f))
         .filter(Boolean)
-        .slice(0, 3);
+        .every((f) => full.includes(f));
+    return ok ? { author, text: item.excerpt } : null;
+}
+
+export default function ReviewQuotes({ authors = [] }) {
+    const picks = authors.map(resolve).filter(Boolean).slice(0, 3);
     if (!picks.length) return null;
     return (
         <section className="svc-proof" aria-label="Google reviews">
@@ -19,7 +34,7 @@ export default function ReviewQuotes({ authors = [] }) {
                     {picks.map((r) => (
                         <blockquote key={r.author} className="svc-proof-quote">
                             <p>“{r.text}”</p>
-                            <footer>{r.author} · Google review</footer>
+                            <footer>{r.author.split(' ')[0].replace(/^./, (c) => c.toUpperCase())} · Google review</footer>
                         </blockquote>
                     ))}
                 </div>
