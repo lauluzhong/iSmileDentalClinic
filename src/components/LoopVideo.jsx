@@ -4,8 +4,9 @@ import React, { useEffect, useRef, useState } from 'react';
  * Silent looping clip. Muted autoplay with playsInline, paused while
  * off-screen, and only the poster image under reduced motion.
  */
-export default function LoopVideo({ src, poster, label, width = 1280, height = 720 }) {
-    const ref = useRef(null);
+export default function LoopVideo({ src, poster, label, width = 1280, height = 720, videoRef, explainer = false }) {
+    const own = useRef(null);
+    const ref = videoRef || own;
     const [reduced, setReduced] = useState(false);
 
     useEffect(() => {
@@ -33,7 +34,7 @@ export default function LoopVideo({ src, poster, label, width = 1280, height = 7
 
     return (
         <div className="loop-video" style={{ aspectRatio: `${width} / ${height}` }}>
-            {reduced ? (
+            {reduced && !explainer ? (
                 <img src={poster} alt={label} width={width} height={height} loading="lazy" />
             ) : (
                 <video
@@ -41,7 +42,8 @@ export default function LoopVideo({ src, poster, label, width = 1280, height = 7
                     src={src}
                     poster={poster}
                     muted
-                    loop
+                    loop={!explainer}
+                    controls={explainer}
                     playsInline
                     preload="metadata"
                     aria-label={label}
