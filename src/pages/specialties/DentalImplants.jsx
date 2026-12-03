@@ -22,7 +22,8 @@ const DentalImplants = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Implantology"
+            image="/images/service_replace.png"
+            imagePosition="70% 30%"
             title="Dental Implants"
             titleAccent="Implants"
             subline="Dental Implants in Petaling Jaya"

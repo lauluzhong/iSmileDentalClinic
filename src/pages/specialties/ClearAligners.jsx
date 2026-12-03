@@ -22,7 +22,8 @@ const ClearAligners = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Orthodontics"
+            image="/images/invisalign_hand.png"
+            imagePosition="center center"
             title="Clear Aligners"
             titleAccent="Aligners"
             numbers={["600+ people have straightened their teeth with us"]}

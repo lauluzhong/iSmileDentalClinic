@@ -22,7 +22,8 @@ const CosmeticDentistry = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Smile Design"
+            image="/images/veneers_hero_1765825257935.png"
+            imagePosition="center 30%"
             title="Cosmetic Dentistry"
             titleAccent="Dentistry"
             numbers={["1,200+ veneers made to fix chips, gaps and stains"]}

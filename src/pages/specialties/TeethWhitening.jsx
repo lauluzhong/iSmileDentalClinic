@@ -22,7 +22,8 @@ const TeethWhitening = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Aesthetic Dentistry"
+            image="/images/service_enhance.png"
+            imagePosition="center 30%"
             title="Teeth Whitening"
             titleAccent="Whitening"
             numbers={["1,000+ patients have whitened their teeth with us"]}

@@ -22,7 +22,8 @@ const WisdomToothSurgery = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Oral Surgery"
+            image="/images/service_protect.png"
+            imagePosition="60% 30%"
             title="Wisdom Tooth Surgery"
             titleAccent="Surgery"
             numbers={["2,000+ wisdom teeth removed, easing pain, swelling and crowding at the back of the mouth"]}

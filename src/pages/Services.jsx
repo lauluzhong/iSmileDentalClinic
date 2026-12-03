@@ -4,7 +4,8 @@ import { Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
-import ResponsiveImage from '../components/ResponsiveImage';
+import HeroPhoto from '../components/HeroPhoto';
+import ReviewQuotes from '../components/ReviewQuotes';
 import ServiceNumbers from '../components/ServiceNumbers';
 import { Reveal, FadeIn } from '../components/Reveal';
 import Style from '../components/Style';
@@ -52,6 +53,11 @@ const HUB_NUMBERS = {
         '1,200+ veneers made to fix chips, gaps and stains'
     ],
     children: ['4,000+ children have had their check-ups with us, many since their first tooth']
+};
+// Verbatim Google review lines (src/data/google-reviews.json) that match the
+// hub and name no dentist. Only the children hub has one today; never invent.
+const HUB_REVIEWS = {
+    children: ['Lydia Ng']
 };
 const EXPERIENCE_ACCENTS = {
     protect: 'Long-Term Care',
@@ -130,30 +136,31 @@ const ServiceHub = () => {
                 <link rel="canonical" href={seo.canonical} />
             </Helmet>
 
-            {/* Hero — light, editorial: label, statement, lead, bare photo */}
-            <section className="hub-hero-light">
-                <div className="container hub-hero-grid">
-                    <div className="hub-hero-copy">
-                        <h1 className="hub-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
-                        <p className="hub-lead">{data.description}</p>
-                        <ServiceNumbers lines={HUB_NUMBERS[category]} className="hub-numbers" />
+            {/* Hero — the shared service-page hero: title, lead, one button, real photo */}
+            <section className="svc-hero hub-hero-light">
+                <div className="container svc-hero-grid">
+                    <div className="svc-hero-copy">
+                        <h1 className="svc-hero-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
+                        <p className="svc-hero-lead">{data.description}</p>
+                        <div className="svc-hero-action">
+                            <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
+                        </div>
                     </div>
-                    <div className="hub-hero-photo">
-                        <ResponsiveImage
-                            src={`/images/service_${category}.png`}
-                            alt={data.displayTitle}
-                            sizes="(max-width: 1024px) 92vw, 520px"
-                            loading="eager"
-                            style={{ objectPosition: getImgPosition(category) }}
-                        />
-                    </div>
+                    <HeroPhoto
+                        src={`/images/service_${category}.png`}
+                        alt={data.displayTitle}
+                        position={getImgPosition(category)}
+                    />
                 </div>
             </section>
+            <div className="container hub-numbers-wrap">
+                <ServiceNumbers lines={HUB_NUMBERS[category]} className="hub-numbers" />
+            </div>
 
             {/* Key Services — hairline rows — and the Tier 1 spotlight */}
             <div className="container hub-services-section">
                 <FadeIn>
-                    <h3 className="system-title hub-services-title">Key Services</h3>
+                    <h2 className="system-title hub-services-title">Key Services</h2>
                     <ul className="hub-service-list">
                         {data.services.map((item, i) => (
                             <li key={i} className="hub-service-row">
@@ -175,7 +182,6 @@ const ServiceHub = () => {
 
                 <FadeIn delay={0.15}>
                     <div className="hub-tier1">
-                        <span className="eyebrow">Most asked about</span>
                         <Link to={data.tier1.path} className="hub-tier1-title-link">
                             <h3 className="hub-tier1-title">{data.tier1.title}</h3>
                         </Link>
@@ -222,6 +228,8 @@ const ServiceHub = () => {
                 </div>
             </div>
 
+            <ReviewQuotes authors={HUB_REVIEWS[category]} />
+
             <ServiceGuide category={category} />
 
             {/* CTA */}
@@ -237,46 +245,7 @@ const ServiceHub = () => {
             <RelatedReading pathKey={`services/${category}`} />
 
             <Style>{`
-                /* ---------- Hero ---------- */
-                .hub-hero-light { padding: 170px 0 40px; }
-                .hub-hero-grid {
-                    display: grid;
-                    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-                    gap: 56px;
-                    align-items: center;
-                }
-                .hub-hero-copy { min-width: 0; }
-                .hub-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-statement);
-                    line-height: 1.06;
-                    letter-spacing: -0.03em;
-                    color: var(--color-text-charcoal);
-                    margin: 0 0 20px;
-                    text-wrap: balance;
-                }
-                .hub-lead {
-                    font-size: var(--fs-lead);
-                    color: var(--color-text-slate);
-                    line-height: 1.65;
-                    margin: 0;
-                    max-width: 480px;
-                }
-                .hub-numbers { max-width: 480px; }
-                .hub-hero-photo {
-                    min-width: 0;
-                    border-radius: 26px;
-                    overflow: hidden;
-                    aspect-ratio: 4 / 3;
-                }
-                .hub-hero-photo picture,
-                .hub-hero-photo img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                }
+                .hub-numbers-wrap .hub-numbers { max-width: var(--measure); }
 
                 /* ---------- Key Services + Tier 1 ---------- */
                 .hub-services-section { padding: var(--space-section-lg) 20px 0; }
@@ -292,21 +261,10 @@ const ServiceHub = () => {
                     border-bottom: 1px solid var(--hairline);
                     overflow: hidden;
                 }
-                .hub-service-row::before {
-                    content: '';
-                    position: absolute;
-                    inset: 0;
-                    z-index: 0;
-                    background: linear-gradient(90deg, rgba(0,141,176,0.08) 0%, rgba(0,141,176,0.02) 62%, rgba(0,141,176,0) 100%);
-                    transform: scaleX(0);
-                    transform-origin: left;
-                    transition: transform 0.75s var(--ease-slow);
-                }
-                .hub-service-row:hover::before { transform: scaleX(1); }
                 .hub-service-main { position: relative; z-index: 1; padding: 22px 12px; }
                 .hub-service-name {
                     font-family: var(--font-heading);
-                    font-size: 1.1rem;
+                    font-size: var(--fs-lead);
                     font-weight: 600;
                     color: var(--color-text-charcoal);
                 }
@@ -317,11 +275,12 @@ const ServiceHub = () => {
                     color: var(--color-primary-deep);
                     text-decoration: none;
                 }
-                .hub-service-name-link:hover { text-decoration: underline; }
+                .hub-service-name-link { transition: color 200ms ease-out; }
+                @media (hover: hover) { .hub-service-name-link:hover { color: var(--color-primary-teal); } }
                 .hub-service-arrow { flex-shrink: 0; opacity: 0.7; }
                 .hub-service-desc {
                     margin: 4px 0 0;
-                    font-size: 0.95rem;
+                    font-size: var(--fs-body);
                     color: var(--color-text-slate);
                     line-height: 1.5;
                 }
@@ -336,11 +295,11 @@ const ServiceHub = () => {
                     letter-spacing: -0.01em;
                     color: var(--color-text-charcoal);
                     margin: 0 0 12px;
-                    transition: color 0.25s ease;
+                    transition: color 200ms ease-out;
                 }
                 .hub-tier1-title-link:hover .hub-tier1-title { color: var(--color-primary-deep); }
                 .hub-tier1-desc {
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     color: var(--color-text-slate);
                     line-height: 1.6;
                     margin: 0 0 20px;
@@ -364,7 +323,7 @@ const ServiceHub = () => {
                 .hub-comparison-title {
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     letter-spacing: -0.01em;
                     color: var(--color-text-charcoal);
                     margin: 0 0 4px;
@@ -379,7 +338,7 @@ const ServiceHub = () => {
                 .hub-experience-item {
                     padding: 18px 12px;
                     border-bottom: 1px solid var(--hairline);
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     line-height: 1.55;
                     color: var(--color-text-charcoal);
                 }
@@ -390,23 +349,18 @@ const ServiceHub = () => {
                 .hub-cta-action { margin-top: 32px; }
 
                 @media (max-width: 1024px) {
-                    .hub-hero-light { padding: 120px 0 24px; }
-                    .hub-hero-grid { grid-template-columns: 1fr; gap: 28px; }
-                    .hub-title { margin-bottom: 14px; }
-                    .hub-lead { font-size: 1rem; line-height: 1.55; max-width: 100%; }
-                    .hub-hero-photo { border-radius: 20px; }
 
                     .hub-services-section { padding: 48px 16px 0; }
                     .hub-service-main { padding: 18px 6px; }
-                    .hub-service-name { font-size: 1.02rem; }
-                    .hub-service-desc { font-size: 0.9rem; }
+                    .hub-service-name { font-size: var(--fs-body); }
+                    .hub-service-desc { font-size: var(--fs-small); }
                     .hub-tier1 { padding: 40px 6px 0; }
 
                     .hub-experience { padding: 48px 0 0; }
                     .hub-experience-grid { grid-template-columns: 1fr; gap: 28px; }
-                    .hub-experience-lead { max-width: 100%; font-size: 1rem; line-height: 1.55; margin-top: 12px; }
+                    .hub-experience-lead { max-width: 100%; font-size: var(--fs-body); line-height: 1.55; margin-top: 12px; }
                     .hub-comparison-title { padding: 0 6px 10px; }
-                    .hub-experience-item { padding: 14px 6px; font-size: 0.98rem; }
+                    .hub-experience-item { padding: 14px 6px; font-size: var(--fs-body); }
 
                     .hub-cta { padding: 56px 16px; }
                 }

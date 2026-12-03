@@ -22,7 +22,9 @@ const PediatricDentistry = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Children's Care"
+            image="/images/dentist-child.png"
+            imagePosition="center 30%"
+            reviews={["Lydia Ng"]}
             title="Pediatric Dentistry"
             titleAccent="Dentistry"
             numbers={["4,000+ children have had their check-ups with us, many since their first tooth"]}

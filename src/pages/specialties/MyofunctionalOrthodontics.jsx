@@ -72,7 +72,8 @@ const MyofunctionalOrthodontics = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Interceptive Orthodontics"
+            image="/images/child_airway_hero_1765825276038.png"
+            imagePosition="center 30%"
             title="Myofunctional Orthodontics"
             titleAccent="Orthodontics"
             subline="Myofunctional Orthodontics in Petaling Jaya"
@@ -118,7 +119,7 @@ const MyofunctionalOrthodontics = () => {
                         {stories.map((story, i) => (
                             <div className="sp-story" key={i}>
                                 <span className="sp-story-num">{String(i + 1).padStart(2, '0')}</span>
-                                <h4>{story.h4}</h4>
+                                <h3>{story.h4}</h3>
                                 {story.body.map((p, j) => (
                                     <p key={j}>{p}</p>
                                 ))}
@@ -138,7 +139,7 @@ const MyofunctionalOrthodontics = () => {
                     <div className="sp-fit-list">
                         {fits.map((item, i) => (
                             <div className="sp-fit" key={i}>
-                                <h4>{item.h4}</h4>
+                                <h3>{item.h4}</h3>
                                 <p>{item.p}</p>
                             </div>
                         ))}

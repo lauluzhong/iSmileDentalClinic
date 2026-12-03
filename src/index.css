@@ -38,6 +38,10 @@
   --fs-h2: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem);
   --fs-h3: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
   --fs-lead: clamp(1.05rem, 0.98rem + 0.4vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  /* Prose measure for long reading (owner standard: <= 68ch) */
+  --measure: 68ch;
 
   /* Spacing rhythm */
   --space-section: clamp(56px, 4vw + 32px, 112px);
@@ -483,4 +487,77 @@ h1 em, h2 em {
 .services-landing, .service-hub, .specialty-page, .location-page,
 .dentists-page, .blog-post-page {
   background: linear-gradient(180deg, #F0F8FD 0%, #F5FAFE 320px, rgba(245,250,254,0) 620px);
+}
+
+/* ===== Service pages: one shared hero + proof (P0, 3 Dec 2026) =====
+   The hubs, the 8 treatment pages, /services and the location page all use
+   this hero: statement title, short lead, one primary button, a real photo. */
+.svc-hero { padding: 170px 0 40px; }
+.svc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+  align-items: center;
+}
+.svc-hero-copy { min-width: 0; }
+.svc-hero-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-statement);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--color-text-charcoal);
+  margin: 0 0 20px;
+  text-wrap: balance;
+}
+.svc-hero-lead {
+  font-size: var(--fs-lead);
+  color: var(--color-text-slate);
+  line-height: 1.6;
+  margin: 0;
+  max-width: 48ch;
+}
+.svc-hero-action { margin-top: 28px; }
+.svc-hero-photo {
+  min-width: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+.svc-hero-photo picture,
+.svc-hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Prose that moved out of a long lead: same words, reading measure */
+.svc-body { padding: var(--space-section) 0 0; }
+.svc-body p {
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--color-text-slate);
+  margin: 0;
+}
+
+/* Proof: verbatim Google review lines, hairline rows, no cards */
+.svc-proof { padding: var(--space-section) 0 0; }
+.svc-proof-list { border-top: 1px solid var(--hairline); }
+.svc-proof-quote { margin: 0; padding: 28px 0; border-bottom: 1px solid var(--hairline); }
+.svc-proof-quote p {
+  max-width: var(--measure);
+  margin: 0 0 12px;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--color-text-charcoal);
+}
+.svc-proof-quote footer { font-size: var(--fs-small); color: var(--color-text-grey); }
+
+@media (max-width: 1024px) {
+  .svc-hero { padding: 112px 0 24px; }
+  .svc-hero-grid { grid-template-columns: 1fr; gap: 24px; }
+  /* Phone first screen: title, lead, button; photo follows */
+  .svc-hero-title { margin-bottom: 12px; }
+  .svc-hero-lead { font-size: var(--fs-body); line-height: 1.55; max-width: 100%; }
+  .svc-hero-action { margin-top: 20px; }
+  .svc-hero-photo { border-radius: 20px; aspect-ratio: 16 / 10; }
 }
