@@ -33,41 +33,28 @@ const DentalImplants = () => {
             lead="Missing a tooth? An implant gives you a new tooth that looks, feels and works like a natural one."
             ctaButtonLabel="I'd like an assessment"
             fitTitle="Is this for you?"
+            fitAccent="for you?"
             fit={[
-                { label: 'Missing tooth', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
-                { label: 'Loose denture', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
-                { label: 'Must come out', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
+                { img: '/images/implants/fit-gap.jpg', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
+                { img: '/images/implants/fit-post.jpg', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
+                { img: '/images/implants/fit-crown.jpg', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
             ]}
-            optionsTitle="Your options, honestly"
-            options={[
-                { label: 'Implant', rows: [
-                    { k: 'What it is', v: 'Replaces the root of the tooth as well as the crown.' },
-                    { k: 'The teeth next to it', v: 'Nothing is attached to the neighbouring teeth, so those teeth are left untouched.' },
-                    { k: 'What to expect', v: 'A sequence of appointments spread over a period of months.' },
-                ] },
-                { label: 'Bridge', rows: [
-                    { k: 'What it is', v: 'A fixed solution. The replacement tooth is joined to crowns that sit over the teeth on either side of the gap.' },
-                    { k: 'The teeth next to it', v: 'Healthy neighbouring teeth may need to be reduced to hold the bridge.' },
-                    { k: 'What to expect', v: 'It can be a sensible choice where those teeth already carry large fillings or crowns.' },
-                ] },
-                { label: 'Denture', rows: [
-                    { k: 'What it is', v: 'Removable. A partial denture replaces several missing teeth, and a complete denture replaces a full arch.' },
-                    { k: 'The teeth next to it', v: 'It is taken out to clean, so nothing is fixed in place.' },
-                    { k: 'What to expect', v: 'Often the practical choice where teeth are missing across different parts of the mouth, or where implants are not suitable.' },
-                ] },
-            ]}
-            optionsNote="Each of these can be the right answer. We help you choose at your assessment."
             howTitle="How it works"
+            howAccent="works"
             howIntro="What happens, step by step."
             video={VIDEO}
             steps={[
-                { t: 0, text: 'We check your mouth and take a 3D scan of the bone.' },
-                { t: 0, text: 'Any work needed first is done, like taking out a tooth.' },
-                { t: 0.3, text: 'The implant is placed, with the area numbed.' },
-                { t: 3, text: 'The implant bonds with the bone.', note: 'This takes a few months. A temporary tooth can often be provided during this time.' },
-                { t: 5.5, text: 'Your new tooth is fitted and your bite is checked.' },
+                { short: 'A 3D scan of the bone' },
+                { short: 'Any work needed first' },
+                { short: 'The implant is placed' },
+                { short: 'It bonds with the bone' },
+                { short: 'Your new tooth is fitted' },
             ]}
             expectTitle="What to expect"
+            expectAccent="expect"
+            compareText="Still deciding between an implant, a bridge or a denture?"
+            compareLink="Compare your options"
+            compareHref="/services/replace"
             expect={[
                 { h: 'Time', p: 'A staged treatment over a period of months, because the bone needs time to heal around the implant.' },
                 { h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic. Some soreness afterwards is common and is usually managed with ordinary pain relief.' },
