@@ -142,7 +142,7 @@ export default function ServicePageLayout({
                 }
                 .loop-video {
                     margin-top: 28px; border-radius: 22px; overflow: hidden; background: #0b1a22;
-                    width: 100%;
+                    width: 100%; max-width: 880px;
                 }
                 .loop-video video, .loop-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
                 .spx .sp-steps { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--hairline); }
