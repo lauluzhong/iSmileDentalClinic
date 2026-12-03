@@ -1,5 +1,6 @@
 import React from 'react';
 import FaqAccordion from './FaqAccordion';
+import Style from './Style';
 import { serviceContentFor } from '../data/serviceContent/index.js';
 
 /**
@@ -34,8 +35,11 @@ export default function ServiceGuide({ category }) {
                     </h2>
 
                     {sections.map((section, i) => (
-                        <div key={i} className="service-guide-section">
-                            {section.heading && <h3 className="service-guide-heading">{section.heading}</h3>}
+                        <details key={i} className="service-guide-section">
+                            <summary className="service-guide-summary">
+                                <h3 className="service-guide-heading">{section.heading || 'Read more'}</h3>
+                                <span className="service-guide-toggle" aria-hidden="true" />
+                            </summary>
                             {section.body
                                 .split(/\n\s*\n/)
                                 .map((para) => para.trim())
@@ -43,7 +47,7 @@ export default function ServiceGuide({ category }) {
                                 .map((para, j) => (
                                     <p key={j} className="service-guide-para">{para}</p>
                                 ))}
-                        </div>
+                        </details>
                     ))}
 
                     {faqs.length > 0 && (
@@ -59,46 +63,56 @@ export default function ServiceGuide({ category }) {
                 </div>
             </div>
 
-            <style>{`
-                .service-guide {
-                    background: var(--color-background, #fff);
+            <Style>{`
+                /* Long explanatory blocks fold into hairline accordions so a phone
+                   scroll stays reasonable. <details> keeps every word in the DOM
+                   (crawlable, find-in-page opens it); nothing is removed. */
+                .service-guide-inner { max-width: var(--measure); margin: 0 auto; }
+                .service-guide-section { border-bottom: 1px solid var(--hairline); }
+                .service-guide-section:first-of-type { border-top: 1px solid var(--hairline); }
+                .service-guide-summary {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 16px;
+                    min-height: 44px;
+                    padding: 22px 0;
+                    cursor: pointer;
+                    list-style: none;
                 }
-
-                .service-guide-inner {
-                    max-width: 760px;
-                    margin: 0 auto;
-                }
-
-                .service-guide-section {
-                    margin-bottom: 48px;
-                }
-
-                .service-guide-section:last-child {
-                    margin-bottom: 0;
-                }
-
+                .service-guide-summary::-webkit-details-marker { display: none; }
                 .service-guide-heading {
-                    font-size: 1.5rem;
+                    font-family: var(--font-heading);
+                    font-weight: 700;
+                    font-size: var(--fs-h3);
                     line-height: 1.3;
-                    margin: 0 0 16px 0;
                     letter-spacing: -0.01em;
+                    color: var(--color-text-charcoal);
+                    margin: 0;
+                    transition: color 200ms ease-out;
                 }
-
+                @media (hover: hover) { .service-guide-summary:hover .service-guide-heading { color: var(--color-primary-deep); } }
+                .service-guide-toggle { position: relative; flex: none; width: 14px; height: 14px; }
+                .service-guide-toggle::before, .service-guide-toggle::after {
+                    content: "";
+                    position: absolute;
+                    left: 0; right: 0; top: 50%;
+                    height: 2px;
+                    margin-top: -1px;
+                    background: var(--color-primary-teal);
+                    transition: transform 200ms ease-out;
+                }
+                .service-guide-toggle::after { transform: rotate(90deg); }
+                .service-guide-section[open] .service-guide-toggle::after { transform: rotate(0deg); }
                 .service-guide-para {
-                    font-size: 1.0625rem;
-                    line-height: 1.75;
+                    font-size: var(--fs-body);
+                    line-height: 1.7;
                     margin: 0 0 18px 0;
-                    color: var(--color-text-secondary, #444);
+                    color: var(--color-text-slate);
                 }
-
-                .service-guide-para:last-child {
-                    margin-bottom: 0;
-                }
-
-                .service-guide-faqs {
-                    margin-top: 64px;
-                }
-
+                .service-guide-section[open] .service-guide-para:last-child { margin-bottom: 26px; }
+                .service-guide-faqs { margin-top: 64px; }
+                .service-guide-faqs > .service-guide-heading { margin-bottom: 24px; }
                 .sr-only {
                     position: absolute;
                     width: 1px;
@@ -110,26 +124,11 @@ export default function ServiceGuide({ category }) {
                     white-space: nowrap;
                     border: 0;
                 }
-
                 @media (max-width: 768px) {
-                    .service-guide-heading {
-                        font-size: 1.3125rem;
-                    }
-
-                    .service-guide-para {
-                        font-size: 1rem;
-                        line-height: 1.7;
-                    }
-
-                    .service-guide-section {
-                        margin-bottom: 40px;
-                    }
-
-                    .service-guide-faqs {
-                        margin-top: 48px;
-                    }
+                    .service-guide-summary { padding: 18px 0; }
+                    .service-guide-faqs { margin-top: 48px; }
                 }
-            `}</style>
+            `}</Style>
         </section>
     );
 }

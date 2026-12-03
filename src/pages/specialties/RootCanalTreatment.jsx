@@ -22,7 +22,8 @@ const RootCanalTreatment = () => {
                     <link rel="canonical" href={seo.canonical} />
                 </Helmet>
             )}
-            eyebrow="Endodontics"
+            image="/images/sensitivity_hero_1765825197668.png"
+            imagePosition="center 30%"
             title="Root Canal Treatment"
             titleAccent="Treatment"
             subline="Root Canal Treatment in Petaling Jaya"

@@ -5,6 +5,8 @@ import FaqAccordion from './FaqAccordion';
 import RelatedReading from './RelatedReading';
 import Style from './Style';
 import ServiceNumbers from './ServiceNumbers';
+import HeroPhoto from './HeroPhoto';
+import ReviewQuotes from './ReviewQuotes';
 
 /**
  * Shared template for the 8 specialty pages.
@@ -35,13 +37,30 @@ const accent = (text, phrase) => {
     );
 };
 
+/**
+ * Phone first screen: a long opening paragraph is split, not reworded. The
+ * first sentence (or two, if the first is short) stays as the lead; the rest
+ * renders, word for word, as body copy right under the hero.
+ */
+export const splitLead = (text = '') => {
+    const sentences = text.match(/[^.!?]+[.!?]+(\s+|$)|[^.!?]+$/g) || [text];
+    const words = (t) => t.trim().split(/\s+/).length;
+    // Short leads (about three phone lines) stay whole.
+    if (sentences.length < 2 || words(text) <= 30) return [text.trim(), ''];
+    const take = words(sentences[0]) >= 18 || words(sentences[0] + sentences[1]) > 35 ? 1 : 2;
+    return [sentences.slice(0, take).join('').trim(), sentences.slice(take).join('').trim()];
+};
+
 export default function SpecialtyLayout({
     helmet,
-    eyebrow,
     title,
     titleAccent,
     subline,
     lead,
+    image,
+    imageAlt,
+    imagePosition,
+    reviews = [],
     scienceTitle,
     scienceIntro,
     features = [],
@@ -61,19 +80,34 @@ export default function SpecialtyLayout({
     children,
 }) {
     const { openBooking } = useBooking();
+    const [leadShort, leadRest] = splitLead(lead);
 
     return (
         <div className="specialty-page">
             {helmet}
 
-            <header className="sp-hero">
-                <div className="container">
-                    <h1 className="sp-title">{accent(title, titleAccent)}</h1>
-                    <p className="sp-lead">{lead}</p>
-                    <ServiceNumbers lines={numbers} />
-                    {subline && <p className="sp-meta">{subline}</p>}
+            <header className="svc-hero sp-hero">
+                <div className="container svc-hero-grid">
+                    <div className="svc-hero-copy">
+                        <h1 className="svc-hero-title">{accent(title, titleAccent)}</h1>
+                        <p className="svc-hero-lead">{leadShort}</p>
+                        <div className="svc-hero-action">
+                            <Button onClick={() => openBooking(bookingLabel, `${bookingSource}-hero`)}>{ctaButtonLabel}</Button>
+                        </div>
+                    </div>
+                    {image && <HeroPhoto src={image} alt={imageAlt || title} position={imagePosition} />}
                 </div>
             </header>
+
+            {(leadRest || (numbers && numbers.length) || subline) && (
+                <section className="svc-body sp-lead-rest">
+                    <div className="container">
+                        {leadRest && <p>{leadRest}</p>}
+                        <ServiceNumbers lines={numbers} />
+                        {subline && <p className="sp-meta">{subline}</p>}
+                    </div>
+                </section>
+            )}
 
             <section className="sp-science">
                 <div className="container">
@@ -82,7 +116,7 @@ export default function SpecialtyLayout({
                     <div className="sp-feature-list">
                         {features.map((f, i) => (
                             <div className="sp-feature" key={i}>
-                                <h4>{f.h4}</h4>
+                                <h3>{f.h4}</h3>
                                 <p>{f.p}</p>
                             </div>
                         ))}
@@ -109,9 +143,10 @@ export default function SpecialtyLayout({
 
             {children}
 
+            <ReviewQuotes authors={reviews} />
+
             <section className="sp-faq">
                 <div className="container">
-                    <span className="eyebrow">Before you book</span>
                     <h2 className="system-title">Common Questions</h2>
                     <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
                 </div>
@@ -119,7 +154,6 @@ export default function SpecialtyLayout({
 
             <section className="sp-cta">
                 <div className="container">
-                    <span className="eyebrow">Next step</span>
                     <h2 className="statement">{accent(ctaTitle, ctaAccent)}</h2>
                     <p className="sp-cta-text">{ctaText}</p>
                     <Button onClick={() => openBooking(bookingLabel, bookingSource)}>{ctaButtonLabel}</Button>
@@ -129,60 +163,42 @@ export default function SpecialtyLayout({
             <RelatedReading pathKey={relatedKey} />
 
             <Style>{`
-                .specialty-page { padding-top: 100px; }
+                .specialty-page { padding-top: 0; }
 
-                /* ---------- hero: light, on the page background ---------- */
-                .sp-hero { padding: var(--space-section-lg) 0 0; }
-                .sp-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-statement);
-                    line-height: 1.06;
-                    letter-spacing: -0.03em;
-                    margin: 0 0 24px;
-                    color: var(--color-text-charcoal);
-                    text-wrap: balance;
-                }
-                .sp-lead {
-                    font-size: var(--fs-lead);
-                    line-height: 1.65;
-                    color: var(--color-text-slate);
-                    max-width: 760px;
-                    margin: 0;
-                }
+                /* ---------- moved-out lead + meta ---------- */
                 .sp-meta {
-                    margin: 18px 0 0;
+                    margin: 18px 0 0 !important;
                     font-family: var(--font-heading);
                     font-weight: 600;
-                    font-size: 0.8rem;
-                    letter-spacing: 0.06em;
-                    color: var(--color-text-grey);
+                    font-size: var(--fs-small) !important;
+                    letter-spacing: 0.04em;
+                    color: var(--color-text-grey) !important;
                 }
 
                 /* ---------- features: hairline rows, no icons ---------- */
                 .sp-science { padding: var(--space-section-lg) 0 0; }
                 .sp-intro {
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     line-height: 1.65;
                     color: var(--color-text-slate);
-                    max-width: 720px;
+                    max-width: var(--measure);
                     margin: 18px 0 0;
                 }
                 .sp-feature-list { margin-top: 40px; border-top: 1px solid var(--hairline); }
                 .sp-feature { padding: 34px 0; border-bottom: 1px solid var(--hairline); }
-                .sp-feature h4 {
+                .sp-feature h3 {
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 1.2rem;
+                    font-size: var(--fs-h3);
                     letter-spacing: -0.015em;
                     color: var(--color-text-charcoal);
                     margin: 0 0 8px;
                 }
                 .sp-feature p {
-                    font-size: 1rem;
+                    font-size: var(--fs-body);
                     line-height: 1.65;
                     color: var(--color-text-slate);
-                    max-width: 720px;
+                    max-width: var(--measure);
                     margin: 0;
                 }
 
@@ -200,7 +216,7 @@ export default function SpecialtyLayout({
                 .sp-step-num {
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 0.8rem;
+                    font-size: var(--fs-small);
                     letter-spacing: 0.12em;
                     color: var(--color-primary-teal);
                 }
@@ -208,7 +224,7 @@ export default function SpecialtyLayout({
                     display: block;
                     font-family: var(--font-heading);
                     font-weight: 600;
-                    font-size: 1.08rem;
+                    font-size: var(--fs-lead);
                     line-height: 1.45;
                     letter-spacing: -0.01em;
                     color: var(--color-text-charcoal);
@@ -216,7 +232,7 @@ export default function SpecialtyLayout({
                 .sp-step-note {
                     display: block;
                     margin-top: 6px;
-                    font-size: 0.92rem;
+                    font-size: var(--fs-small);
                     line-height: 1.55;
                     color: var(--color-text-slate);
                 }
@@ -235,21 +251,21 @@ export default function SpecialtyLayout({
                     display: block;
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 0.8rem;
+                    font-size: var(--fs-small);
                     letter-spacing: 0.12em;
                     color: var(--color-primary-teal);
                     margin-bottom: 12px;
                 }
-                .sp-story h4 {
+                .sp-story h3 {
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 1.2rem;
+                    font-size: var(--fs-h3);
                     letter-spacing: -0.015em;
                     color: var(--color-text-charcoal);
                     margin: 0 0 10px;
                 }
                 .sp-story p {
-                    font-size: 1rem;
+                    font-size: var(--fs-body);
                     line-height: 1.65;
                     color: var(--color-text-slate);
                     margin: 0 0 14px;
@@ -263,27 +279,27 @@ export default function SpecialtyLayout({
                     color: var(--color-primary-deep);
                 }
                 .sp-story-footer {
-                    max-width: 700px;
+                    max-width: var(--measure);
                     margin: 40px 0 0;
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     line-height: 1.6;
                     color: var(--color-text-slate);
                 }
                 .sp-fit-list { margin-top: 40px; border-top: 1px solid var(--hairline); }
                 .sp-fit { padding: 34px 0; border-bottom: 1px solid var(--hairline); }
-                .sp-fit h4 {
+                .sp-fit h3 {
                     font-family: var(--font-heading);
                     font-weight: 700;
-                    font-size: 1.2rem;
+                    font-size: var(--fs-h3);
                     letter-spacing: -0.015em;
                     color: var(--color-text-charcoal);
                     margin: 0 0 8px;
                 }
                 .sp-fit p {
-                    font-size: 1rem;
+                    font-size: var(--fs-body);
                     line-height: 1.65;
                     color: var(--color-text-slate);
-                    max-width: 760px;
+                    max-width: var(--measure);
                     margin: 0;
                 }
 
@@ -293,7 +309,7 @@ export default function SpecialtyLayout({
                 .sp-cta { padding: var(--space-section-lg) 0; text-align: center; }
                 .sp-cta .statement { margin-bottom: 18px; }
                 .sp-cta-text {
-                    font-size: 1.05rem;
+                    font-size: var(--fs-body);
                     line-height: 1.6;
                     color: var(--color-text-slate);
                     max-width: 560px;
@@ -301,13 +317,13 @@ export default function SpecialtyLayout({
                 }
 
                 @media (max-width: 1024px) {
-                    .sp-hero { padding-top: 28px; }
-                    .specialty-page { padding-top: 80px; }
+                    
+                    
                     .sp-feature { padding: 26px 0; }
-                    .sp-feature h4 { font-size: 1.1rem; margin-bottom: 6px; }
-                    .sp-feature p { font-size: 0.95rem; line-height: 1.55; }
+                    .sp-feature h3 { font-size: var(--fs-h3); margin-bottom: 6px; }
+                    .sp-feature p { font-size: var(--fs-body); line-height: 1.55; }
                     .sp-steps li { grid-template-columns: 1fr; gap: 6px; }
-                    .sp-step-text { font-size: 1rem; }
+                    .sp-step-text { font-size: var(--fs-body); }
                 }
 
                 @media (max-width: 768px) {

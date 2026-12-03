@@ -4,6 +4,8 @@ import { Reveal, FadeIn } from '../components/Reveal';
 import { servicesData } from '../data/servicesData';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
+import HeroPhoto from '../components/HeroPhoto';
+import { useBooking } from '../context/BookingContext';
 import RelatedReading from '../components/RelatedReading';
 import FaqAccordion from '../components/FaqAccordion';
 import { Helmet } from 'react-helmet-async';
@@ -14,6 +16,7 @@ import { hreflangLinks, LangSwitch } from '../i18n/intlRoutes.jsx';
 
 const ServicesLanding = () => {
     const location = useLocation();
+    const { openBooking } = useBooking();
 
     useEffect(() => {
         if (location.hash) {
@@ -94,24 +97,23 @@ const ServicesLanding = () => {
                 {hreflangLinks('services')}
             </Helmet>
 
-            {/* Hero */}
-            <section className="sl-hero">
-                <div className="container">
-                    <div className="sl-hero-inner">
+            {/* Hero — the shared service-page hero */}
+            <section className="svc-hero sl-hero">
+                <div className="container svc-hero-grid">
+                    <div className="svc-hero-copy">
                         <LangSwitch page="services" lang="en" />
-                        <Reveal width="100%"><span className="eyebrow">Our Services</span></Reveal>
-                        <Reveal width="100%">
-                            <h1 className="sl-title">
-                                Comprehensive Care For <em>Every Smile</em>
-                            </h1>
-                        </Reveal>
-                        <Reveal delay={0.2} width="100%">
-                            <p className="sl-lead">
-                                From preventive care to advanced restorative and cosmetic treatments,
-                                we provide intentional dental services for the whole family.
-                            </p>
-                        </Reveal>
+                        <h1 className="svc-hero-title">
+                            Comprehensive Care For <em>Every Smile</em>
+                        </h1>
+                        <p className="svc-hero-lead">
+                            From preventive care to advanced restorative and cosmetic treatments,
+                            we provide intentional dental services for the whole family.
+                        </p>
+                        <div className="svc-hero-action">
+                            <Button onClick={() => openBooking('', 'services-landing-hero')}>Book Consultation</Button>
+                        </div>
                     </div>
+                    <HeroPhoto src="/images/team_group.jpg" alt="The iSmile Dental Clinic team" position="center 35%" />
                 </div>
             </section>
 
@@ -150,7 +152,6 @@ const ServicesLanding = () => {
                 {/* FAQ — on the page background, no slab */}
                 <section className="sl-faq">
                     <div className="sl-faq-header">
-                        <Reveal width="100%"><span className="eyebrow">Planning your visit</span></Reveal>
                         <Reveal width="100%">
                             <h2 className="system-title">
                                 Questions Patients <em>Often Ask</em>
@@ -169,7 +170,6 @@ const ServicesLanding = () => {
                 {/* CTA */}
                 <div className="sl-cta">
                     <FadeIn>
-                        <span className="eyebrow">Here to help</span>
                         <h2 className="statement">Not sure which treatment is <em>right for you?</em></h2>
                         <div className="sl-cta-action">
                             <Button onClick={() => {

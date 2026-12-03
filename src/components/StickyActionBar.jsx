@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Phone } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import { enrichEvent } from '../lib/attribution';
@@ -17,6 +18,29 @@ const WhatsAppIcon = () => (
 // Three actions per the approved Option A mock: Call / WhatsApp / Book a Visit.
 const StickyActionBar = () => {
     const { isBookingOpen, openBooking } = useBooking();
+    const { pathname } = useLocation();
+    // Never two primary buttons on screen: while any in-page primary button is
+    // in view, the bar steps aside (P0 service pages, 3 Dec 2026).
+    const [overButton, setOverButton] = useState(false);
+    useEffect(() => {
+        // Scoped to the service pages for now; the homepage/About behaviour is
+        // the approved reference and is left exactly as it was.
+        if (!pathname.startsWith('/services') || typeof IntersectionObserver === 'undefined') return undefined;
+        const visible = new Set();
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+            setOverButton(visible.size > 0);
+        });
+        const scan = () => {
+            document.querySelectorAll('.btn-primary').forEach((el) => {
+                if (!el.closest('.sticky-action-bar, header, .header, footer, [role="dialog"]')) io.observe(el);
+            });
+        };
+        scan();
+        const mo = new MutationObserver(scan);
+        mo.observe(document.body, { childList: true, subtree: true });
+        return () => { io.disconnect(); mo.disconnect(); visible.clear(); setOverButton(false); };
+    }, [pathname]);
 
     const track = (eventName, payload = {}) => {
         window.dataLayer = window.dataLayer || [];
@@ -28,7 +52,7 @@ const StickyActionBar = () => {
     if (isBookingOpen) return null;
 
     return (
-        <div className="sticky-action-bar" role="navigation" aria-label="Quick contact actions">
+        <div className={`sticky-action-bar${overButton ? ' sab-away' : ''}`} aria-hidden={overButton || undefined} role="navigation" aria-label="Quick contact actions">
             <a
                 href={`tel:${PHONE_NUMBER}`}
                 className="sab-btn sab-call"
@@ -108,6 +132,14 @@ const StickyActionBar = () => {
                         color: #128C4B;
                         border-color: #BFE8CF;
                         background: #F0FBF4;
+                    }
+                    .sticky-action-bar {
+                        transition: opacity 200ms ease-out, transform 200ms ease-out;
+                    }
+                    .sticky-action-bar.sab-away {
+                        opacity: 0;
+                        transform: translateY(16px);
+                        pointer-events: none;
                     }
                     .sab-book {
                         background: var(--gradient-primary);
