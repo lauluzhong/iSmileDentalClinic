@@ -27,6 +27,7 @@ const DentalImplants = () => {
                 </Helmet>
             )}
             image="/images/service_replace.png"
+            heroImage="/images/services/implants-hero"
             imagePosition="70% 30%"
             title="Dental Implants"
             titleAccent="Implants"
@@ -35,9 +36,9 @@ const DentalImplants = () => {
             fitTitle="Is this for you?"
             fitAccent="for you?"
             fit={[
-                { img: '/images/implants/fit-gap.jpg', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
-                { img: '/images/implants/fit-post.jpg', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
-                { img: '/images/implants/fit-crown.jpg', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
+                { icon: 'tooth-gap', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
+                { icon: 'loose-denture', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
+                { icon: 'extraction', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
             ]}
             howTitle="How it works"
             howAccent="works"
@@ -56,9 +57,9 @@ const DentalImplants = () => {
             compareLink="Compare your options"
             compareHref="/services/replace"
             expect={[
-                { h: 'Time', p: 'A staged treatment over a period of months, because the bone needs time to heal around the implant.' },
-                { h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic. Some soreness afterwards is common and is usually managed with ordinary pain relief.' },
-                { h: 'Cost', p: 'Decided at your assessment. We explain it before anything begins.' },
+                { icon: 'time', h: 'Time', p: 'A staged treatment over a period of months, because the bone needs time to heal around the implant.' },
+                { icon: 'comfort', h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic. Some soreness afterwards is common and is usually managed with ordinary pain relief.' },
+                { icon: 'assessment', h: 'Cost', p: 'Decided at your assessment. We explain it before anything begins.' },
             ]}
             midText="Not sure if an implant suits you? Come in and we will look together."
             faqs={faqs}

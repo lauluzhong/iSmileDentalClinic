@@ -6,10 +6,10 @@ import Button from './Button';
 import FaqAccordion from './FaqAccordion';
 import RelatedReading from './RelatedReading';
 import Style from './Style';
-import HeroPhoto from './HeroPhoto';
 import { resolve as resolveReview } from './ReviewQuotes';
 import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
+import ServiceIcon from './ServiceIcon';
 
 /**
  * PILOT treatment-page template (audit 3 Dec 2026, section 3), first used on
@@ -46,9 +46,9 @@ function FitCards({ items }) {
     return (
         <>
             <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
-                {items.map((it) => (
-                    <article className="spx-fit-card" key={it.h}>
-                        <div className="spx-fit-img"><img src={it.img} alt={it.alt || ''} loading="eager" width="800" height="600" /></div>
+                {items.map((it, k) => (
+                    <article className="spx-fit-card" key={it.h} data-reveal style={{ '--d': `${k * 80}ms` }}>
+                        <ServiceIcon name={it.icon} size={52} className="spx-fit-icon" />
                         <div className="spx-fit-body">
                             <h3>{it.h}</h3>
                             <p>{it.p}</p>
@@ -84,7 +84,7 @@ function ReviewCards({ authors }) {
             <div className="container">
                 <div className="proof-quotes" style={{ '--cols': picks.length }}>
                     {picks.map((q) => (
-                        <blockquote key={q.author} className="proof-quote">
+                        <blockquote key={q.author} className="proof-quote" data-reveal>
                             <p>“{q.text}”</p>
                             <footer className="proof-author">
                                 {q.avatar
@@ -101,7 +101,7 @@ function ReviewCards({ authors }) {
 }
 
 export default function ServicePageLayout({
-    helmet, title, titleAccent, lead, image, imageAlt, imagePosition, reviews = [],
+    helmet, title, titleAccent, lead, image, heroImage, imageAlt, imagePosition, reviews = [],
     fitTitle, fitAccent, fit = [],
     howTitle, howAccent, howIntro, video, steps = [], expectTitle, expectAccent, expect = [],
     faqTitle = 'Common questions', faqAccent = 'questions', compareText, compareLink, compareHref,
@@ -137,23 +137,54 @@ export default function ServicePageLayout({
         })();
         return () => { live = false; };
     }, [dark, video && video.src]);
+    // Hero photo: the dedicated implants photo if present, else the page image.
+    const fallback = image ? `${image.replace(/\.(png|jpe?g)$/i, '')}-1024w.jpg` : '';
+    const heroChain = [...(heroImage ? [`${heroImage}.webp`, `${heroImage}.jpg`] : []), fallback];
+    const [heroIdx, setHeroIdx] = useState(0);
+    const heroSrc = heroChain[heroIdx];
+
+    // Kommons-style fade-in, inside the /ui-ux limits: 20px rise + slight
+    // blur clearing, 400ms ease-out, ≤80ms stagger, once. Content is visible
+    // without JS (the hiding class is only added here) and under reduced
+    // motion nothing is hidden. Anything already on screen is marked in first.
+    const rootRef = useRef(null);
+    useEffect(() => {
+        const root = rootRef.current;
+        if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+        const els = [...root.querySelectorAll('[data-reveal]')];
+        els.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in'); });
+        root.classList.add('spx-motion');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+        }, { threshold: 0.25, rootMargin: '0px 0px -40px 0px' });
+        els.filter((el) => !el.classList.contains('is-in')).forEach((el) => io.observe(el));
+        return () => io.disconnect();
+    }, []);
     const book = (where) => openBooking(bookingLabel, `${bookingSource}-${where}`);
     const i = titleAccent ? title.indexOf(titleAccent) : -1;
     const h1 = i === -1 ? title : <>{title.slice(0, i)}<em>{titleAccent}</em>{title.slice(i + titleAccent.length)}</>;
 
     return (
-        <div className="specialty-page spx">
+        <div className="specialty-page spx" ref={rootRef}>
             {helmet}
-            <section className="svc-hero sp-hero">
-                <div className="container svc-hero-grid">
-                    <div className="svc-hero-copy">
-                        <h1 className="svc-hero-title">{h1}</h1>
-                        <p className="svc-hero-lead">{lead}</p>
-                        <div className="svc-hero-action">
-                            <Button onClick={() => book('hero')}>{ctaButtonLabel}</Button>
-                        </div>
+            <section className="spx-hero">
+                <div className="spx-hero-media">
+                    <img
+                        src={heroSrc}
+                        onError={() => setHeroIdx((n) => Math.min(n + 1, heroChain.length - 1))}
+                        alt={imageAlt || title}
+                        style={{ objectPosition: imagePosition }}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                    <div className="spx-hero-scrim" aria-hidden="true" />
+                </div>
+                <div className="container spx-hero-copy">
+                    <h1 className="svc-hero-title" data-reveal>{h1}</h1>
+                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{lead}</p>
+                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
+                        <Button onClick={() => book('hero')}>{ctaButtonLabel}</Button>
                     </div>
-                    {image && <HeroPhoto src={image} alt={imageAlt || title} position={imagePosition} />}
                 </div>
             </section>
 
@@ -161,16 +192,16 @@ export default function ServicePageLayout({
 
             <section className="spx-sec spx-band-tint">
                 <div className="container">
-                    <h2 className="section-title">{accent(fitTitle, fitAccent)}</h2>
+                    <h2 className="section-title" data-reveal>{accent(fitTitle, fitAccent)}</h2>
                     <FitCards items={fit} />
                 </div>
             </section>
 
             <section className={`spx-sec spx-band-white spx-how${dark ? ' spx-how--dark' : ''}`}>
                 <div className="container">
-                    <h2 className="section-title">{accent(howTitle, howAccent)}</h2>
+                    <h2 className="section-title" data-reveal>{accent(howTitle, howAccent)}</h2>
                     {howIntro && <p className="spx-intro">{howIntro}</p>}
-                    <div className="spx-how-grid">
+                    <div className="spx-how-grid" data-reveal>
                         {video && (
                             <LoopVideo
                                 {...video}
@@ -191,10 +222,11 @@ export default function ServicePageLayout({
 
             <section className="spx-sec spx-band-tint">
                 <div className="container">
-                    <h2 className="section-title">{accent(expectTitle, expectAccent)}</h2>
-                    <div className="spx-rail spx-expect">
+                    <h2 className="section-title" data-reveal>{accent(expectTitle, expectAccent)}</h2>
+                    <div className="spx-expect">
                         {expect.map((e) => (
-                            <div className="spx-expect-col" key={e.h}>
+                            <div className="spx-expect-col" key={e.h} data-reveal>
+                                <ServiceIcon name={e.icon} size={36} className="spx-expect-icon" />
                                 <h3>{e.h}</h3>
                                 <p>{e.p}</p>
                             </div>
@@ -212,7 +244,7 @@ export default function ServicePageLayout({
 
             <section className="sp-faq spx-band-tint">
                 <div className="container">
-                    <h2 className="section-title">{accent(faqTitle, faqAccent)}</h2>
+                    <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
                     <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
                 </div>
             </section>
@@ -255,16 +287,12 @@ export default function ServicePageLayout({
                 .spx .proof-author { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; letter-spacing: 0.04em; color: var(--color-text-grey); }
                 .spx .proof-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
                 .spx .spx-reviews.proof-section { padding: 48px 0 24px; overflow: visible; }
-                @media (max-width: 1024px) {
-                    .spx .proof-quotes {
-                        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
-                        gap: 16px; padding: 8px 0 12px; scrollbar-width: none;
-                        border-top: 1px solid rgba(16,42,51,0.14);
-                    }
-                    .spx .proof-quotes::-webkit-scrollbar { display: none; }
-                    .spx .proof-quote { flex: 0 0 82%; scroll-snap-align: start; padding: 26px 0; border-right: none; }
-                    .spx .proof-quote:not(:first-child) { padding-left: 0; }
-                    .spx .proof-quote p { font-size: 0.98rem; margin-bottom: 18px; }
+                /* phone: only two quotes, so stack them; no carousel (owner, 4 Dec) */
+                @media (max-width: 768px) {
+                    .spx .proof-quotes { display: block; }
+                    .spx .proof-quote, .spx .proof-quote:not(:first-child) { padding: 24px 0; border-right: none; border-bottom: 1px solid rgba(16,42,51,0.14); }
+                    .spx .proof-quote:last-child { border-bottom: none; }
+                    .spx .proof-quote p { font-size: 0.98rem; margin-bottom: 16px; }
                 }
                 .spx-reviews { padding: 32px 0 0; }
                 .spx-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
@@ -289,6 +317,28 @@ export default function ServicePageLayout({
                     font-size: 0.95rem; letter-spacing: 0; color: var(--color-text-slate);
                 }
 
+                /* ---------- Kommons-style hero: full-bleed photo, rounded bottom ---------- */
+                .spx-hero { position: relative; margin-top: -100px; }
+                .spx-hero-media {
+                    position: relative; height: min(88vh, 820px); min-height: 560px;
+                    border-radius: 0 0 40px 40px; overflow: hidden; background: #DDE9EE;
+                }
+                .spx-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .spx-hero-scrim {
+                    position: absolute; inset: 0;
+                    background: linear-gradient(90deg, rgba(247,250,252,0.94) 0%, rgba(247,250,252,0.78) 34%, rgba(247,250,252,0) 62%);
+                }
+                .spx-hero-copy { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-38%); }
+                .spx-hero-copy .svc-hero-title { max-width: 14ch; }
+                .spx-hero-copy .svc-hero-lead { max-width: 40ch; }
+
+                /* ---------- scroll fade-in (only once JS has armed it) ---------- */
+                .spx-motion [data-reveal] {
+                    transition: opacity 400ms var(--ease), transform 400ms var(--ease), filter 400ms var(--ease);
+                    transition-delay: var(--d, 0ms);
+                }
+                .spx-motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(20px); filter: blur(6px); }
+
                 /* ---------- bands: alternate white and the homepage's faint tint ---------- */
                 .spx-reviews { background: #fff; padding-bottom: 32px; }
                 .spx-band-white { background: #fff; }
@@ -303,9 +353,9 @@ export default function ServicePageLayout({
                     margin: 0; border-radius: 20px; overflow: hidden; background: #FCFDFD;
                     border: 1px solid var(--hl); display: flex; flex-direction: column;
                 }
-                .spx-fit-img { aspect-ratio: 4 / 3; background: #EAF3F6; }
-                .spx-fit-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-                .spx-fit-body { padding: 24px 26px 28px; border-top: 1px solid var(--hl); }
+                .spx-fit-icon { color: var(--color-primary-deep); margin: 28px 26px 0; }
+                .spx-fit-card { background: #fff; box-shadow: 0 1px 2px rgba(16,42,51,0.04); }
+                .spx-fit-body { padding: 18px 26px 28px; }
                 .spx-fit-body h3 {
                     font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: -0.01em;
                     font-size: 1.5rem; line-height: 1.2; color: var(--color-text-charcoal); margin: 0 0 10px;
@@ -412,6 +462,7 @@ export default function ServicePageLayout({
                 .spx-expect { margin-top: 40px; border-top: 1px solid var(--hl); }
                 .spx-expect-col { padding: 36px 36px 8px; border-left: 1px solid var(--hl); }
                 .spx-expect-col:first-child { padding-left: 0; border-left: 0; }
+                .spx-expect-icon { color: var(--color-primary-deep); margin-bottom: 14px; display: block; }
                 .spx-expect-col h3 {
                     font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.6rem;
                     letter-spacing: -0.01em; color: var(--color-text-charcoal); margin: 0 0 10px;
@@ -450,7 +501,16 @@ export default function ServicePageLayout({
                         margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px;
                     }
                     .spx-rail::-webkit-scrollbar { display: none; }
-                    .spx-rail > * { flex: 0 0 82%; scroll-snap-align: start; }
+                    .spx-rail > * { flex: 0 0 80%; scroll-snap-align: start; }
+                    .spx-hero { margin-top: 0; }
+                    .spx-hero-media { height: 62vh; min-height: 380px; border-radius: 0 0 28px 28px; }
+                    .spx-hero-scrim { display: none; }
+                    .spx-hero-copy { position: static; transform: none; padding-top: 28px; }
+                    .spx-expect { display: block; border-top: 0; margin-top: 20px; }
+                    .spx-expect-col { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; padding: 18px 0; border-left: 0; border-top: 1px solid var(--hl); }
+                    .spx-expect-col:first-child { padding-left: 0; }
+                    .spx-expect-icon { grid-row: span 2; margin: 2px 0 0; }
+                    .spx-expect-col h3 { margin-bottom: 4px; }
                     .spx-review-rail { gap: 14px; }
                     .spx-review { padding: 22px 22px 18px; gap: 16px; }
                     .spx-review p { font-size: 1.08rem; }
@@ -469,7 +529,8 @@ export default function ServicePageLayout({
                     .spx-stepline li { padding: 0 12px; }
                     .spx-expect { margin-top: 24px; border-top: 0; gap: 14px; }
                     .spx-expect-col { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--hl); }
-                    .spx-expect-col h3 { font-size: 1.4rem; }
+                    .spx-expect-icon { color: var(--color-primary-deep); margin-bottom: 14px; display: block; }
+                .spx-expect-col h3 { font-size: 1.4rem; }
                 }
             `}</Style>
         </div>
