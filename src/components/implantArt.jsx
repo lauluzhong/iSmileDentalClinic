@@ -14,20 +14,20 @@ const LINE = '#B9D7E2';
 const ToothPath = 'M8 2C3 2 1 8 2.5 15c1 5 2.5 13 4.5 18 1 3 3.5 2.5 4-1l1.5-8c.5-2 2.5-2 3 0l1.5 8c.5 3.5 3 4 4 1 2-5 3.5-13 4.5-18C26.5 8 24.5 2 19.5 2c-2.5 0-4 1.5-5.75 1.5S10.5 2 8 2Z';
 
 const Tooth = ({ x, y, s = 1, className = '', fill = '#fff' }) => (
-    <g transform={`translate(${x} ${y}) scale(${s})`} className={className}>
+    <g className={className}><g transform={`translate(${x} ${y}) scale(${s})`}>
         <path d={ToothPath} fill={fill} stroke={LINE} strokeWidth="1.2" />
-    </g>
+    </g></g>
 );
 
 const Crown = ({ x, y, className = '' }) => (
-    <path className={className} transform={`translate(${x} ${y})`} d="M4 0C0 0-1 6 1 12h24c2-6 1-12-3-12-2.5 0-4 1.5-6 1.5S6.5 0 4 0Z" fill="#fff" stroke={LINE} strokeWidth="1.2" />
+    <g className={className}><path transform={`translate(${x} ${y})`} d="M4 0C0 0-1 6 1 12h24c2-6 1-12-3-12-2.5 0-4 1.5-6 1.5S6.5 0 4 0Z" fill="#fff" stroke={LINE} strokeWidth="1.2" /></g>
 );
 
 const Screw = ({ x, y, className = '' }) => (
-    <g transform={`translate(${x} ${y})`} className={className}>
+    <g className={className}><g transform={`translate(${x} ${y})`}>
         <rect x="0" y="0" width="12" height="26" rx="3" fill="#9FB4BD" />
         {[4, 9, 14, 19].map((t) => <rect key={t} x="-1.5" y={t} width="15" height="2.4" rx="1.2" fill="#7F959E" />)}
-    </g>
+    </g></g>
 );
 
 const Jaw = () => (
