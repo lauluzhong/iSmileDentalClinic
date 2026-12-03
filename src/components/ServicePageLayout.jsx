@@ -47,7 +47,7 @@ function FitCards({ items }) {
         <>
             <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
                 {items.map((it, k) => (
-                    <article className="spx-fit-card" key={it.h} data-reveal style={{ '--d': `${k * 80}ms` }}>
+                    <article className="spx-fit-card" key={it.h}>
                         <ServiceIcon name={it.icon} size={52} className="spx-fit-icon" />
                         <div className="spx-fit-body">
                             <h3>{it.h}</h3>
@@ -80,21 +80,23 @@ function ReviewCards({ authors }) {
     }).filter(Boolean).slice(0, 3);
     if (!picks.length) return null;
     return (
-        <section className="spx-reviews proof-section" aria-label="Google reviews">
+        <section className="spx-reviews" aria-label="Google reviews">
             <div className="container">
-                <div className="proof-quotes" style={{ '--cols': picks.length }}>
+                <h2 className="section-title" data-reveal>What patients <em>say</em></h2>
+                <div className="spx-rail spx-review-rail">
                     {picks.map((q) => (
-                        <blockquote key={q.author} className="proof-quote" data-reveal>
-                            <p>“{q.text}”</p>
-                            <footer className="proof-author">
+                        <figure key={q.author} className="spx-review">
+                            <blockquote><p>“{q.text}”</p></blockquote>
+                            <figcaption>
                                 {q.avatar
                                     ? <img src={q.avatar} alt="" aria-hidden="true" loading="eager" width="36" height="36" />
                                     : <span className="spx-mono" aria-hidden="true">{q.author[0].toUpperCase()}</span>}
-                                <span>{titleName(q.author)}</span>
-                            </footer>
-                        </blockquote>
+                                <span>{firstName(q.author)} · Google review</span>
+                            </figcaption>
+                        </figure>
                     ))}
                 </div>
+                <Link to="/reviews" className="spx-compare-link spx-all-reviews">Read all reviews <ArrowRight size={16} /></Link>
             </div>
         </section>
     );
@@ -481,6 +483,23 @@ export default function ServicePageLayout({
                 .sp-cta .statement { margin-bottom: 18px; }
                 .sp-cta-text { font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate); max-width: 460px; margin: 0 auto 32px; }
 
+
+                /* ---------- round 6 (4 Dec): reviews as cards ---------- */
+                .spx-reviews { padding: var(--space-section-lg) 0 var(--space-section) !important; }
+                .spx-review-rail { margin-top: 40px; }
+                .spx-review { background: #fff; box-shadow: 0 1px 2px rgba(16,42,51,0.04); }
+                .spx-review figcaption img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+                .spx-all-reviews { margin-top: 28px; min-height: 44px; }
+
+                /* ---------- Kommons hero: words sit on the photo ---------- */
+                .spx-hero-scrim { background: linear-gradient(180deg, rgba(8,28,36,0.28) 0%, rgba(8,28,36,0) 22%, rgba(8,28,36,0) 42%, rgba(8,28,36,0.72) 100%) !important; display: block !important; }
+                .spx-hero-copy { top: auto !important; bottom: 56px; transform: none !important; }
+                .spx-hero-copy .svc-hero-title, .spx-hero-copy .svc-hero-title em { color: #fff !important; }
+                .spx-hero-copy .svc-hero-lead { color: rgba(255,255,255,0.9) !important; }
+
+                /* ---------- rails: horizontal only, snap one card at a time ---------- */
+                .spx-rail { overflow-y: hidden; overscroll-behavior-x: contain; }
+                .spx-rail > * { scroll-snap-stop: always; }
                 @media (max-width: 900px) {
                     .spx-how-grid { margin-top: 24px; }
                 }
@@ -529,7 +548,14 @@ export default function ServicePageLayout({
                     .spx-stepline li { padding: 0 12px; }
                 .spx-expect-col h3 { font-size: 1.4rem; }
                 }
-            `}</Style>
+            
+                @media (max-width: 768px) {
+                    .spx-hero-media { height: 86svh !important; min-height: 560px; }
+                    .spx-hero-copy { position: absolute !important; bottom: 32px; padding-top: 0 !important; }
+                    .spx-review-rail { margin-top: 24px; }
+                    .spx-rail > * { flex-basis: 86%; }
+                }
+`}</Style>
         </div>
     );
 }
