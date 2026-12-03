@@ -15,6 +15,7 @@ const CosmeticDentistry = () => {
 
     return (
         <SpecialtyLayout
+            reviews={[{"author": "Sue Lynn Tiong", "excerpt": "…creating natural-looking veneers, they consistently deliver. Treatment approach is holistic and focused on long-term oral health"}]}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>
