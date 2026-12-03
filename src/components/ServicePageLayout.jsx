@@ -442,7 +442,7 @@ export default function ServicePageLayout({
                     .spx-review-rail { gap: 14px; }
                     .spx-review { padding: 22px 22px 18px; gap: 16px; }
                     .spx-review p { font-size: 1.08rem; }
-                    .spx-tabs { gap: 24px; margin-top: 24px; }
+                    .spx-tabs { gap: 22px; margin-top: 24px; }
                     .spx-tab { font-size: 0.98rem; }
                     .spx-panel { padding-top: 24px; min-height: 0; }
                     .spx-panel-text { font-size: var(--fs-body); }

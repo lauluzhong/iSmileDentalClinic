@@ -36,7 +36,7 @@ const DentalImplants = () => {
             fit={[
                 { label: 'Missing tooth', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
                 { label: 'Loose denture', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
-                { label: 'Tooth must come out', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
+                { label: 'Must come out', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
             ]}
             optionsTitle="Your options, honestly"
             options={[
