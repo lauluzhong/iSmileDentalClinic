@@ -53,7 +53,7 @@ const SERVICE_GROUPS = [
     to: '/services/straighten',
     ms: 'Luruskan gigi', zh: '矫正牙齿', msLine: 'Ortodontik', zhLine: '正畸',
     items: [
-      ['/services/straighten/clear-aligners', 'Pendakap gigi lutsinar (clear aligners)', 'Tray lutsinar yang boleh ditanggal, seperti Invisalign, Angel Aligner dan ClearSmile.', '隐形牙套', '可拆卸的透明牙套，例如 Invisalign、Angel Aligner 和 ClearSmile。'],
+      ['/services/straighten/clear-aligners', 'Pendakap gigi lutsinar (clear aligners)', 'Tray lutsinar yang boleh ditanggal, seperti Invisalign, Angel Aligner, Dr Clear Aligners dan Smartee.', '隐形牙套', '可拆卸的透明牙套，例如 Invisalign、Angel Aligner、Dr Clear Aligners 和 Smartee。'],
       ['/services/straighten', 'Pendakap gigi (besi dan lutsinar)', 'Braces tetap dengan bracket besi atau bracket lutsinar.', '牙套（金属和透明托槽）', '固定式牙套，有金属托槽和透明托槽。'],
       ['/services/straighten', 'Alat boleh tanggal', 'Alat untuk pergerakan gigi kecil dan membantu tumbesaran, digunakan pada peringkat awal.', '活动矫正器', '用于轻微牙齿移动和生长引导的早期矫正器。'],
       ['/services/straighten', 'Retainer', 'Alat yang dibuat khas untuk mengekalkan kedudukan gigi selepas rawatan.', '保持器', '量身定做，在矫正后帮助牙齿保持位置。'],

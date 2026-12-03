@@ -26,7 +26,7 @@ content_type: educational
 
 "How long will it take?" is often the first question we hear. With clear aligners, the answer depends entirely on the unique starting point of your smile. While some cases are simple fixes, others require more complex movements that take time and precision to achieve the perfect result.
 
-While we carry industry-leading clear aligner brands like Invisalign, Angel, and ClearSmile, understanding what goes into your personalized treatment plan can help manage expectations and ensure a successful outcome.
+While we carry industry-leading clear aligner brands like Invisalign, Angel, Dr Clear Aligners and Smartee, understanding what goes into your personalized treatment plan can help manage expectations and ensure a successful outcome.
 
 <p>To learn more about our approach to straightening teeth, visit our <a href="https://ismile.com.my/services/straighten">teeth straightening service</a> page.</p>
 
