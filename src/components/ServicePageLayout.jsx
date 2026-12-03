@@ -459,7 +459,7 @@ export default function ServicePageLayout({
                 .spx-how--dark .loop-video { background: #0B2F3C; }
 
                 /* ---------- what to expect: hairline columns ---------- */
-                .spx-expect { margin-top: 40px; border-top: 1px solid var(--hl); }
+                .spx-expect { margin-top: 40px; border-top: 1px solid var(--hl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
                 .spx-expect-col { padding: 36px 36px 8px; border-left: 1px solid var(--hl); }
                 .spx-expect-col:first-child { padding-left: 0; border-left: 0; }
                 .spx-expect-icon { color: var(--color-primary-deep); margin-bottom: 14px; display: block; }
