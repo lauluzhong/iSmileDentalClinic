@@ -1,59 +1,75 @@
 {
   "as_of": "2026-12-03",
-  "mode": "midday",
+  "mode": "eod",
   "fresh": true,
-  "generated_myt": "2026-12-03 12:05",
+  "generated_myt": "2026-12-03 19:50",
   "source_max_paydate": "2026-12-03",
   "source_max_procdate": "2026-12-03",
   "today": {
-    "collected": 2090.0,
-    "produced": 2660.0,
-    "patients_seen": 5,
+    "collected": 7900.0,
+    "produced": 17200.0,
+    "patients_seen": 25,
     "new_patients": 0,
     "by_paytype": {
-      "Credit Card": 2090.0
+      "Credit Card": 7150.0,
+      "PBB QR": 750.0
     }
   },
   "mtd": {
-    "collected": 21255.0,
-    "produced": 24680.0,
+    "collected": 27215.0,
+    "produced": 39220.0,
     "trading_days": 3,
-    "avg_per_trading_day": 7085.0,
-    "run_rate_26d": 184210.0,
+    "avg_per_trading_day": 9071.67,
+    "run_rate_26d": 235863.33,
     "by_paytype": {
-      "Credit Card": 16995.0,
-      "PBB QR": 3280.0,
+      "Credit Card": 22205.0,
+      "PBB QR": 4030.0,
       "Cash": 540.0,
       "Internet Banking": 440.0
     }
   },
-  "booked_next_14d": 298,
+  "booked_next_14d": 269,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 159,
-      "booked_min": 8350,
+      "appts": 160,
+      "booked_min": 8270,
       "capacity_min": 11120,
-      "pct": 75.08992805755396
+      "pct": 74.37050359712231
     },
     "next_14d": {
       "days": 14,
-      "appts": 261,
-      "booked_min": 13600,
+      "appts": 262,
+      "booked_min": 13460,
       "capacity_min": 22240,
-      "pct": 61.15107913669065
+      "pct": 60.52158273381295
     }
   },
   "doctors_worked": {
-    "count": 2,
+    "count": 3,
     "abbrs": [
       "Azeli",
+      "Ling",
       "Mah"
     ]
   },
-  "utilization": null,
+  "utilization": {
+    "chair_minutes": 1030,
+    "operatories": 4,
+    "open_minutes": 480,
+    "capacity_minutes": 1920,
+    "pct": 53.6
+  },
   "pnl": {
-    "available": false,
-    "reason": "n/a (midday)"
+    "locum_est": 2308,
+    "lab_est": 2010,
+    "gp": 12882.0,
+    "overhead_day": 3385.08,
+    "ebitda_day": 9496.92,
+    "depreciation_day": 1146.54,
+    "net_day": 8350.38,
+    "visits_matched": 31,
+    "available": true,
+    "produced": 17200.0
   }
 }
