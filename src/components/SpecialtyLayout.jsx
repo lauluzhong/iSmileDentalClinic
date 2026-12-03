@@ -86,7 +86,7 @@ export default function SpecialtyLayout({
         <div className="specialty-page">
             {helmet}
 
-            <header className="svc-hero sp-hero">
+            <section className="svc-hero sp-hero">
                 <div className="container svc-hero-grid">
                     <div className="svc-hero-copy">
                         <h1 className="svc-hero-title">{accent(title, titleAccent)}</h1>
@@ -97,7 +97,7 @@ export default function SpecialtyLayout({
                     </div>
                     {image && <HeroPhoto src={image} alt={imageAlt || title} position={imagePosition} />}
                 </div>
-            </header>
+            </section>
 
             {(leadRest || (numbers && numbers.length) || subline) && (
                 <section className="svc-body sp-lead-rest">

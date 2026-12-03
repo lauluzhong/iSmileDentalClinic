@@ -33,7 +33,7 @@ const StickyActionBar = () => {
         });
         const scan = () => {
             document.querySelectorAll('.btn-primary').forEach((el) => {
-                if (!el.closest('.sticky-action-bar, header, .header, footer, [role="dialog"]')) io.observe(el);
+                if (!el.closest('.sticky-action-bar, .header, footer, [role="dialog"]')) io.observe(el);
             });
         };
         scan();
