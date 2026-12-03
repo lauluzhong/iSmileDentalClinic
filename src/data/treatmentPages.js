@@ -14,7 +14,7 @@ export const TREATMENT_PAGES = {
         image: '/images/invisalign_hand.png',
         title: 'Clear Aligners', titleAccent: 'Aligners',
         lead: 'Straighten your teeth with clear trays you can take out. No brackets, no wires, and most people will not notice you are wearing them.',
-        reviews: ['YP Phang'],
+        reviews: [],
         fit: [
             { icon: 'crooked', h: 'Crowded or crooked teeth', p: 'Aligners move teeth gently into line, one set of trays at a time.' },
             { icon: 'tooth-gap', h: 'Gaps between teeth', p: 'Small spaces can be closed slowly, without anything fixed to your teeth.' },
@@ -123,7 +123,7 @@ export const TREATMENT_PAGES = {
         image: '/images/sensitivity_hero_1765825197668.png',
         title: 'Root Canal Treatment', titleAccent: 'Treatment',
         lead: 'Save a painful, infected tooth instead of losing it. Most people say it feels no worse than a filling.',
-        reviews: [{ author: 'mike ngui', excerpt: 'My fear of being in the dentist chair has been completely removed by the gentle care I received.' }, 'Rosniza Tahir'],
+        reviews: [{ author: 'mike ngui', excerpt: 'My fear of being in the dentist chair has been completely removed by the gentle care I received.' }],
         fit: [
             { icon: 'ache', h: 'A tooth that aches', p: 'Lasting pain, often worse with hot or cold, or at night.' },
             { icon: 'swelling', h: 'Swelling or a gum bump', p: 'Signs an infection has reached the root.' },
@@ -179,7 +179,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_protect.png',
         title: 'Wisdom Tooth Surgery', titleAccent: 'Surgery',
         lead: 'Careful removal of wisdom teeth that are stuck, painful or crowding your mouth.',
-        reviews: [{ author: 'Sean Ho', excerpt: '…would warn me before any sort of pain arose and ensured that I was comfortable throughout.' }, 'Sandra Tai'],
+        reviews: [{ author: 'Sean Ho', excerpt: '…would warn me before any sort of pain arose and ensured that I was comfortable throughout.' }],
         fit: [
             { icon: 'ache', h: 'Pain at the back', p: 'A sore, swollen gum behind your last tooth.' },
             { icon: 'stuck', h: 'A tooth stuck under the gum', p: 'Wisdom teeth that cannot come through properly.' },

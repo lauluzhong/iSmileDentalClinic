@@ -47,7 +47,7 @@ Root canal treatment removes the infected tissue, cleans and shapes the inside o
 
 The treatment is done under local anaesthetic. It can take more than one visit, depending on the tooth and the infection. A back tooth that has had root canal treatment often needs a crown afterwards to protect it from breaking.
 
-Not every tooth can be saved this way. Your dentist will examine the tooth, take X-rays and tell you honestly whether root canal treatment is likely to work or whether another option makes more sense.`,
+Not every tooth can be saved this way. Your dentist will examine the tooth, take X-rays and tell you plainly whether root canal treatment is likely to work or whether another option makes more sense.`,
     },
     {
       heading: 'Wisdom teeth',
