@@ -28,7 +28,7 @@ const DentalImplants = () => {
             )}
             image="/images/service_replace.png"
             heroImage="/images/services/implants-hero"
-            imagePosition="50% 40%"
+            imagePosition="58% 40%"
             title="Dental Implants"
             titleAccent="Implants"
             lead="Missing a tooth? An implant gives you a new tooth that looks, feels and works like a natural one."
