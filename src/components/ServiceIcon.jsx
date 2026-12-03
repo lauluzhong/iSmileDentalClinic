@@ -14,6 +14,45 @@ const TOOTH = 'M5 0C1.6 0 0 3.2.8 7.6c.7 3.8 1.5 8.4 2.4 12.2.6 2.5 2.6 2.3 3-.3
 const Tooth = ({ x, y, s = 1, ...rest }) => <path d={TOOTH} transform={`translate(${x} ${y}) scale(${s})`} vectorEffect="non-scaling-stroke" {...rest} />;
 
 const ICONS = {
+    // Three teeth at uneven angles.
+    crooked: (<><g transform="rotate(-12 9 20)"><Tooth x={4} y={12} s={0.6} /></g><Tooth x={18.5} y={14} s={0.6} /><Tooth x={33} y={11} s={0.6} /><path d="M3 36c7 2 13 2 21 0s14-2 21 0" /></>),
+    // A clear tray: a soft U shape with an inner line.
+    aligner: (<><path d="M8 16c0 14 7 22 16 22s16-8 16-22" /><path d="M14 16c0 10 4 16 10 16s10-6 10-16" /><path d="M8 16h6M34 16h6" /></>),
+    // A tooth with a chipped corner.
+    chip: (<><path d="M17 9c-4 0-6 3-5.2 8 .8 4.5 1.8 10 2.9 14.5.7 3 3.1 2.8 3.6-.3l1-6c.4-1.8 2.8-1.8 3.2 0l1 6c.5 3.1 2.9 3.3 3.6.3 1.1-4.5 2.1-10 2.9-14.5.4-2.6 0-4.6-1.2-6l-3.3 3-2.5-3.5c-1.2.5-2 .9-3.3.9-1.4 0-2.2-.8-3.7-.8Z" /><path d="M35 6l3-3M37 10h4" /></>),
+    // A flat-topped worn tooth.
+    worn: (<><path d="M13 14h22c1 6-.4 12-2 18-.7 3-3.1 2.8-3.6-.3l-1-5c-.4-1.8-2.8-1.8-3.2 0l-1 5c-.5 3.1-2.9 3.3-3.6.3-1.6-6-3-12-1.6-18Z" /><path d="M12 9h24" strokeDasharray="2 3" /></>),
+    // A simple smile arc with teeth line.
+    smile: (<><path d="M8 20c4 10 10 14 16 14s12-4 16-14" /><path d="M8 20c10 3 22 3 32 0" /><path d="M18 21.5v4M24 22v5M30 21.5v4" /></>),
+    // A nose with breath lines.
+    breathing: (<><path d="M22 6c-1 8-6 16-6 22 0 3 2 5 5 5 1.5 0 2.5-1 3-2 .5 1 1.5 2 3 2" /><path d="M10 38c3-1.5 6-1.5 9 0M29 38c3-1.5 6-1.5 9 0M14 43c3-1.5 6-1.5 9 0" /></>),
+    // A tongue shape resting under an arch.
+    tongue: (<><path d="M6 16c6-6 30-6 36 0" /><path d="M14 22c0 10 4 18 10 18s10-8 10-18c-6-2-14-2-20 0Z" /><path d="M24 24v10" /></>),
+    // A small tooth with a star.
+    'first-visit': (<><Tooth x={12} y={14} s={0.85} /><path d="M37 6l1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.5-3 1.5.6-3.2-2.4-2.3 3.3-.5Z" /></>),
+    // A shield.
+    shield: (<><path d="M24 5 9 11v11c0 9 6 16 15 20 9-4 15-11 15-20V11Z" /><path d="m17 24 5 5 9-10" /></>),
+    // A tooth with ache lines.
+    ache: (<><Tooth x={15} y={12} s={1} /><path d="M7 10l4 3M5 20h5M41 10l-4 3M43 20h-5" /></>),
+    // A swollen cheek curve beside a tooth.
+    swelling: (<><Tooth x={8} y={14} s={0.8} /><path d="M30 8c8 4 12 10 12 16s-4 12-12 16" /><path d="M30 16c4 2 6 5 6 8s-2 6-6 8" /></>),
+    // A tooth with a few stain dots.
+    stain: (<><Tooth x={15} y={10} s={1} /><path d="M21 16h.01M26 19h.01M22 22h.01" strokeWidth="3" /></>),
+    // A calendar.
+    calendar: (<><rect x="8" y="11" width="32" height="28" rx="4" /><path d="M8 19h32M16 7v8M32 7v8M17 27h4M27 27h4M17 33h4" /></>),
+    // A tooth lying sideways under a gum line.
+    stuck: (<><path d="M4 18c7 2 13 2 20 0s13-2 20 0" /><g transform="rotate(-70 21 32)"><Tooth x={14} y={22} s={0.75} /></g></>),
+    // Gum line with a drop.
+    gums: (<><Tooth x={8} y={8} s={0.7} /><Tooth x={26} y={8} s={0.7} /><path d="M4 30c7-3 13-3 20 0s13 3 20 0" /><path d="M24 34c-2 3-3 4.5-3 6a3 3 0 0 0 6 0c0-1.5-1-3-3-6Z" /></>),
+    // Upper and lower teeth not meeting.
+    bite: (<><path d="M8 12h32v6c-4 2-8 2-11 0-3 2-7 2-10 0-4 2-8 2-11 0Z" /><path d="M12 36h32v-6c-4-2-8-2-11 0-3-2-7-2-10 0-4-2-8-2-11 0Z" /></>),
+    // Teeth with a wire and brackets.
+    braces: (<><Tooth x={4} y={12} s={0.6} /><Tooth x={18.5} y={12} s={0.6} /><Tooth x={33} y={12} s={0.6} /><path d="M3 19h42" /><rect x="7.5" y="16.5" width="4" height="5" rx="1" /><rect x="22" y="16.5" width="4" height="5" rx="1" /><rect x="36.5" y="16.5" width="4" height="5" rx="1" /></>),
+    // A tooth with a small hole.
+    cavity: (<><Tooth x={15} y={10} s={1} /><circle cx="24" cy="17" r="2.5" /></>),
+    // A full denture arch.
+    denture: (<><path d="M6 30c0-10 8-18 18-18s18 8 18 18" /><path d="M6 30c4 4 10 6 18 6s14-2 18-6" /><path d="M13 21l2 4M19 17l1 4M24 16v4M29 17l-1 4M35 21l-2 4" /></>),
+
     // A row of teeth with one missing: two teeth, a dashed space, a gum line.
     'tooth-gap': (
         <>

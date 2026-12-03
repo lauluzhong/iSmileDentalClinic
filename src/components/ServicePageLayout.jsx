@@ -105,7 +105,7 @@ function ReviewCards({ authors }) {
 export default function ServicePageLayout({
     helmet, title, titleAccent, lead, image, heroImage, imageAlt, imagePosition, reviews = [],
     fitTitle, fitAccent, fit = [],
-    howTitle, howAccent, howIntro, video, steps = [], expectTitle, expectAccent, expect = [],
+    howTitle, howAccent, howIntro, video, explainer, steps = [], expectTitle, expectAccent, expect = [],
     faqTitle = 'Common questions', faqAccent = 'questions', compareText, compareLink, compareHref,
     midText, faqs = [], faqIdPrefix, faqAnalyticsLabel,
     ctaTitle, ctaText, ctaButtonLabel, bookingLabel, bookingSource, relatedKey,
@@ -122,7 +122,7 @@ export default function ServicePageLayout({
         let live = true;
         const mode = dark ? 'dark' : 'light';
         const tries = [
-            { src: `/videos/implant-explainer-${mode}.mp4`, poster: `/videos/implant-explainer-${mode}-poster.png`, explainer: true },
+            ...(explainer ? [{ src: `${explainer}-${mode}.mp4`, poster: `${explainer}-${mode}-poster.png`, explainer: true }] : []),
             ...(dark ? [{ src: video.src.replace(/\.mp4$/, '-dark.mp4'), poster: video.poster.replace(/\.png$/, '-dark.png'), explainer: false }] : []),
         ];
         (async () => {
@@ -203,22 +203,36 @@ export default function ServicePageLayout({
                 <div className="container">
                     <h2 className="section-title" data-reveal>{accent(howTitle, howAccent)}</h2>
                     {howIntro && <p className="spx-intro">{howIntro}</p>}
-                    <div className="spx-how-grid" data-reveal>
-                        {video && (
-                            <LoopVideo
-                                {...video}
-                                key={clip.src}
-                                src={clip.src}
-                                poster={clip.poster || video.poster}
-                                explainer={clip.explainer}
-                            />
-                        )}
-                    </div>
-                    <ol className="spx-stepline">
-                        {steps.map((st, k) => (
-                            <li key={st.short}><span className="spx-stepline-num">{pad(k + 1)}</span>{st.short}</li>
-                        ))}
-                    </ol>
+                    {video ? (
+                        <>
+                            <div className="spx-how-grid" data-reveal>
+                                <LoopVideo
+                                    {...video}
+                                    key={clip.src}
+                                    src={clip.src}
+                                    poster={clip.poster || video.poster}
+                                    explainer={clip.explainer}
+                                />
+                            </div>
+                            <ol className="spx-stepline">
+                                {steps.map((st, k) => (
+                                    <li key={st.short}><span className="spx-stepline-num">{pad(k + 1)}</span>{st.short}</li>
+                                ))}
+                            </ol>
+                        </>
+                    ) : (
+                        <ol className="spx-steprows">
+                            {steps.map((st, k) => (
+                                <li key={st.short} data-reveal>
+                                    <span className="spx-steprows-num">{pad(k + 1)}</span>
+                                    <div>
+                                        <h3>{st.short}</h3>
+                                        {st.note && <p>{st.note}</p>}
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    )}
                 </div>
             </section>
 
@@ -237,12 +251,12 @@ export default function ServicePageLayout({
                 </div>
             </section>
 
-            <section className="spx-mid spx-band-white">
+            {midText && <section className="spx-mid spx-band-white">
                 <div className="container">
                     <p>{midText}</p>
                     <Button onClick={() => book('mid')}>{ctaButtonLabel}</Button>
                 </div>
-            </section>
+            </section>}
 
             <section className="sp-faq spx-band-tint">
                 <div className="container">
@@ -500,6 +514,14 @@ export default function ServicePageLayout({
                 /* ---------- rails: horizontal only, snap one card at a time ---------- */
                 .spx-rail { overflow-y: hidden; overscroll-behavior-x: contain; }
                 .spx-rail > * { scroll-snap-stop: always; }
+
+                /* ---------- steps without a video: numbered hairline rows ---------- */
+                .spx-steprows { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--hl); }
+                .spx-steprows li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--hl); }
+                .spx-steprows-num { font-family: var(--font-accent); font-style: italic; font-size: 1.6rem; line-height: 1.1; color: var(--color-primary-deep); }
+                .spx-steprows h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--color-text-charcoal); margin: 2px 0 0; }
+                .spx-steprows p { font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-slate); margin: 6px 0 0; max-width: 60ch; }
+                @media (max-width: 768px) { .spx-steprows { margin-top: 24px; } .spx-steprows li { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 18px 0; } }
                 @media (max-width: 900px) {
                     .spx-how-grid { margin-top: 24px; }
                 }

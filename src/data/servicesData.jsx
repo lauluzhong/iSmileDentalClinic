@@ -11,11 +11,13 @@ export const servicesData = {
         hero: "Healthy Teeth. For Life.",
         description: "Competent and committed services to help you maintain a healthy smile.",
         services: [
-            { name: "Comprehensive Examination and Diagnosis", desc: "Detailed evaluation to cover your oral health for accurate diagnosis and treatment planning." },
-            { name: "Scaling & Polishing", desc: "Professional cleaning to remove plaque, tartar, and surface stains." },
-            { name: "Tooth Fillings", desc: "Restoring decayed teeth with high-quality tooth-coloured materials." },
+            { name: "Comprehensive Examination and Diagnosis", desc: "Detailed evaluation to cover your oral health for accurate diagnosis and treatment planning.", path: "/services/protect/check-up-cleaning" },
+            { name: "Scaling & Polishing", desc: "Professional cleaning to remove plaque, tartar, and surface stains.", path: "/services/protect/check-up-cleaning" },
+            { name: "Tooth Fillings", desc: "Restoring decayed teeth with high-quality tooth-coloured materials.", path: "/services/protect/fillings" },
             { name: "Root Canal Treatment", desc: "Saving infected teeth by removing damaged pulp and sealing the root.", path: "/services/protect/root-canal" },
-            { name: "Wisdom Tooth Surgery", desc: "Safe removal of impacted wisdom teeth to prevent pain and crowding.", path: "/services/protect/wisdom-tooth" }
+            { name: "Wisdom Tooth Surgery", desc: "Safe removal of impacted wisdom teeth to prevent pain and crowding.", path: "/services/protect/wisdom-tooth" },
+            { name: "Crowns & Bridges", desc: "Tooth-coloured crowns to protect weak teeth, and bridges to fill a gap.", path: "/services/protect/crowns-bridges" },
+            { name: "Toothache & Emergencies", desc: "In pain or broke a tooth? We find you the earliest slot we can.", path: "/services/protect/toothache-emergency" }
         ],
         tier1: {
             title: "Root Canal Treatment",
@@ -41,7 +43,7 @@ export const servicesData = {
         description: "Modern orthodontic solutions for children, teens, and adults.",
         services: [
             { name: "Clear Aligners", desc: "Invisible, removable trays (Invisalign / Angel / Dr Clear / Smartee) for discreet straightening.", path: "/services/straighten/clear-aligners" },
-            { name: "Fixed Appliances (Metal & Clear Brackets)", desc: "Powered by the latest Damon Ultima, Q2, and Clear 2 technology." },
+            { name: "Fixed Appliances (Metal & Clear Brackets)", desc: "Powered by the latest Damon Ultima, Q2, and Clear 2 technology.", path: "/services/straighten/braces" },
             { name: "Removable Appliances", desc: "Early intervention devices for minor tooth movements and growth." },
             { name: "Retainers", desc: "Custom devices (Hawley/Essix) to maintain your new smile after treatment." }
         ],
@@ -72,10 +74,10 @@ export const servicesData = {
         description: "Restoring function and aesthetics for a complete, confident smile.",
         services: [
             { name: "Dental Implants", desc: "Permanent, natural-looking replacements for missing tooth roots.", path: "/services/replace/dental-implants" },
-            { name: "Dental Bridges", desc: "Fixed restoration to bridge the gap created by one or more missing teeth." },
-            { name: "Complete Dentures", desc: "Full replacements for missing teeth, restoring function and appearance." },
-            { name: "Partial Dentures", desc: "Removable option to replace several missing teeth in a row." },
-            { name: "Denture Repairs & Relines", desc: "Maintenance to ensure your dentures fit comfortably and last longer." }
+            { name: "Dental Bridges", desc: "Fixed restoration to bridge the gap created by one or more missing teeth.", path: "/services/protect/crowns-bridges" },
+            { name: "Complete Dentures", desc: "Full replacements for missing teeth, restoring function and appearance.", path: "/services/replace/dentures" },
+            { name: "Partial Dentures", desc: "Removable option to replace several missing teeth in a row.", path: "/services/replace/dentures" },
+            { name: "Denture Repairs & Relines", desc: "Maintenance to ensure your dentures fit comfortably and last longer.", path: "/services/replace/dentures" }
         ],
         tier1: {
             title: "Dental Implants",
@@ -100,11 +102,11 @@ export const servicesData = {
         hero: "Design Your Dream Smile.",
         description: "Cosmetic dental treatments tailored to your unique facial features.",
         services: [
-            { name: "Composite Veneers", desc: "Direct bonding to reshape teeth and improve aesthetics in one visit." },
-            { name: "Ceramic Veneers", desc: "Durable, high-quality porcelain shells for a flawless, lasting smile." },
+            { name: "Composite Veneers", desc: "Direct bonding to reshape teeth and improve aesthetics in one visit.", path: "/services/enhance/veneers" },
+            { name: "Ceramic Veneers", desc: "Durable, high-quality porcelain shells for a flawless, lasting smile.", path: "/services/enhance/veneers" },
             { name: "Take-Home Whitening (Gold Standard)", desc: "Customized trays and professional gels for the most stable, long-lasting results.", path: "/services/enhance/teeth-whitening" },
             { name: "In-House Whitening", desc: "Rapid clinical whitening for immediate results when time is of the essence." },
-            { name: "All-Ceramic Crowns", desc: "Strength and beauty combined for badly damaged or aesthetic teeth. Option for single-visit crown by appointment." },
+            { name: "All-Ceramic Crowns", desc: "Strength and beauty combined for badly damaged or aesthetic teeth. Option for single-visit crown by appointment.", path: "/services/protect/crowns-bridges" },
             { name: "Full Mouth Rehabilitation", desc: "Comprehensive restoration of worn down teeth to improve function, health, and appearance." }
         ],
         tier1: {
@@ -131,10 +133,10 @@ export const servicesData = {
         description: "Intentional care from young children to adolescence, focusing on growth and development.",
         services: [
             { name: "Myofunctional Orthodontics", desc: "Correcting oral habits to guide proper jaw and face growth.", path: "/services/children/myofunctional" },
-            { name: "Fissure Sealants", desc: "Protective coatings on back teeth to prevent decay in grooves." },
-            { name: "Topical Fluoride", desc: "Strengthening enamel to make teeth more resistant to cavities." },
-            { name: "Paediatric Fillings", desc: "Gentle restoration for baby teeth to maintain space and health." },
-            { name: "Baby Tooth Extraction", desc: "Careful removal of retained baby teeth to allow adult teeth to erupt." }
+            { name: "Fissure Sealants", desc: "Protective coatings on back teeth to prevent decay in grooves.", path: "/services/children/pediatric-dentistry" },
+            { name: "Topical Fluoride", desc: "Strengthening enamel to make teeth more resistant to cavities.", path: "/services/children/pediatric-dentistry" },
+            { name: "Paediatric Fillings", desc: "Gentle restoration for baby teeth to maintain space and health.", path: "/services/children/pediatric-dentistry" },
+            { name: "Baby Tooth Extraction", desc: "Careful removal of retained baby teeth to allow adult teeth to erupt.", path: "/services/children/pediatric-dentistry" }
         ],
         tier1: {
             title: "Myofunctional Orthodontics",

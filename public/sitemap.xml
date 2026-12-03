@@ -61,6 +61,41 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ismile.com.my/services/protect/check-up-cleaning</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/straighten/braces</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/crowns-bridges</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/fillings</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/toothache-emergency</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/enhance/veneers</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/replace/dentures</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ismile.com.my/services/replace/dental-implants</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

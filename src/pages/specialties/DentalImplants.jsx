@@ -44,6 +44,7 @@ const DentalImplants = () => {
             howAccent="works"
             howIntro="What happens, step by step."
             video={VIDEO}
+            explainer="/videos/implant-explainer"
             steps={[
                 { short: '3D scan' },
                 { short: 'Prep work' },

@@ -96,6 +96,7 @@ const Header = () => {
                 { name: 'Clear Aligners', path: '/services/straighten/clear-aligners' },
                 { name: 'Dental Implants', path: '/services/replace/dental-implants' },
                 { name: 'Wisdom Tooth Removal', path: '/services/protect/wisdom-tooth' },
+                { name: 'Crowns & Bridges', path: '/services/protect/crowns-bridges' },
                 { name: 'Cosmetic Dentistry', path: '/services/enhance/cosmetic-dentistry' },
                 { divider: true },
                 { label: "All Services" },

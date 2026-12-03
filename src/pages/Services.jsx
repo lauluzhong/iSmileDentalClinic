@@ -23,6 +23,13 @@ const RootCanalTreatment = lazy(() => import('./specialties/RootCanalTreatment')
 const MyofunctionalOrthodontics = lazy(() => import('./specialties/MyofunctionalOrthodontics'));
 const CosmeticDentistry = lazy(() => import('./specialties/CosmeticDentistry'));
 const PediatricDentistry = lazy(() => import('./specialties/PediatricDentistry'));
+const CheckUpCleaning = lazy(() => import('./specialties/CheckUpCleaning'));
+const Braces = lazy(() => import('./specialties/Braces'));
+const CrownsBridges = lazy(() => import('./specialties/CrownsBridges'));
+const Fillings = lazy(() => import('./specialties/Fillings'));
+const ToothacheEmergency = lazy(() => import('./specialties/ToothacheEmergency'));
+const Veneers = lazy(() => import('./specialties/Veneers'));
+const Dentures = lazy(() => import('./specialties/Dentures'));
 
 // Lazy-loaded Location Pages
 const DamansaraJaya = lazy(() => import('./locations/DamansaraJaya'));
@@ -427,6 +434,41 @@ const Services = () => {
             <Route path="children/pediatric-dentistry" element={(
                 <Suspense fallback={<Loader />}>
                     <PediatricDentistry />
+                </Suspense>
+            )} />
+            <Route path="protect/check-up-cleaning" element={(
+                <Suspense fallback={<Loader />}>
+                    <CheckUpCleaning />
+                </Suspense>
+            )} />
+            <Route path="straighten/braces" element={(
+                <Suspense fallback={<Loader />}>
+                    <Braces />
+                </Suspense>
+            )} />
+            <Route path="protect/crowns-bridges" element={(
+                <Suspense fallback={<Loader />}>
+                    <CrownsBridges />
+                </Suspense>
+            )} />
+            <Route path="protect/fillings" element={(
+                <Suspense fallback={<Loader />}>
+                    <Fillings />
+                </Suspense>
+            )} />
+            <Route path="protect/toothache-emergency" element={(
+                <Suspense fallback={<Loader />}>
+                    <ToothacheEmergency />
+                </Suspense>
+            )} />
+            <Route path="enhance/veneers" element={(
+                <Suspense fallback={<Loader />}>
+                    <Veneers />
+                </Suspense>
+            )} />
+            <Route path="replace/dentures" element={(
+                <Suspense fallback={<Loader />}>
+                    <Dentures />
                 </Suspense>
             )} />
         </Routes>
