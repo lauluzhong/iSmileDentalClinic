@@ -82,7 +82,7 @@ function ReviewCards({ authors }) {
     return (
         <section className="spx-reviews proof-section" aria-label="Google reviews">
             <div className="container">
-                <div className="proof-quotes">
+                <div className="proof-quotes" style={{ '--cols': picks.length }}>
                     {picks.map((q) => (
                         <blockquote key={q.author} className="proof-quote">
                             <p>“{q.text}”</p>
@@ -247,7 +247,7 @@ export default function ServicePageLayout({
                 .spx-note { margin-top: 32px; color: var(--color-text-grey); }
 
                 /* ---------- reviews: homepage proof styles, verbatim from Home.jsx ---------- */
-                .spx .proof-quotes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(16,42,51,0.14); }
+                .spx .proof-quotes { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); border-top: 1px solid rgba(16,42,51,0.14); }
                 .spx .proof-quote { margin: 0; padding: 44px 40px 44px 0; border-right: 1px solid rgba(16,42,51,0.14); }
                 .spx .proof-quote:last-child { border-right: none; }
                 .spx .proof-quote:not(:first-child) { padding-left: 40px; }
