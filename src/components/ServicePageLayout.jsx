@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ArrowRight, ArrowLeft } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import Button from './Button';
 import FaqAccordion from './FaqAccordion';
@@ -11,22 +12,13 @@ import LoopVideo from './LoopVideo';
 
 /**
  * PILOT treatment-page template (audit 3 Dec 2026, section 3), first used on
- * Dental Implants. Order: hero, proof, is this for you, options, how it
- * works (loop + steps), what to expect, mid button, FAQ, closing.
- * Only one solid button sits in each screenful.
+ * Dental Implants. Round 3 (4 Dec): speaks the homepage's language: Outfit
+ * headings with one Georgia-italic accent, hairlines instead of boxes,
+ * slate body text, teal only for small marks. Interactivity stays (tabs,
+ * stepper, phone carousels); the mascot video is the only playful element.
  */
-const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches;
-
-const GMark = () => (
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8Z" />
-        <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z" />
-        <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z" />
-        <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z" />
-    </svg>
-);
-
 const firstName = (a) => a.split(' ')[0].replace(/^./, (c) => c.toUpperCase());
+const pad = (n) => String(n).padStart(2, '0');
 
 function ReviewCards({ authors }) {
     const picks = authors.map(resolveReview).filter(Boolean).slice(0, 3);
@@ -34,14 +26,13 @@ function ReviewCards({ authors }) {
     return (
         <section className="spx-reviews" aria-label="Google reviews">
             <div className="container">
-                <div className="spx-card-rail">
+                <div className="spx-rail spx-review-rail">
                     {picks.map((r) => (
                         <figure className="spx-review" key={r.author}>
                             <blockquote><p>“{r.text}”</p></blockquote>
                             <figcaption>
-                                <span className="spx-avatar" aria-hidden="true">{firstName(r.author)[0]}</span>
-                                <span className="spx-who">{firstName(r.author)}</span>
-                                <span className="spx-src"><GMark /> Google review</span>
+                                <span className="spx-mono" aria-hidden="true">{firstName(r.author)[0]}</span>
+                                <span>{firstName(r.author)} · Google review</span>
                             </figcaption>
                         </figure>
                     ))}
@@ -51,41 +42,43 @@ function ReviewCards({ authors }) {
     );
 }
 
-/** Three tiles with a picture each; the chosen one shows its detail below. */
-function Chooser({ items, idPrefix, children }) {
+/** Text tabs on a hairline with an underline indicator; panel cross-fades. */
+function Tabs({ items, idPrefix, children }) {
     const [a, setA] = useState(0);
-    const cur = items[a];
+    const onKey = (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            const n = (a + (e.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length;
+            setA(n);
+            document.getElementById(`${idPrefix}-tab-${n}`)?.focus();
+        }
+    };
     return (
-        <div className="spx-chooser">
-            <div className="spx-tiles" role="tablist">
-                {items.map((it, i) => {
-                    const Art = it.art;
-                    return (
-                        <button
-                            key={it.label}
-                            type="button"
-                            role="tab"
-                            id={`${idPrefix}-tab-${i}`}
-                            aria-selected={i === a}
-                            aria-controls={`${idPrefix}-panel`}
-                            className={`spx-tile${i === a ? ' is-active' : ''}`}
-                            onClick={() => setA(i)}
-                            onMouseEnter={() => canHover() && setA(i)}
-                        >
-                            <span className="spx-art"><Art /></span>
-                            <span className="spx-tile-label">{it.label}</span>
-                        </button>
-                    );
-                })}
+        <div className="spx-tabs-wrap">
+            <div className="spx-tabs" role="tablist" onKeyDown={onKey}>
+                {items.map((it, i) => (
+                    <button
+                        key={it.label}
+                        type="button"
+                        role="tab"
+                        id={`${idPrefix}-tab-${i}`}
+                        aria-selected={i === a}
+                        aria-controls={`${idPrefix}-panel`}
+                        tabIndex={i === a ? 0 : -1}
+                        className={`spx-tab${i === a ? ' is-active' : ''}`}
+                        onClick={() => setA(i)}
+                    >
+                        {it.label}
+                    </button>
+                ))}
             </div>
             <div className="spx-panel" role="tabpanel" id={`${idPrefix}-panel`} aria-labelledby={`${idPrefix}-tab-${a}`} key={a}>
-                {children(cur)}
+                {children(items[a])}
             </div>
         </div>
     );
 }
 
-/** One step at a time on a 5-node track; Next/Back, swipe, and video sync. */
+/** Serif numerals on a thin progress line; one step at a time. */
 function Stepper({ steps, onStep }) {
     const [i, setI] = useState(0);
     const touch = useRef(null);
@@ -95,7 +88,6 @@ function Stepper({ steps, onStep }) {
         if (onStep) onStep(steps[k]);
     };
     const s = steps[i];
-    const Art = s.art;
     return (
         <div
             className="spx-stepper"
@@ -109,7 +101,7 @@ function Stepper({ steps, onStep }) {
         >
             <div className="spx-track" role="tablist" aria-label="Steps">
                 <span className="spx-track-line" aria-hidden="true">
-                    <span style={{ transform: `scaleX(${i / (steps.length - 1)})` }} />
+                    <span style={{ transform: `scaleX(${(i + 1) / steps.length})` }} />
                 </span>
                 {steps.map((_, k) => (
                     <button
@@ -118,24 +110,23 @@ function Stepper({ steps, onStep }) {
                         role="tab"
                         aria-selected={k === i}
                         aria-label={`Step ${k + 1}`}
-                        className={`spx-node${k <= i ? ' is-done' : ''}${k === i ? ' is-active' : ''}`}
+                        className={`spx-node${k === i ? ' is-active' : ''}${k < i ? ' is-done' : ''}`}
                         onClick={() => go(k)}
                     >
-                        <span>{k + 1}</span>
+                        {pad(k + 1)}
                     </button>
                 ))}
             </div>
-            <div className="spx-step is-active" key={i} role="tabpanel" aria-live="polite">
-                <div className="spx-step-art"><Art /></div>
-                <div className="spx-step-copy">
-                    <span className="spx-step-count">Step {i + 1} of {steps.length}</span>
+            <div className="spx-step" key={i} role="tabpanel" aria-live="polite">
+                <span className="spx-step-num" aria-hidden="true">{pad(i + 1)}</span>
+                <div>
                     <p className="spx-step-title">{s.text}</p>
                     {s.note && <p className="spx-step-note">{s.note}</p>}
                 </div>
             </div>
             <div className="spx-step-nav">
-                <button type="button" className="spx-back" onClick={() => go(i - 1)} disabled={i === 0}>Back</button>
-                <button type="button" className="btn btn-outline spx-next" onClick={() => go(i + 1)} disabled={i === steps.length - 1}>Next</button>
+                <button type="button" className="spx-link" onClick={() => go(i - 1)} disabled={i === 0}><ArrowLeft size={16} /> Back</button>
+                <button type="button" className="spx-link" onClick={() => go(i + 1)} disabled={i === steps.length - 1}>Next <ArrowRight size={16} /></button>
             </div>
         </div>
     );
@@ -161,8 +152,8 @@ export default function ServicePageLayout({
         let live = true;
         const mode = dark ? 'dark' : 'light';
         const tries = [
-            { src: `/videos/implant-explainer-${mode}.mp4`, explainer: true },
-            ...(dark ? [{ src: video.src.replace(/\.mp4$/, '-dark.mp4'), explainer: false }] : []),
+            { src: `/videos/implant-explainer-${mode}.mp4`, poster: `/videos/implant-explainer-${mode}-poster.png`, explainer: true },
+            ...(dark ? [{ src: video.src.replace(/\.mp4$/, '-dark.mp4'), poster: video.poster.replace(/\.png$/, '-dark.png'), explainer: false }] : []),
         ];
         (async () => {
             for (const t of tries) {
@@ -206,22 +197,22 @@ export default function ServicePageLayout({
 
             <section className="spx-sec">
                 <div className="container">
-                    <h2 className="system-title">{fitTitle}</h2>
-                    <Chooser items={fit} idPrefix="spx-fit">
+                    <h2 className="section-title">{fitTitle}</h2>
+                    <Tabs items={fit} idPrefix="spx-fit">
                         {(it) => (
                             <>
                                 <h3 className="spx-panel-title">{it.h}</h3>
                                 <p className="spx-panel-text">{it.p}</p>
                             </>
                         )}
-                    </Chooser>
+                    </Tabs>
                 </div>
             </section>
 
             <section className="spx-sec">
                 <div className="container">
-                    <h2 className="system-title">{optionsTitle}</h2>
-                    <Chooser items={options} idPrefix="spx-opt">
+                    <h2 className="section-title">{optionsTitle}</h2>
+                    <Tabs items={options} idPrefix="spx-opt">
                         {(it) => (
                             <dl className="spx-facts">
                                 {it.rows.map((r) => (
@@ -232,14 +223,14 @@ export default function ServicePageLayout({
                                 ))}
                             </dl>
                         )}
-                    </Chooser>
+                    </Tabs>
                     {optionsNote && <p className="spx-note">{optionsNote}</p>}
                 </div>
             </section>
 
             <section className={`spx-sec spx-how${dark ? ' spx-how--dark' : ''}`}>
                 <div className="container">
-                    <h2 className="system-title">{howTitle}</h2>
+                    <h2 className="section-title">{howTitle}</h2>
                     {howIntro && <p className="spx-intro">{howIntro}</p>}
                     <div className="spx-how-grid">
                         {video && (
@@ -247,6 +238,7 @@ export default function ServicePageLayout({
                                 {...video}
                                 key={clip.src}
                                 src={clip.src}
+                                poster={clip.poster || video.poster}
                                 explainer={clip.explainer}
                                 videoRef={videoRef}
                             />
@@ -258,18 +250,14 @@ export default function ServicePageLayout({
 
             <section className="spx-sec">
                 <div className="container">
-                    <h2 className="system-title">{expectTitle}</h2>
-                    <div className="spx-card-rail spx-expect">
-                        {expect.map((e) => {
-                            const Icon = e.icon;
-                            return (
-                                <div className="spx-expect-tile" key={e.h}>
-                                    <span className="spx-expect-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.8} /></span>
-                                    <h3>{e.h}</h3>
-                                    <p>{e.p}</p>
-                                </div>
-                            );
-                        })}
+                    <h2 className="section-title">{expectTitle}</h2>
+                    <div className="spx-rail spx-expect">
+                        {expect.map((e) => (
+                            <div className="spx-expect-col" key={e.h}>
+                                <h3>{e.h}</h3>
+                                <p>{e.p}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
@@ -283,7 +271,7 @@ export default function ServicePageLayout({
 
             <section className="sp-faq">
                 <div className="container">
-                    <h2 className="system-title">Common questions</h2>
+                    <h2 className="section-title">Common questions</h2>
                     <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
                 </div>
             </section>
@@ -299,172 +287,176 @@ export default function ServicePageLayout({
             <RelatedReading pathKey={relatedKey} />
 
             <Style>{`
-                .spx-sec { padding: var(--space-section) 0 0; }
+                .spx { --ease: cubic-bezier(0.16,1,0.3,1); --hl: rgba(16,42,51,0.12); }
+                .spx .section-title {
+                    margin: 0; font-family: var(--font-heading); font-size: var(--fs-h2); font-weight: 700;
+                    line-height: 1.12; letter-spacing: -0.03em; color: var(--color-text-charcoal); text-wrap: balance;
+                }
+                .spx-sec { padding: var(--space-section-lg) 0 0; }
                 .spx-intro, .spx-note {
                     font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate);
                     max-width: var(--measure); margin: 14px 0 0;
                 }
-                .spx-note { margin-top: 24px; }
-                /* ---------- review cards (owner ruling 3 Dec: cards, not rows) ---------- */
-                .spx-reviews { padding: 24px 0 0; }
-                .spx-card-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 20px; margin-top: 28px; }
-                .spx-reviews .spx-card-rail { margin-top: 0; }
+                .spx-note { margin-top: 32px; color: var(--color-text-grey); }
+
+                /* ---------- reviews: quiet cards, serif italic quote ---------- */
+                .spx-reviews { padding: 32px 0 0; }
+                .spx-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
+                .spx-review-rail { gap: 20px; }
                 .spx-review {
-                    margin: 0; padding: 26px 26px 22px; border-radius: 20px; background: #fff;
-                    border: 1px solid var(--hairline); box-shadow: 0 10px 30px rgba(16, 42, 51, 0.06);
-                    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+                    margin: 0; padding: 32px 32px 26px; border-radius: 20px;
+                    background: #FCFDFD; border: 1px solid var(--hl);
+                    display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
                 }
                 .spx-review blockquote { margin: 0; }
                 .spx-review p {
-                    margin: 0; font-family: var(--font-accent); font-style: italic; font-size: var(--fs-lead);
-                    line-height: 1.45; color: var(--color-text-charcoal);
+                    margin: 0; font-family: var(--font-accent); font-style: italic; font-weight: 400;
+                    font-size: 1.2rem; line-height: 1.5; color: var(--color-text-charcoal);
                 }
-                .spx-review figcaption { display: flex; align-items: center; gap: 10px; font-size: var(--fs-small); color: var(--color-text-slate); }
-                .spx-avatar {
-                    width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none;
-                    background: var(--color-tint-blue); color: var(--color-primary-deep);
-                    font-family: var(--font-heading); font-weight: 700;
+                .spx-review figcaption {
+                    display: flex; align-items: center; gap: 12px;
+                    font-size: 0.85rem; letter-spacing: 0.04em; color: var(--color-text-grey);
                 }
-                .spx-who { font-weight: 600; color: var(--color-text-charcoal); }
-                .spx-src { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; }
+                .spx-mono {
+                    width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center;
+                    border: 1px solid var(--hl); font-family: var(--font-accent); font-style: italic;
+                    font-size: 0.95rem; letter-spacing: 0; color: var(--color-text-slate);
+                }
 
-                /* ---------- chooser: three picture tiles + detail ---------- */
-                .spx-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
-                .spx-tile {
-                    appearance: none; cursor: pointer; text-align: center; font: inherit;
-                    display: flex; flex-direction: column; align-items: center; gap: 10px;
-                    padding: 18px 12px 16px; min-height: 44px; border-radius: 20px;
-                    background: #fff; border: 1.5px solid var(--hairline); color: var(--color-text-charcoal);
-                    transition: border-color 180ms cubic-bezier(0.16,1,0.3,1), background-color 180ms cubic-bezier(0.16,1,0.3,1);
+                /* ---------- tabs on a hairline ---------- */
+                .spx-tabs { display: flex; gap: 36px; margin-top: 40px; border-bottom: 1px solid var(--hl); overflow-x: auto; scrollbar-width: none; }
+                .spx-tabs::-webkit-scrollbar { display: none; }
+                .spx-tab {
+                    position: relative; appearance: none; background: none; border: 0; padding: 0 0 14px; min-height: 44px;
+                    font-family: var(--font-heading); font-weight: 600; font-size: 1.05rem; white-space: nowrap;
+                    color: var(--color-text-grey); cursor: pointer; transition: color 200ms var(--ease);
                 }
-                .spx-tile:active { transform: scale(.97); }
-                .spx-tile.is-active { border-color: var(--color-primary-teal); background: #F3FAFC; }
-                .spx-art { display: block; width: 100%; max-width: 220px; }
-                .ia-svg { display: block; width: 100%; height: auto; }
-                .spx-tile-label { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-body); }
-                .spx-tile.is-active .spx-tile-label { color: var(--color-primary-deep); }
-                .spx-panel { margin-top: 22px; max-width: var(--measure); animation: spx-in 320ms cubic-bezier(0.16,1,0.3,1); }
+                .spx-tab::after {
+                    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+                    background: var(--color-primary-teal); transform: scaleX(0); transform-origin: left;
+                    transition: transform 220ms var(--ease);
+                }
+                .spx-tab:hover { color: var(--color-text-charcoal); }
+                .spx-tab.is-active { color: var(--color-text-charcoal); }
+                .spx-tab.is-active::after { transform: scaleX(1); }
+                .spx-panel { padding-top: 36px; min-height: 180px; animation: spx-fade 200ms var(--ease); }
+                @keyframes spx-fade { from { opacity: 0; } to { opacity: 1; } }
                 .spx-panel-title {
-                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-h3);
-                    color: var(--color-text-charcoal); margin: 0 0 6px;
+                    font-family: var(--font-accent); font-style: italic; font-weight: 500; letter-spacing: -0.01em;
+                    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.3rem); line-height: 1.15;
+                    color: var(--color-text-charcoal); margin: 0 0 14px;
                 }
-                .spx-panel-text, .spx-facts dd { font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-slate); margin: 0; }
-                .spx-facts { margin: 0; display: grid; gap: 14px; }
+                .spx-panel-text { font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate); max-width: 56ch; margin: 0; }
+                .spx-facts { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+                .spx-facts > div { padding: 0 32px; border-left: 1px solid var(--hl); }
+                .spx-facts > div:first-child { padding-left: 0; border-left: 0; }
                 .spx-facts dt {
-                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-small);
-                    color: var(--color-primary-deep); margin-bottom: 2px;
+                    font-family: var(--font-heading); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.04em;
+                    color: var(--color-primary-deep); margin-bottom: 10px;
                 }
-                @keyframes spx-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+                .spx-facts dd { margin: 0; font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate); }
 
-                /* art motion: only on the active tile/step, once, ≤400ms */
-                .ia-ghost, .ia-settle, .ia-lift, .ia-rise, .ia-drop, .ia-dots, .ia-scan {
-                    transition: transform 400ms cubic-bezier(0.16,1,0.3,1), opacity 400ms cubic-bezier(0.16,1,0.3,1);
-                    transform-box: fill-box;
-                }
-                .ia-ghost { opacity: .35; }
-                .is-active .ia-ghost { opacity: 1; }
-                .ia-settle { transform: translateY(-6px) rotate(-3deg); }
-                .is-active .ia-settle { transform: none; }
-                .is-active .ia-lift { transform: translateY(-8px); }
-                .ia-drop { transform: translateY(-6px); opacity: .6; }
-                .is-active .ia-drop { transform: none; opacity: 1; }
-                .is-active .ia-dots { opacity: 1; }
-                .ia-dots { opacity: .3; }
-                .is-active .ia-scan { transform: translateY(40px); }
-
-                /* ---------- how it works: video + stepper ---------- */
-                .spx-how-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 28px; }
-                .spx-how-grid .loop-video { margin-top: 0; }
-                .spx-how--dark { background: linear-gradient(160deg, #0B3A4C 0%, #0F4C63 100%); padding-bottom: var(--space-section); margin-top: var(--space-section); }
-                .spx-how--dark .system-title, .spx-how--dark .spx-step-title { color: #fff; }
-                .spx-how--dark .spx-intro, .spx-how--dark .spx-step-note, .spx-how--dark .spx-back { color: rgba(255,255,255,.78); }
-                .spx-how--dark .spx-step-art { background: rgba(255,255,255,.92); }
-                .spx-how--dark .spx-next { color: #fff; border-color: #fff; background: transparent; }
-                .spx-track { position: relative; display: flex; justify-content: space-between; align-items: center; }
-                .spx-track-line {
-                    position: absolute; left: 22px; right: 22px; top: 50%; height: 3px; margin-top: -1.5px;
-                    background: var(--hairline); border-radius: 2px; overflow: hidden;
-                }
+                /* ---------- video + stepper ---------- */
+                .loop-video { border-radius: 26px; overflow: hidden; background: #EAF3F6; width: 100%; }
+                .loop-video video, .loop-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .spx-how-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 40px; }
+                .spx-track { position: relative; display: flex; justify-content: space-between; padding-bottom: 10px; }
+                .spx-track-line { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--hl); }
                 .spx-track-line span {
-                    position: absolute; inset: 0; background: var(--color-primary-teal); transform-origin: left;
-                    transition: transform 320ms cubic-bezier(0.16,1,0.3,1);
+                    position: absolute; left: 0; right: 0; top: -0.5px; height: 2px; background: var(--color-primary-teal);
+                    transform-origin: left; transition: transform 320ms var(--ease);
                 }
                 .spx-node {
-                    position: relative; appearance: none; border: 0; background: none; padding: 0; cursor: pointer;
-                    width: 44px; height: 44px; display: grid; place-items: center;
+                    appearance: none; background: none; border: 0; padding: 0; min-width: 44px; min-height: 44px; cursor: pointer;
+                    font-family: var(--font-accent); font-style: italic; font-size: 1.35rem; color: rgba(16,42,51,0.32);
+                    transition: color 200ms var(--ease); text-align: left;
                 }
-                .spx-node span {
-                    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-                    font-family: var(--font-heading); font-weight: 700; font-size: 14px;
-                    background: #fff; border: 1.5px solid var(--hairline); color: var(--color-text-slate);
-                    transition: background-color 180ms cubic-bezier(0.16,1,0.3,1), border-color 180ms cubic-bezier(0.16,1,0.3,1), color 180ms;
+                .spx-node:last-child { text-align: right; }
+                .spx-node.is-done { color: var(--color-text-grey); }
+                .spx-node.is-active, .spx-node:hover { color: var(--color-text-charcoal); }
+                .spx-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 32px; min-height: 150px; animation: spx-fade 200ms var(--ease); }
+                .spx-step-num {
+                    font-family: var(--font-accent); font-style: italic; font-weight: 400; font-size: 4.2rem; line-height: 0.9;
+                    color: var(--color-primary-deep);
                 }
-                .spx-node.is-done span { border-color: var(--color-primary-teal); color: var(--color-primary-deep); }
-                .spx-node.is-active span { background: var(--color-primary-teal); color: #fff; }
-                .spx-step { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: center; margin-top: 22px; min-height: 120px; animation: spx-in 320ms cubic-bezier(0.16,1,0.3,1); }
-                .spx-step-art { background: #fff; border-radius: 16px; border: 1px solid var(--hairline); padding: 8px; }
-                .spx-step-count { font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-small); color: var(--color-primary-teal); }
                 .spx-step-title {
-                    font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-lead);
-                    line-height: 1.4; color: var(--color-text-charcoal); margin: 4px 0 0;
+                    font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.7rem);
+                    line-height: 1.2; letter-spacing: -0.02em; color: var(--color-text-charcoal); margin: 4px 0 0;
                 }
-                .spx-step-note { font-size: var(--fs-small); line-height: 1.55; color: var(--color-text-slate); margin: 6px 0 0; }
-                .spx-step-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; }
-                .spx-back {
-                    appearance: none; background: none; border: 0; font: inherit; font-weight: 600; cursor: pointer;
-                    min-height: 44px; padding: 0 8px; color: var(--color-text-slate);
+                .spx-step-note { font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-slate); margin: 10px 0 0; }
+                .spx-step-nav { display: flex; justify-content: space-between; margin-top: 18px; border-top: 1px solid var(--hl); padding-top: 6px; }
+                .spx-link {
+                    appearance: none; background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0;
+                    display: inline-flex; align-items: center; gap: 8px;
+                    font-family: var(--font-heading); font-weight: 600; font-size: 1rem; color: var(--color-primary-deep);
+                    transition: gap 250ms var(--ease), color 200ms var(--ease);
                 }
-                .spx-back:disabled, .spx-next:disabled { opacity: .35; cursor: default; }
-                .spx-next { padding: 10px 28px; min-height: 44px; background: transparent; }
+                .spx-link:hover:not(:disabled) { gap: 12px; color: var(--color-primary-teal); }
+                .spx-link:disabled { color: rgba(16,42,51,0.25); cursor: default; }
 
-                /* ---------- what to expect tiles ---------- */
-                .spx-expect-tile { padding: 24px; border-radius: 20px; background: #fff; border: 1px solid var(--hairline); }
-                .spx-expect-icon {
-                    width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
-                    background: var(--color-tint-blue); color: var(--color-primary-deep); margin-bottom: 14px;
-                }
-                .spx-expect-tile h3 { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-h3); margin: 0 0 6px; color: var(--color-text-charcoal); }
-                .spx-expect-tile p { font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-slate); margin: 0; }
+                .spx-how--dark { background: #0E3A4A; padding-bottom: var(--space-section-lg); margin-top: var(--space-section-lg); padding-top: var(--space-section); }
+                .spx-how--dark { --hl: rgba(255,255,255,0.18); }
+                .spx-how--dark .section-title, .spx-how--dark .spx-step-title, .spx-how--dark .spx-node.is-active { color: #fff; }
+                .spx-how--dark .spx-intro, .spx-how--dark .spx-step-note, .spx-how--dark .spx-node.is-done { color: rgba(255,255,255,0.72); }
+                .spx-how--dark .spx-node { color: rgba(255,255,255,0.35); }
+                .spx-how--dark .spx-step-num, .spx-how--dark .spx-link { color: #8FD3E6; }
+                .spx-how--dark .spx-link:disabled { color: rgba(255,255,255,0.25); }
+                .spx-how--dark .spx-track-line span { background: #8FD3E6; }
+                .spx-how--dark .loop-video { background: #0B2F3C; }
 
-                .loop-video {
-                    margin-top: 28px; border-radius: 22px; overflow: hidden; background: #0b1a22;
-                    width: 100%; max-width: 880px;
+                /* ---------- what to expect: hairline columns ---------- */
+                .spx-expect { margin-top: 40px; border-top: 1px solid var(--hl); }
+                .spx-expect-col { padding: 36px 36px 8px; border-left: 1px solid var(--hl); }
+                .spx-expect-col:first-child { padding-left: 0; border-left: 0; }
+                .spx-expect-col h3 {
+                    font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.6rem;
+                    letter-spacing: -0.01em; color: var(--color-text-charcoal); margin: 0 0 10px;
                 }
-                .loop-video video, .loop-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
-                .spx-mid { padding: var(--space-section) 0 0; text-align: center; }
+                .spx-expect-col p { font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate); margin: 0; }
+
+                /* ---------- mid, FAQ, closing ---------- */
+                .spx-mid { padding: var(--space-section-lg) 0 0; text-align: center; }
                 .spx-mid p {
                     font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-lead);
-                    color: var(--color-text-charcoal); margin: 0 auto 22px; max-width: 30ch;
+                    color: var(--color-text-charcoal); margin: 0 auto 24px; max-width: 30ch; line-height: 1.5;
                 }
-                .sp-faq { padding: var(--space-section) 0 0; }
-                .sp-faq .system-title { margin-bottom: 28px; }
-                .sp-cta { padding: var(--space-section) 0; text-align: center; }
+                .sp-faq { padding: var(--space-section-lg) 0 0; }
+                .sp-faq .section-title { margin-bottom: 32px; }
+                .sp-cta { padding: var(--space-section-lg) 0; text-align: center; }
                 .sp-cta .statement { margin-bottom: 18px; }
-                .sp-cta-text {
-                    font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-slate);
-                    max-width: 560px; margin: 0 auto 30px;
-                }
+                .sp-cta-text { font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate); max-width: 460px; margin: 0 auto 32px; }
+
                 @media (max-width: 900px) {
-                    .spx-how-grid { grid-template-columns: 1fr; gap: 20px; margin-top: 20px; }
+                    .spx-how-grid { grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
                 }
                 @media (max-width: 768px) {
-                    .spx-card-rail {
-                        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px;
-                        margin-left: calc(-1 * 16px); margin-right: calc(-1 * 16px);
-                        padding: 4px 16px 8px; scroll-padding-left: 16px;
-                        scrollbar-width: none;
+                    .spx-sec, .spx-mid, .sp-faq { padding-top: 56px; }
+                    .sp-cta { padding: 56px 0 64px; }
+                    .spx-reviews { padding-top: 20px; }
+                    .spx-rail {
+                        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+                        margin: 0 -16px; padding: 0 16px 8px; scroll-padding-left: 16px;
                     }
-                    .spx-card-rail::-webkit-scrollbar { display: none; }
-                    .spx-card-rail > * { flex: none; width: 80%; scroll-snap-align: start; }
-                    .spx-review { padding: 20px; }
-                    .spx-tiles { gap: 8px; margin-top: 20px; }
-                    .spx-tile { padding: 10px 6px 10px; border-radius: 16px; gap: 6px; }
-                    .spx-tile-label { font-size: var(--fs-small); }
-                    .spx-panel { margin-top: 16px; }
-                    .spx-step { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; min-height: 110px; margin-top: 14px; }
-                    .spx-step-title { font-size: var(--fs-body); }
-                    .loop-video { border-radius: 16px; }
-                    .spx-expect-tile { padding: 20px; }
+                    .spx-rail::-webkit-scrollbar { display: none; }
+                    .spx-rail > * { flex: 0 0 82%; scroll-snap-align: start; }
+                    .spx-review-rail { gap: 14px; }
+                    .spx-review { padding: 22px 22px 18px; gap: 16px; }
+                    .spx-review p { font-size: 1.08rem; }
+                    .spx-tabs { gap: 24px; margin-top: 24px; }
+                    .spx-tab { font-size: 0.98rem; }
+                    .spx-panel { padding-top: 24px; min-height: 0; }
+                    .spx-panel-text { font-size: var(--fs-body); }
+                    .spx-facts { grid-template-columns: 1fr; gap: 18px; }
+                    .spx-facts > div { padding: 0; border-left: 0; }
+                    .spx-facts dt { margin-bottom: 4px; }
+                    .spx-step { gap: 16px; margin-top: 20px; min-height: 120px; }
+                    .spx-step-num { font-size: 3.2rem; }
+                    .spx-track-line span { height: 3px; top: -1px; }
+                    .loop-video { border-radius: 20px; }
+                    .spx-expect { margin-top: 24px; border-top: 0; gap: 14px; }
+                    .spx-expect-col { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--hl); }
+                    .spx-expect-col h3 { font-size: 1.4rem; }
+                    .spx-how--dark { padding-top: 56px; padding-bottom: 56px; margin-top: 56px; }
                 }
             `}</Style>
         </div>
