@@ -505,7 +505,7 @@ export default function ServicePageLayout({
                 }
                 @media (max-width: 768px) {
                     .spx-sec, .spx-mid, .sp-faq { padding: 56px 0; }
-                    .spx-fit-rail { margin-top: 24px; gap: 14px; }
+                    .spx-fit-rail { margin-top: 40px; gap: 14px; }
                     .spx-fit-body { padding: 18px 20px 22px; }
                     .spx-fit-body h3 { font-size: 1.3rem; }
                     .spx-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
@@ -552,7 +552,7 @@ export default function ServicePageLayout({
                 @media (max-width: 768px) {
                     .spx-hero-media { height: 86svh !important; min-height: 560px; }
                     .spx-hero-copy { position: absolute !important; bottom: 32px; padding-top: 0 !important; }
-                    .spx-review-rail { margin-top: 24px; }
+                    .spx-review-rail { margin-top: 40px; }
                     .spx-rail > * { flex-basis: 86%; }
                 }
 `}</Style>
