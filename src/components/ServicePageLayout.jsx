@@ -8,6 +8,7 @@ import RelatedReading from './RelatedReading';
 import Style from './Style';
 import HeroPhoto from './HeroPhoto';
 import { resolve as resolveReview } from './ReviewQuotes';
+import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
 
 /**
@@ -64,21 +65,34 @@ function FitCards({ items }) {
     );
 }
 
+/**
+ * Reviews in the homepage's own proof treatment (Home.jsx .proof-quotes):
+ * hairline columns on desktop, snap carousel on phone, real Google profile
+ * photo as a 36px round avatar. Styles copied verbatim below, not restyled.
+ */
+const titleName = (a) => a.replace(/\b\w/g, (c) => c.toUpperCase());
 function ReviewCards({ authors }) {
-    const picks = authors.map(resolveReview).filter(Boolean).slice(0, 3);
+    const picks = authors.map((item) => {
+        const r = resolveReview(item);
+        if (!r) return null;
+        const src = reviewData.reviews.find((x) => x.author === r.author);
+        return { ...r, avatar: src && src.avatar };
+    }).filter(Boolean).slice(0, 3);
     if (!picks.length) return null;
     return (
-        <section className="spx-reviews" aria-label="Google reviews">
+        <section className="spx-reviews proof-section" aria-label="Google reviews">
             <div className="container">
-                <div className="spx-rail spx-review-rail">
-                    {picks.map((r) => (
-                        <figure className="spx-review" key={r.author}>
-                            <blockquote><p>“{r.text}”</p></blockquote>
-                            <figcaption>
-                                <span className="spx-mono" aria-hidden="true">{firstName(r.author)[0]}</span>
-                                <span>{firstName(r.author)} · Google review</span>
-                            </figcaption>
-                        </figure>
+                <div className="proof-quotes">
+                    {picks.map((q) => (
+                        <blockquote key={q.author} className="proof-quote">
+                            <p>“{q.text}”</p>
+                            <footer className="proof-author">
+                                {q.avatar
+                                    ? <img src={q.avatar} alt="" aria-hidden="true" loading="eager" width="36" height="36" />
+                                    : <span className="spx-mono" aria-hidden="true">{q.author[0].toUpperCase()}</span>}
+                                <span>{titleName(q.author)}</span>
+                            </footer>
+                        </blockquote>
                     ))}
                 </div>
             </div>
@@ -232,7 +246,26 @@ export default function ServicePageLayout({
                 }
                 .spx-note { margin-top: 32px; color: var(--color-text-grey); }
 
-                /* ---------- reviews: quiet cards, serif italic quote ---------- */
+                /* ---------- reviews: homepage proof styles, verbatim from Home.jsx ---------- */
+                .spx .proof-quotes { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(16,42,51,0.14); }
+                .spx .proof-quote { margin: 0; padding: 44px 40px 44px 0; border-right: 1px solid rgba(16,42,51,0.14); }
+                .spx .proof-quote:last-child { border-right: none; }
+                .spx .proof-quote:not(:first-child) { padding-left: 40px; }
+                .spx .proof-quote p { font-size: 1.05rem; line-height: 1.65; color: var(--color-text-slate); margin: 0 0 26px; }
+                .spx .proof-author { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; letter-spacing: 0.04em; color: var(--color-text-grey); }
+                .spx .proof-author img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex: none; }
+                .spx .spx-reviews.proof-section { padding: 48px 0 24px; overflow: visible; }
+                @media (max-width: 1024px) {
+                    .spx .proof-quotes {
+                        display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+                        gap: 16px; padding: 8px 0 12px; scrollbar-width: none;
+                        border-top: 1px solid rgba(16,42,51,0.14);
+                    }
+                    .spx .proof-quotes::-webkit-scrollbar { display: none; }
+                    .spx .proof-quote { flex: 0 0 82%; scroll-snap-align: start; padding: 26px 0; border-right: none; }
+                    .spx .proof-quote:not(:first-child) { padding-left: 0; }
+                    .spx .proof-quote p { font-size: 0.98rem; margin-bottom: 18px; }
+                }
                 .spx-reviews { padding: 32px 0 0; }
                 .spx-rail { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); }
                 .spx-review-rail { gap: 20px; }
