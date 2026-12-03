@@ -86,7 +86,7 @@ export const servicesData = {
         },
         experience: {
             title: "Function, Comfort, & Confidence",
-            desc: "Missing teeth affect more than just your smile—they impact your ability to eat, speak, and live fully. We specialize in functional restoration using biocompatible materials that look and feel like your natural teeth.",
+            desc: "Missing teeth affect more than just your smile. They impact your ability to eat, speak, and live fully. We specialize in functional restoration using biocompatible materials that look and feel like your natural teeth.",
             benefits: [
                 "Biocompatible Dental Implants (Titanium)",
                 "Bone Preservation to Maintain Facial Structure",
