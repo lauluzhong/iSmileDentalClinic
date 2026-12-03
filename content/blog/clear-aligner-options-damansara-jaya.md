@@ -15,7 +15,7 @@ parent_page: https://ismile.com.my/services/straighten
 canonical_url: https://ismile.com.my/blog/invisalign-and-clear-aligners-in-damansara-jaya
 faq:
   - q: What clear aligner systems are available in Damansara Jaya?
-    a: Several clear aligner systems are available, including well-known brands and alternatives. At iSmile Dental Clinic in Damansara Jaya, we offer Invisalign, Angel Aligner, and ClearSmile systems. Each system has its own features, and your dentist can help determine which option suits your needs.
+    a: Several clear aligner systems are available, including well-known brands and alternatives. At iSmile Dental Clinic in Damansara Jaya, we offer Invisalign, Angel Aligner, Dr Clear Aligners and Smartee systems. Each system has its own features, and your dentist can help determine which option suits your needs.
   - q: How long does clear aligner treatment take?
     a: Treatment duration varies depending on individual needs. Some cases can be completed in six to twelve months, while more complex situations may take longer. Your dentist will provide a personalised timeframe estimate during your consultation.
   - q: Are clear aligners suitable for adults in Damansara Jaya?
@@ -62,9 +62,9 @@ Invisalign First is also available for children who are still in the mixed denti
 
 Angel Aligner is another clear aligner system with its own treatment planning approach. Like Invisalign, it uses a series of custom-made aligners to gradually move teeth. The system is known for its affordability while maintaining quality outcomes.
 
-### ClearSmile
+### Dr Clear Aligners and Smartee
 
-ClearSmile offers an alternative aligner system that also uses a series of removable trays. It provides another option for patients seeking clear aligner treatment.
+Dr Clear Aligners and Smartee are further clear aligner systems that also use a series of removable trays. They give patients more options for clear aligner treatment.
 
 ## Who Is a Good Candidate for Clear Aligners?
 

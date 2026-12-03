@@ -3,7 +3,7 @@ export default {
   sections: [
     {
       heading: 'Teeth straightening in Petaling Jaya',
-      body: "Our clinic in Damansara Jaya treats children, teenagers and adults who want straighter teeth or a bite that works better. Some arrive with a system already in mind, usually clear aligners. Others simply know a tooth has crowded in or a gap has opened up, and want to know the options.\n\nWhat we carry: Invisalign, including Invisalign First for children with a mix of baby and adult teeth, Angel Aligner, ClearSmile, fixed appliances with metal or clear brackets including the Damon system, removable appliances for early and minor tooth movement, and retainers in both Hawley and Essix forms.\n\nHaving several systems available keeps the conversation about your teeth rather than about one product. Some bites suit aligners. Some are handled more predictably with fixed braces. Your dentist will explain which category yours falls into and why.",
+      body: "Our clinic in Damansara Jaya treats children, teenagers and adults who want straighter teeth or a bite that works better. Some arrive with a system already in mind, usually clear aligners. Others simply know a tooth has crowded in or a gap has opened up, and want to know the options.\n\nWhat we carry: Invisalign, including Invisalign First for children with a mix of baby and adult teeth, Angel Aligner, Dr Clear Aligners, Smartee, fixed appliances with metal or clear brackets including the Damon system, removable appliances for early and minor tooth movement, and retainers in both Hawley and Essix forms.\n\nHaving several systems available keeps the conversation about your teeth rather than about one product. Some bites suit aligners. Some are handled more predictably with fixed braces. Your dentist will explain which category yours falls into and why.",
     },
     {
       heading: 'Clear aligners and fixed braces, compared honestly',
@@ -11,7 +11,7 @@ export default {
     },
     {
       heading: 'Which aligner systems we work with',
-      body: "We provide Invisalign, Angel Aligner and ClearSmile. All three work on the same principle: a series of custom-made transparent trays, each slightly different from the last, worn in sequence so that teeth move in small increments.\n\nThey differ in the planning software behind them, the range of cases each is designed for, and the way attachments and refinements are handled. Which one is proposed depends on what the assessment shows and on what your dentist judges will track the planned movement most reliably. For children, Invisalign First is designed for a developing mouth where baby and adult teeth are both present.\n\nOne point worth setting straight: an aligner brand is not the treatment. The treatment is the plan, the monitoring, and the adjustments made when teeth do not track exactly as predicted. That work sits with the clinician regardless of which system is on the label.",
+      body: "We provide Invisalign, Angel Aligner, Dr Clear Aligners and Smartee. All four work on the same principle: a series of custom-made transparent trays, each slightly different from the last, worn in sequence so that teeth move in small increments.\n\nThey differ in the planning software behind them, the range of cases each is designed for, and the way attachments and refinements are handled. Which one is proposed depends on what the assessment shows and on what your dentist judges will track the planned movement most reliably. For children, Invisalign First is designed for a developing mouth where baby and adult teeth are both present.\n\nOne point worth setting straight: an aligner brand is not the treatment. The treatment is the plan, the monitoring, and the adjustments made when teeth do not track exactly as predicted. That work sits with the clinician regardless of which system is on the label.",
     },
     {
       heading: 'What an orthodontic assessment involves',
@@ -41,7 +41,7 @@ export default {
   faqs: [
     {
       q: "Do you offer Invisalign in Petaling Jaya?",
-      a: "Yes. We provide Invisalign at our Damansara Jaya clinic, including Invisalign First for children with a mix of baby and adult teeth. We also provide Angel Aligner and ClearSmile. Which system is proposed depends on what the assessment shows about your bite and the movements planned.",
+      a: "Yes. We provide Invisalign at our Damansara Jaya clinic, including Invisalign First for children with a mix of baby and adult teeth. We also provide Angel Aligner, Dr Clear Aligners and Smartee. Which system is proposed depends on what the assessment shows about your bite and the movements planned.",
     },
     {
       q: "How do I choose between clear aligners and braces?",

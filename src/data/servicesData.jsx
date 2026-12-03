@@ -40,13 +40,13 @@ export const servicesData = {
         hero: "Confidence in Every Smile.",
         description: "Modern orthodontic solutions for children, teens, and adults.",
         services: [
-            { name: "Clear Aligners", desc: "Invisible, removable trays (Invisalign / Angel / ClearSmile) for discreet straightening.", path: "/services/straighten/clear-aligners" },
+            { name: "Clear Aligners", desc: "Invisible, removable trays (Invisalign / Angel / Dr Clear / Smartee) for discreet straightening.", path: "/services/straighten/clear-aligners" },
             { name: "Fixed Appliances (Metal & Clear Brackets)", desc: "Powered by the latest Damon Ultima, Q2, and Clear 2 technology." },
             { name: "Removable Appliances", desc: "Early intervention devices for minor tooth movements and growth." },
             { name: "Retainers", desc: "Custom devices (Hawley/Essix) to maintain your new smile after treatment." }
         ],
         tier1: {
-            title: "Clear Aligners (Invisalign / Angel / ClearSmile)",
+            title: "Clear Aligners (Invisalign / Angel / Dr Clear / Smartee)",
             desc: "The clear alternative to braces. Straighten your teeth without anyone knowing.",
             path: "/services/straighten/clear-aligners"
         },
