@@ -47,7 +47,7 @@ function FitCards({ items }) {
             <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
                 {items.map((it) => (
                     <article className="spx-fit-card" key={it.h}>
-                        <div className="spx-fit-img"><img src={it.img} alt={it.alt || ''} loading="lazy" width="800" height="600" /></div>
+                        <div className="spx-fit-img"><img src={it.img} alt={it.alt || ''} loading="eager" width="800" height="600" /></div>
                         <div className="spx-fit-body">
                             <h3>{it.h}</h3>
                             <p>{it.p}</p>

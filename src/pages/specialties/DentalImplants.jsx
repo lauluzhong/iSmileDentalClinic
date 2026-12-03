@@ -44,11 +44,11 @@ const DentalImplants = () => {
             howIntro="What happens, step by step."
             video={VIDEO}
             steps={[
-                { short: 'A 3D scan of the bone' },
-                { short: 'Any work needed first' },
-                { short: 'The implant is placed' },
-                { short: 'It bonds with the bone' },
-                { short: 'Your new tooth is fitted' },
+                { short: '3D scan' },
+                { short: 'Prep work' },
+                { short: 'Post placed' },
+                { short: 'Bonds over months' },
+                { short: 'Crown fitted' },
             ]}
             expectTitle="What to expect"
             expectAccent="expect"
@@ -60,7 +60,7 @@ const DentalImplants = () => {
                 { h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic. Some soreness afterwards is common and is usually managed with ordinary pain relief.' },
                 { h: 'Cost', p: 'Decided at your assessment. We explain it before anything begins.' },
             ]}
-            midText="Not sure which option suits you? Come in and we will look together."
+            midText="Not sure if an implant suits you? Come in and we will look together."
             faqs={faqs}
             faqIdPrefix="dental-implants"
             faqAnalyticsLabel="specialty-dental-implants"
