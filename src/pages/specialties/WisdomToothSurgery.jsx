@@ -28,7 +28,6 @@ const WisdomToothSurgery = () => {
             title="Wisdom Tooth Surgery"
             titleAccent="Surgery"
             numbers={["2,000+ wisdom teeth removed, easing pain, swelling and crowding at the back of the mouth"]}
-            subline="Wisdom Tooth Surgery in Petaling Jaya"
             lead="Safe removal of impacted wisdom teeth in Petaling Jaya. Expert care for painful or problematic third molars. Book your consultation today."
             scienceTitle="The Science & Tech"
             scienceIntro="Successful wisdom tooth removal relies on advanced diagnostics and surgical precision. At iSmile, we prioritize minimally invasive techniques to ensure the fastest possible recovery."

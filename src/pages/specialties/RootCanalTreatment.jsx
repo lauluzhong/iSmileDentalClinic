@@ -27,7 +27,6 @@ const RootCanalTreatment = () => {
             imagePosition="center 30%"
             title="Root Canal Treatment"
             titleAccent="Treatment"
-            subline="Root Canal Treatment in Petaling Jaya"
             lead="Root canal treatment in Petaling Jaya. Save infected teeth and relieve pain. Book your consultation today."
             scienceTitle="The Science & Tech"
             scienceIntro="Successful endodontic therapy relies on advanced visualization and instrument flexibility. At iSmile, we use modern rotary technologies to ensure deep cleaning with minimal structural loss."

@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import React, { useEffect } from 'react';
-import SpecialtyLayout from '../../components/SpecialtyLayout';
+import ServicePageLayout from '../../components/ServicePageLayout';
 import { specialtyFor, fillStats } from '../../data/serviceSeo';
 import reviewStats from '../../data/review-stats.json';
 
@@ -14,7 +14,7 @@ const DentalImplants = () => {
     const faqs = seo.faqs.map(f => ({ q: fillStats(f.q, reviewStats), a: fillStats(f.a, reviewStats) }));
 
     return (
-        <SpecialtyLayout
+        <ServicePageLayout
             reviews={[{"author": "Christina Phang", "excerpt": "3 implants done in a jiffy and very well done too"}, {"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}]}
             helmet={(
                 <Helmet>
@@ -27,33 +27,43 @@ const DentalImplants = () => {
             imagePosition="70% 30%"
             title="Dental Implants"
             titleAccent="Implants"
-            subline="Dental Implants in Petaling Jaya"
-            lead="A dental implant is a titanium screw placed surgically into your jawbone, where it functions as an artificial tooth root. After a healing period called osseointegration, a crown is attached to give you a replacement tooth that looks, feels, and functions like a natural one."
-            scienceTitle="The Science & Tech"
-            scienceIntro="We use Grade 5 Titanium for implants, a highly biocompatible material that the body readily accepts."
-            features={[
-                {
-                    h4: 'Bio-compatibility',
-                    p: 'Grade 5 Titanium promotes healthy bone growth and integration, minimizing the risk of rejection.',
-                },
-                {
-                    h4: 'Osseointegration',
-                    p: 'The biological process where bone cells grow directly onto the surface of the implant, creating a structural bond that mimics the strength of natural tooth roots.',
-                },
+            lead="Missing a tooth? An implant gives you a new tooth that looks, feels and works like a natural one."
+            ctaButtonLabel="I'd like an assessment"
+            fitTitle="Is this for you?"
+            fit={[
+                { h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
+                { h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
+                { h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
             ]}
-            workflowTitle="Clinical Workflow"
-            workflow={[
-                { text: 'CBCT 3D Bone Density Analysis' },
-                { text: 'Surgical Implant Placement (Fixtures)' },
-                { text: 'Osseointegration Healing Phase (typically several months)' },
-                { text: 'Abutment Attachment & Soft Tissue Shaping' },
-                { text: 'Final Porcelain Crown / Prosthesis Placement' },
+            optionsTitle="Your options, honestly"
+            options={[
+                { h: 'Implant', p: 'Replaces the root of the tooth as well as the crown. Nothing is attached to the neighbouring teeth, so those teeth are left untouched.' },
+                { h: 'Bridge', p: 'Uses the teeth on either side of the gap as supports. It can be a sensible choice where those teeth already carry large fillings or crowns. The trade off is that healthy neighbouring teeth may need to be reduced.' },
+                { h: 'Denture', p: 'Removable. Often the practical choice where teeth are missing across different parts of the mouth, or where implants are not suitable.' },
             ]}
+            optionsNote="Each of these can be the right answer. We help you choose at your assessment."
+            howTitle="How it works"
+            howIntro="What happens, step by step."
+            video={{ src: '/videos/implant-loop.mp4', poster: '/videos/implant-poster.png', label: 'An implant is placed in the jaw, then a crown is fitted on top' }}
+            steps={[
+                { text: 'We check your mouth and take a 3D scan of the bone.' },
+                { text: 'Any work needed first is done, like taking out a tooth.' },
+                { text: 'The implant is placed, with the area numbed.' },
+                { text: 'The implant bonds with the bone.', note: 'This takes a few months. A temporary tooth can often be provided during this time.' },
+                { text: 'Your new tooth is fitted and your bite is checked.' },
+            ]}
+            expectTitle="What to expect"
+            expect={[
+                { h: 'Time', p: 'It is a staged treatment carried out over a period of months rather than a single visit, because the bone needs time to heal around the implant before the final crown is fitted.' },
+                { h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic, so the procedure itself should not be painful. Some soreness and swelling afterwards is common and is usually managed with ordinary pain relief.' },
+                { h: 'Aftercare', p: 'Treat it much like a natural tooth. Brush and floss regularly. Regular dental check-ups are important to monitor the health of the surrounding gum and bone over time.' },
+                { h: 'Cost', p: 'Decided at your assessment. It depends on your bone, how many teeth, and any work needed first. We explain it before anything begins.' },
+            ]}
+            midText="Not sure which option suits you? Come in and we will look together."
             faqs={faqs}
             faqIdPrefix="dental-implants"
             faqAnalyticsLabel="specialty-dental-implants"
             ctaTitle="Consult with our specialists today"
-            ctaAccent="today"
             ctaText="Get a professional assessment based on your unique dental structure."
             bookingLabel="Interested in Dental Implants"
             bookingSource="specialty-dental-implants"
