@@ -527,8 +527,6 @@ export default function ServicePageLayout({
                     .loop-video { border-radius: 20px; }
                     .spx-stepline { margin-top: 18px; }
                     .spx-stepline li { padding: 0 12px; }
-                    .spx-expect { margin-top: 24px; border-top: 0; gap: 14px; }
-                    .spx-expect-col { padding: 22px 0 0; border-left: 0; border-top: 1px solid var(--hl); }
                     .spx-expect-icon { color: var(--color-primary-deep); margin-bottom: 14px; display: block; }
                 .spx-expect-col h3 { font-size: 1.4rem; }
                 }
