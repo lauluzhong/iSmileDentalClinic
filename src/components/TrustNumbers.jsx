@@ -89,10 +89,11 @@ const AVATARS = reviewData.reviews.filter((r) => r.avatar).slice(0, 3).map((r) =
  *  rating pills + "Petaling Jaya, since 2006". The owner chose "trusted us"
  *  for this one line (4 Dec 2026); every other label stays "cared for". */
 export function TrustHeadline({ families, as: H = 'h2' }) {
-    const [ref, phase] = useRunOnView();
+    // The figure is static here (owner, round 14): it arrives with the line's
+    // own fade-in. Only the number strips count up.
     return (
-        <div className={`tn-head tn-${phase}`} ref={ref}>
-            <H className="tn-title"><CountUp value={families} run={phase === 'run'} /> families have trusted us for 20 years.</H>
+        <div className="tn-head">
+            <H className="tn-title"><span className="tn-num">{fmt(families)}</span> families have trusted us for 20 years.</H>
             <Link to="/reviews" className="tn-proof" aria-label={`Read our ${reviewStats.count} Google reviews`}>
                 <span className="tn-faces" aria-hidden="true">
                     {AVATARS.map((a) => <img key={a} src={a} alt="" width="40" height="40" loading="lazy" />)}
