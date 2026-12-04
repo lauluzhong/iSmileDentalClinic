@@ -14,7 +14,7 @@ import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
 import ServiceIcon from './ServiceIcon';
 import { TrustSection } from './TrustNumbers';
-import useReveal, { REVEAL_CSS } from './useReveal';
+import useReveal, { REVEAL_CSS, useHeroEntrance } from './useReveal';
 
 /**
  * PILOT treatment-page template (audit 3 Dec 2026, section 3), first used on
@@ -570,12 +570,13 @@ export default function ServicePageLayout({
     // without JS (the hiding class is only added here) and under reduced
     // motion nothing is hidden. Anything already on screen is marked in first.
     const rootRef = useReveal();
+    const heroEnter = useHeroEntrance();
     const book = (where) => openBooking(bookingLabel, `${bookingSource}-${where}`);
     const i = titleAccent ? title.indexOf(titleAccent) : -1;
     const h1 = i === -1 ? title : <>{title.slice(0, i)}<em>{titleAccent}</em>{title.slice(i + titleAccent.length)}</>;
 
     return (
-        <div className="specialty-page spx" ref={rootRef}>
+        <div className={`specialty-page spx${heroEnter}`} ref={rootRef}>
             {helmet}
             <section className="spx-hero">
                 <div className="spx-hero-media" style={heroPlaceholderStyle(heroImage, imagePosition)}>

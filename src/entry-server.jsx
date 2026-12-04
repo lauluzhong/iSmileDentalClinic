@@ -29,4 +29,4 @@ export function render(url = '/', helmetContext = {}) {
 }
 
 export { INTL_ROUTES } from './i18n/intlRoutes.jsx';
-export { pageLoaders } from './lib/routeChunks';
+export { pageLoaders, preloadRoute, SERVICE_ROUTES } from './lib/routeChunks';
