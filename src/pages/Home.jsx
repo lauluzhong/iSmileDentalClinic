@@ -344,34 +344,36 @@ const Home = () => {
                             Dental care for <em>every generation.</em>
                         </h1>
                         <p className="hero-subtitle hero-subtitle-desktop">
-                            From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
+                            The Petaling Jaya dentist whole families have stayed with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
                         </p>
                         <p className="hero-subtitle hero-subtitle-mobile">
                             The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
                         </p>
+                        {/* Kommons block (owner, 5 Dec 2026; round 10: sits right
+                            under the copy, its last line is the floor of the hero). */}
+                        <TrustHeadline families={homeNumbers.families} />
                     </div>
 
-                    <div className="hero-visual">
-                        {/* The moving mosaic: every dentist plus the words, drifting in
-                            opposite directions. Pauses on hover, drags by hand (mouse or
-                            touch), and the small scrubber underneath jumps anywhere in
-                            the loop. Each portrait opens that dentist's profile. */}
-                        <div className="hero-mosaic" ref={mosaicRef}>
-                            <MosaicRow tiles={MOSAIC_ROW_A} className="mosaic-row-a" />
-                            <MosaicRow tiles={MOSAIC_ROW_B} className="mosaic-row-b" />
+                    <div className="hero-side">
+                        <div className="hero-visual">
+                            {/* The moving mosaic: every dentist plus the words, drifting in
+                                opposite directions. Pauses on hover, drags by hand (mouse or
+                                touch), and the small scrubber underneath jumps anywhere in
+                                the loop. Each portrait opens that dentist's profile. */}
+                            <div className="hero-mosaic" ref={mosaicRef}>
+                                <MosaicRow tiles={MOSAIC_ROW_A} className="mosaic-row-a" />
+                                <MosaicRow tiles={MOSAIC_ROW_B} className="mosaic-row-b" />
+                            </div>
+                            <div className="mosaic-scrub" ref={scrubRef} aria-hidden="true">
+                                <span className="mosaic-scrub-thumb" />
+                            </div>
                         </div>
-                        <div className="mosaic-scrub" ref={scrubRef} aria-hidden="true">
-                            <span className="mosaic-scrub-thumb" />
+                        {/* Book + join link: bottom edge sits on the same floor as
+                            the avatars and rating tags on the left. */}
+                        <div className="hero-row2-actions">
+                            <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
+                            <Link to="/careers" className="hero-join">Learn how to join</Link>
                         </div>
-                    </div>
-                </div>
-                {/* Kommons row (owner, 5 Dec 2026): exact families figure + reviews
-                    under the copy; Book + join link on the same row, right. */}
-                <div className="container hero-row2">
-                    <TrustHeadline families={homeNumbers.families} />
-                    <div className="hero-row2-actions">
-                        <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
-                        <Link to="/careers" className="hero-join">Learn how to join</Link>
                     </div>
                 </div>
             </section>
@@ -886,22 +888,31 @@ const Home = () => {
             .closing-title { font-size: 1.9rem; }
         }
       
-        /* ---------- 1b. Kommons row + strip (round 9) ---------- */
+        /* ---------- 1b. Kommons block + strip (round 10) ----------
+           Two columns of equal height. Left: headline, lead, then the
+           families block. Right: mosaic, then Book + join. The families block
+           and the actions are both pushed to the bottom of their column, so
+           the rating tags and the button share one floor. */
         .hero-section { flex-direction: column; align-items: stretch !important; justify-content: center; }
-        @media (min-width: 1025px) { .hero-section { padding-bottom: 64px !important; } }
-        .hero-container { align-items: start !important; }
-        .hero-section .hero-container + .hero-row2 { margin-top: 48px; }
         .hero-section > .container { width: 100%; box-sizing: border-box; }
-        .hero-row2 { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 56px; align-items: start; }
-        .hero-row2 .tn-proof { margin-top: 20px; }
-        .hero-row2-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding-top: 6px; }
-        .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 44px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
+        .hero-container { align-items: stretch !important; }
+        .hero-content .tn-head { margin-top: auto; padding-top: 12px; }
+        .hero-content .tn-proof { margin-top: 20px; }
+        .hero-row2-actions { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: auto; padding-top: 28px; }
+        .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
         .hero-join:hover { color: var(--color-primary-teal); }
         .home-trust { padding: 0 0 72px; }
         .home-trust .tn-strip-wrap { margin-top: 0; }
+        @media (min-width: 1025px) {
+            /* The hero fills the first screen, so the number strip starts
+               just below it and rolls in on the first scroll. */
+            .hero-section { min-height: 100vh; min-height: 100svh; padding-bottom: 72px !important; }
+            .hero-content, .hero-side { display: flex; flex-direction: column; min-width: 0; }
+        }
         @media (max-width: 1024px) {
-            .hero-section .hero-container + .hero-row2 { margin-top: 8px; }
-            .hero-row2 { grid-template-columns: 1fr; gap: 28px; }
+            .hero-side { display: contents; }
+            .hero-content .tn-head { order: 5; margin-top: 4px; padding-top: 0; }
+            .hero-row2-actions { order: 6; margin-top: 24px; padding-top: 0; align-items: center; }
             .home-trust { padding: 8px 0 48px; }
         }
 `}</Style>

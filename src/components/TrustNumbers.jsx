@@ -8,47 +8,54 @@ import siteNumbers from '../data/site-numbers.json';
 
 /**
  * Kommons-style trust block + stats strip (owner, 4-5 Dec 2026).
- * Exact figures from src/data/site-numbers.json (monthly refresh job
- * overwrites that file). Wording is "cared for", never "trust us".
+ * Exact figures from src/data/site-numbers.json. Wording is "cared for",
+ * never "trust us"; no outcome claims ("saved").
  *
- * Roll-in: overrides the 21 Oct "no count-up" ruling site-wide (owner,
- * 5 Dec). SSR and first paint show the final exact number. A figure only
- * counts up if it was below the fold at mount, once, at 25% visible,
- * 900ms, ease-out; reduced motion = static. Tabular digits + locked width
- * so nothing shifts.
+ * Motion (round 10, studied from kommonsrealty.com's .stats-stagger):
+ * each figure fades up out of a light blur WHILE it counts from zero,
+ * one after another. Theirs is 2s per item, 200ms apart and replays; ours
+ * is 700ms rise + 900ms count, 90ms apart (whole strip under 1.2s), once.
+ * SSR, no-JS, reduced motion and anything in view on first paint show the
+ * final exact number, static. Only a strip that starts below the fold is
+ * armed (hidden) and plays when 25% of it is on screen.
  */
 
 export const pageNumbers = (slug) => siteNumbers.pages[slug] || null;
 export const homeNumbers = siteNumbers.homepage;
 
 const DURATION = 900;
+const STAGGER = 90;
 const ease = (t) => 1 - Math.pow(1 - t, 3); // close to cubic-bezier(0.16,1,0.3,1)
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
+// Width of a formatted figure in digit widths (a comma is about half a digit).
+const chars = (n) => { const t = fmt(n); const c = (t.match(/,/g) || []).length; return t.length - c * 0.55; };
 
+/** phase: 'rest' (static) -> 'armed' (below the fold, waiting) -> 'run'. */
 function useRunOnView(threshold = 0.25) {
     const ref = useRef(null);
-    const [run, setRun] = useState(false);
+    const [phase, setPhase] = useState('rest');
     useEffect(() => {
         const el = ref.current;
         if (!el || !('IntersectionObserver' in window)) return undefined;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
         let io;
         // Decide after the page's own scroll-to-top has run (parent effects run
-        // after children's). Only a strip that is in view on an unscrolled
-        // first paint stays static; anything below the fold counts up.
+        // after children's). A strip that is in view on an unscrolled first
+        // paint stays static; anything below the fold is armed.
         const t = setTimeout(() => {
             if (window.scrollY < 4 && el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+            setPhase('armed');
             io = new IntersectionObserver((es) => {
-                if (es.some((e) => e.isIntersecting)) { setRun(true); io.disconnect(); }
+                if (es.some((e) => e.isIntersecting)) { setPhase('run'); io.disconnect(); }
             }, { threshold });
             io.observe(el);
         }, 120);
         return () => { clearTimeout(t); if (io) io.disconnect(); };
     }, [threshold]);
-    return [ref, run];
+    return [ref, phase];
 }
 
-export function CountUp({ value, run }) {
+export function CountUp({ value, run, delay = 0 }) {
     const [shown, setShown] = useState(value);
     const [w, setW] = useState(null);
     const span = useRef(null);
@@ -58,18 +65,19 @@ export function CountUp({ value, run }) {
         done.current = true;
         if (span.current) setW(Math.ceil(span.current.getBoundingClientRect().width));
         let f;
-        const t0 = performance.now();
+        let t0;
         const tick = (now) => {
             const t = Math.min(1, (now - t0) / DURATION);
             setShown(value * ease(t));
             if (t < 1) f = requestAnimationFrame(tick);
+            else { setShown(value); setW(null); }
         };
         setShown(0);
-        f = requestAnimationFrame(tick);
+        const start = setTimeout(() => { t0 = performance.now(); f = requestAnimationFrame(tick); }, delay);
         // Safety net: if frames are throttled (background tab), land on the exact value.
-        const safety = setTimeout(() => setShown(value), DURATION + 400);
-        return () => { cancelAnimationFrame(f); clearTimeout(safety); };
-    }, [run, value]);
+        const safety = setTimeout(() => { setShown(value); setW(null); }, delay + DURATION + 400);
+        return () => { clearTimeout(start); cancelAnimationFrame(f); clearTimeout(safety); };
+    }, [run, value, delay]);
     return <span ref={span} className="tn-num" style={w ? { width: w } : undefined}>{fmt(shown)}</span>;
 }
 
@@ -77,10 +85,10 @@ const AVATARS = reviewData.reviews.filter((r) => r.avatar).slice(0, 3).map((r) =
 
 /** Left column: "9,716 families cared for." + avatars + rating pills. */
 export function TrustHeadline({ families, as: H = 'h2' }) {
-    const [ref, run] = useRunOnView();
+    const [ref, phase] = useRunOnView();
     return (
-        <div className="tn-head" ref={ref}>
-            <H className="tn-title"><CountUp value={families} run={run} /> families<br />cared for.</H>
+        <div className={`tn-head tn-${phase}`} ref={ref}>
+            <H className="tn-title"><CountUp value={families} run={phase === 'run'} /> families<br />cared for.</H>
             <Link to="/reviews" className="tn-proof" aria-label={`Read our ${reviewStats.count} Google reviews`}>
                 <span className="tn-faces" aria-hidden="true">
                     {AVATARS.map((a) => <img key={a} src={a} alt="" width="40" height="40" loading="lazy" />)}
@@ -95,25 +103,20 @@ export function TrustHeadline({ families, as: H = 'h2' }) {
     );
 }
 
-const asOfLabel = () => {
-    const d = new Date(`${siteNumbers.asOf}T00:00:00`);
-    return d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-};
-
-/** Full-width strip of 2-3 exact figures. */
-export function StatsStrip({ items, asOf = true }) {
-    const [ref, run] = useRunOnView();
+/** Full-width strip of 3-4 exact figures. */
+export function StatsStrip({ items }) {
+    const [ref, phase] = useRunOnView();
+    const ch = Math.max(...items.map((it) => chars(it.value)));
     return (
-        <div className="tn-strip-wrap" ref={ref}>
-            <dl className="tn-strip" data-n={items.length} style={{ '--n': items.length }}>
-                {items.map((it) => (
-                    <div key={it.label} className="tn-item">
-                        <dt><CountUp value={it.value} run={run} /></dt>
+        <div className={`tn-strip-wrap tn-${phase}`} ref={ref}>
+            <dl className="tn-strip" data-n={items.length} style={{ '--n': items.length, '--ch': ch.toFixed(2) }}>
+                {items.map((it, i) => (
+                    <div key={it.label} className="tn-item" style={{ '--i': i }}>
+                        <dt><CountUp value={it.value} run={phase === 'run'} delay={i * STAGGER} /></dt>
                         <dd>{it.label}</dd>
                     </div>
                 ))}
             </dl>
-            {asOf && <p className="tn-asof">Clinic records, as of {asOfLabel()}</p>}
         </div>
     );
 }
@@ -124,7 +127,7 @@ export function TrustSection({ slug }) {
     if (!n) return null;
     return (
         <section className="tn-section" aria-label="iSmile in numbers">
-            <div className="container" data-reveal><StatsStrip items={n.strip} asOf={false} /></div>
+            <div className="container"><StatsStrip items={n.strip} /></div>
             <TrustStyle />
         </section>
     );
@@ -140,6 +143,7 @@ export function TrustStyle() {
                 font-size: clamp(28px, 1.6vw + 18px, 44px); line-height: 1.08; color: var(--color-text-charcoal);
             }
             .tn-num { display: inline-block; font-variant-numeric: tabular-nums; text-align: left; }
+            .tn-item .tn-num { text-align: center; }
             .tn-proof { display: inline-flex; flex-direction: column; gap: 12px; margin-top: 28px; text-decoration: none; }
             .tn-faces { display: flex; }
             .tn-faces img, .tn-plus {
@@ -156,24 +160,46 @@ export function TrustStyle() {
             .tn-pill svg { color: #E0A500; }
             .tn-proof:hover .tn-pill { background: rgba(16,42,51,0.1); }
             .tn-strip-wrap {
-                margin-top: 56px; padding: 44px 0 40px; position: relative;
+                margin-top: 56px; padding: 52px 0 48px; position: relative; container-type: inline-size;
                 background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(16,42,51,0.035) 100%);
                 box-shadow: 0 1px 0 rgba(16,42,51,0.10);
             }
-            .tn-strip { margin: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+            .tn-strip { --cols: var(--n); margin: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
             .tn-item { text-align: center; padding: 0 12px; }
+            /* Big figures. The second declaration also fits the longest figure
+               of the strip to its column (cqw), so 119,823 never wraps or
+               spills; browsers without container units keep the first. */
             .tn-item dt {
-                font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.03em; line-height: 1;
-                font-size: clamp(28px, 2.6vw + 14px, 64px); color: var(--color-primary-deep);
+                font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
+                white-space: nowrap; color: var(--color-primary-deep);
+                font-size: clamp(40px, 6vw, 88px);
+                font-size: clamp(36px, min(7vw, (100cqw / var(--cols) - 28px) / (var(--ch) * 0.6)), 104px);
             }
-            .tn-item dd { margin: 10px 0 0; font-size: var(--fs-body, 16px); color: var(--color-text-grey); }
-            .tn-asof { margin: 24px 0 0; text-align: center; font-size: 0.8rem; color: var(--color-text-grey); }
+            .tn-item dd { margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.35; color: var(--color-text-grey); }
             @media (max-width: 768px) {
-                .tn-strip-wrap { margin-top: 32px; padding: 28px 0 26px; }
+                .tn-strip-wrap { margin-top: 32px; padding: 36px 0 34px; }
                 .tn-section { padding-bottom: 40px; }
                 .tn-item { padding: 0 4px; }
-                .tn-strip[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-                .tn-item dd { font-size: 0.82rem; line-height: 1.3; }
+                /* Phones: three figures stack so each can be large; four sit 2 x 2. */
+                .tn-strip { --cols: 1; row-gap: 26px; }
+                .tn-strip[data-n="4"] { --cols: 2; row-gap: 28px; }
+                .tn-item dt { font-size: clamp(44px, 13.4vw, 56px); font-size: clamp(36px, min(13.4vw, (100cqw / var(--cols) - 12px) / (var(--ch) * 0.6)), 56px); }
+                .tn-item dd { margin-top: 8px; font-size: 0.95rem; }
+                .tn-strip[data-n="4"] .tn-item dd { font-size: 0.875rem; }
+            }
+            /* Roll-in: fade up out of a light blur while the figure counts. */
+            @keyframes tn-rise {
+                from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+                to { opacity: 1; transform: none; filter: blur(0); }
+            }
+            .tn-armed .tn-item, .tn-armed .tn-title .tn-num { opacity: 0; }
+            .tn-run .tn-item, .tn-run .tn-title .tn-num {
+                animation: tn-rise 700ms cubic-bezier(0.16,1,0.3,1) both;
+                animation-delay: calc(var(--i, 0) * 90ms);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .tn-armed .tn-item, .tn-armed .tn-title .tn-num { opacity: 1; }
+                .tn-run .tn-item, .tn-run .tn-title .tn-num { animation: none; }
             }
         `}</Style>
     );
