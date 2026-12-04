@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import Button from '../components/Button';
-import HomeNumbers from '../components/HomeNumbers';
+import { TrustHeadline, StatsStrip, TrustStyle, homeNumbers } from '../components/TrustNumbers';
 import { Helmet } from 'react-helmet-async';
 import { Reveal } from '../components/Reveal';
 import reviewStats from '../data/review-stats.json';
@@ -343,24 +343,6 @@ const Home = () => {
                         <h1 className="hero-title">
                             Dental care for <em>every generation.</em>
                         </h1>
-                        <p className="hero-subtitle hero-subtitle-desktop">
-                            From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
-                        <p className="hero-subtitle hero-subtitle-mobile">
-                            The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
-                        <div className="hero-actions">
-                            <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
-                        </div>
-                        <div className="hero-trust">
-                            <span className="hero-trust-rule" aria-hidden="true" />
-                            <div className="hero-trust-item">
-                                <div className="hero-trust-stars">
-                                    {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="#E0A500" color="#E0A500" />)}
-                                </div>
-                                <span><strong>{reviewStats.rating}</strong> on Google · {reviewStats.count} reviews</span>
-                            </div>
-                        </div>
                     </div>
 
                     <div className="hero-visual">
@@ -383,7 +365,29 @@ const Home = () => {
             {/* Owner-approved rounded figures (Marketing-numbers/ALL-TIME-NUMBERS.md).
                 One gradient card; the figures roll up once as the card enters
                 view (owner's ask, 3 Nov; this section only). */}
-            <HomeNumbers />
+            {/* ============ 1b. TRUST — Kommons layout (owner, 5 Dec 2026): exact
+                families figure + reviews on the left, lead + Book on the right,
+                then the exact all-time strip. Replaces the rounded HomeNumbers card. */}
+            <section className="home-trust" aria-label="iSmile in numbers">
+                <div className="container">
+                    <div className="home-trust-grid">
+                        <TrustHeadline families={homeNumbers.families} />
+                        <div className="home-trust-copy">
+                            <p className="hero-subtitle hero-subtitle-desktop">
+                                From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
+                            </p>
+                            <p className="hero-subtitle hero-subtitle-mobile">
+                                The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
+                            </p>
+                            <div className="hero-actions">
+                                <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
+                            </div>
+                        </div>
+                    </div>
+                    <StatsStrip items={homeNumbers.strip} />
+                </div>
+                <TrustStyle />
+            </section>
 
             {/* ============ 2. SERVICES — a wide, numbered index on an inset band ============ */}
             <section className="services-section">
@@ -887,7 +891,20 @@ const Home = () => {
 
             .closing-title { font-size: 1.9rem; }
         }
-      `}</Style>
+      
+        /* ---------- 1b. Kommons trust block ---------- */
+        .hero-section { min-height: 0 !important; padding: 160px 0 56px !important; }
+        .hero-title { margin-bottom: 0 !important; }
+        .home-trust { padding: 40px 0 72px; position: relative; }
+        .home-trust-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: start; }
+        .home-trust .hero-subtitle { margin-top: 0; }
+        @media (max-width: 1024px) {
+            .hero-section { padding: 120px 0 8px !important; }
+            .hero-visual { margin-bottom: 0 !important; }
+            .home-trust { padding: 24px 0 48px; }
+            .home-trust-grid { grid-template-columns: 1fr; gap: 28px; }
+        }
+`}</Style>
         </div>
     );
 };

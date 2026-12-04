@@ -1,0 +1,40 @@
+{
+  "asOf": "2026-12-03",
+  "source": "OpenDental, completed procedures since 2006; aggregates only",
+  "homepage": { "families": 9716, "strip": [
+    { "value": 17889, "label": "patients cared for" },
+    { "value": 119823, "label": "visits" },
+    { "value": 48949, "label": "mouths cleaned" } ] },
+  "pages": {
+    "check-up-cleaning": { "families": 8493, "strip": [
+      { "value": 15808, "label": "patients cared for" }, { "value": 48949, "label": "mouths cleaned" }, { "value": 16214, "label": "check-ups" } ] },
+    "fillings": { "families": 5565, "strip": [
+      { "value": 9198, "label": "patients cared for" }, { "value": 43667, "label": "fillings done" }, { "value": 33339, "label": "teeth filled" } ] },
+    "toothache-emergency": { "families": 5215, "strip": [
+      { "value": 8147, "label": "patients cared for" }, { "value": 9312, "label": "problem check-ups" }, { "value": 2085, "label": "root canals done" } ] },
+    "pediatric-dentistry": { "families": 2532, "strip": [
+      { "value": 3937, "label": "children cared for" }, { "value": 4680, "label": "kids' cleanings" }, { "value": 2401, "label": "teeth sealed" } ] },
+    "crowns-bridges": { "families": 1488, "strip": [
+      { "value": 1770, "label": "patients cared for" }, { "value": 3150, "label": "teeth crowned" }, { "value": 300, "label": "bridge patients" } ] },
+    "root-canal": { "families": 1315, "strip": [
+      { "value": 1495, "label": "patients cared for" }, { "value": 3905, "label": "root canal visits" }, { "value": 2085, "label": "teeth treated" } ] },
+    "wisdom-tooth": { "families": 1282, "strip": [
+      { "value": 1470, "label": "patients cared for" }, { "value": 1928, "label": "wisdom teeth removed" }, { "value": 427, "label": "surgical removals" } ] },
+    "cosmetic-dentistry": { "families": 1074, "strip": [
+      { "value": 1208, "label": "patients cared for" }, { "value": 1285, "label": "veneers made" }, { "value": 992, "label": "smiles whitened" } ] },
+    "dentures": { "families": 998, "strip": [
+      { "value": 1174, "label": "patients cared for" }, { "value": 2015, "label": "dentures made" }, { "value": 1754, "label": "denture visits" } ] },
+    "teeth-whitening": { "families": 892, "strip": [
+      { "value": 992, "label": "patients cared for" }, { "value": 1060, "label": "take-home trays made" }, { "value": 504, "label": "in-clinic whitenings" } ] },
+    "braces": { "families": 530, "strip": [
+      { "value": 668, "label": "smiles straightened" }, { "value": 15859, "label": "straightening visits" }, { "value": 924, "label": "retainers made" } ] },
+    "clear-aligners": { "families": 530, "strip": [
+      { "value": 668, "label": "smiles straightened" }, { "value": 15859, "label": "straightening visits" }, { "value": 924, "label": "retainers made" } ] },
+    "veneers": { "families": 327, "strip": [
+      { "value": 342, "label": "patients cared for" }, { "value": 1285, "label": "veneers made" }, { "value": 501, "label": "veneer visits" } ] },
+    "myofunctional": { "families": 182, "strip": [
+      { "value": 214, "label": "children cared for" }, { "value": 415, "label": "treatment visits" } ] },
+    "dental-implants": { "families": 134, "strip": [
+      { "value": 139, "label": "patients cared for" }, { "value": 291, "label": "implant visits" }, { "value": 218, "label": "implant teeth" } ] }
+  }
+}

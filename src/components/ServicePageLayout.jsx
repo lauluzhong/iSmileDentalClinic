@@ -10,6 +10,7 @@ import { wholeReview } from './reviewText';
 import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
 import ServiceIcon from './ServiceIcon';
+import { TrustSection } from './TrustNumbers';
 
 /**
  * PILOT treatment-page template (audit 3 Dec 2026, section 3), first used on
@@ -211,6 +212,8 @@ export default function ServicePageLayout({
             </section>
 
             <ReviewCards authors={reviews} />
+
+            {relatedKey && <TrustSection slug={relatedKey.split('/').pop()} />}
 
             <section className="spx-sec spx-band-tint">
                 <div className="container">
