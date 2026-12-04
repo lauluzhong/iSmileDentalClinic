@@ -891,6 +891,7 @@ const Home = () => {
         @media (min-width: 1025px) { .hero-section { padding-bottom: 64px !important; } }
         .hero-container { align-items: start !important; }
         .hero-section .hero-container + .hero-row2 { margin-top: 48px; }
+        .hero-section > .container { width: 100%; box-sizing: border-box; }
         .hero-row2 { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 56px; align-items: start; }
         .hero-row2 .tn-proof { margin-top: 20px; }
         .hero-row2-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding-top: 6px; }
