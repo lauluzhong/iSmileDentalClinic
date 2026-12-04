@@ -45,8 +45,12 @@ function useRunOnView(threshold = 0.25) {
         // after children's). A strip that is in view on an unscrolled first
         // paint stays static; anything below the fold is armed.
         const t = setTimeout(() => {
-            if (window.scrollY < 4 && el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
             setPhase('armed');
+            // In view on first paint: play once the hero has settled.
+            if (window.scrollY < 4 && el.getBoundingClientRect().top < window.innerHeight * 0.9) {
+                setTimeout(() => setPhase('run'), 450);
+                return;
+            }
             io = new IntersectionObserver((es) => {
                 if (es.some((e) => e.isIntersecting)) { setPhase('run'); io.disconnect(); }
             }, { threshold });
@@ -190,8 +194,8 @@ export function TrustStyle() {
             .tn-item dt {
                 font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
                 white-space: nowrap; color: var(--color-primary-deep);
-                font-size: clamp(36px, 5vw, 72px);
-                font-size: clamp(36px, min(5.4vw, (100cqw / var(--cols) - 28px) / (var(--ch) * 0.6)), 80px);
+                font-size: clamp(34px, 4.2vw, 60px);
+                font-size: clamp(34px, min(4.4vw, (100cqw / var(--cols) - 28px) / (var(--ch) * 0.6)), 64px);
             }
             .tn-item dd { margin: 12px 0 0; font-size: 1rem; line-height: 1.35; color: var(--color-text-grey); }
             @media (max-width: 768px) {

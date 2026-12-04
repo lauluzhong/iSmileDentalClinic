@@ -488,8 +488,8 @@ const SPX_CSS = `
                 @media (min-width: 1025px) {
                     /* The hero leaves room for the number strip on the same
                        screen (1440x900: hero 664px, numbers end near 850px). */
-                    .spx .spx-hero-media { height: clamp(460px, calc(100svh - 236px), 760px) !important; min-height: 0 !important; }
-                    .spx .tn-strip-wrap { padding: 36px 0 32px; }
+                    /* Hero keeps its original height (owner, 4 Dec). */
+                    .spx .tn-strip-wrap { padding: 72px 0 40px; }
                 }
                 .spx .tn-section { padding: 0 !important; }
                 .spx-brands { padding: 36px 0 0; background: #fff; text-align: center; }
