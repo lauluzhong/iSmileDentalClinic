@@ -204,8 +204,7 @@ export const TREATMENT_PAGES = {
     /* ------------------------- new pages (4 Dec 2026) ------------------------- */
 
     CheckUpCleaning: {
-        heroImage: '/images/services/checkup-hero-v1',
-        imagePosition: '50% 20%',
+        heroImage: '/images/services/checkup-hero-v2',
         image: '/images/service_protect.png',
         title: 'Check-up and Cleaning', titleAccent: 'Cleaning',
         lead: 'A full check of your teeth and gums, plus a gentle clean. The easiest way to stop small problems growing.',
@@ -260,7 +259,6 @@ export const TREATMENT_PAGES = {
 
     CrownsBridges: {
         heroImage: '/images/services/crowns-hero-v2',
-        imagePosition: '42% 30%',
         image: '/images/service_protect.png',
         title: 'Crowns and Bridges', titleAccent: 'Bridges',
         lead: 'A crown covers and protects a weak tooth. A bridge fills a gap using the teeth on either side.',
@@ -342,7 +340,6 @@ export const TREATMENT_PAGES = {
 
     Veneers: {
         heroImage: '/images/services/veneers-hero-v2',
-        imagePosition: '72% 30%',
         image: '/images/veneers_hero_1765825257935.png',
         title: 'Veneers', titleAccent: 'Veneers',
         lead: 'Thin covers on the front of your teeth to fix chips, gaps and stains. Natural-looking, planned around your smile.',
