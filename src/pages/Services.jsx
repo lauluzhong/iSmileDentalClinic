@@ -157,7 +157,7 @@ const ServiceHub = () => {
     const getImgPosition = (cat) => {
         const positions = {
             protect: '60% 30%',
-            straighten: 'center 25%',
+            straighten: 'center 12%',
             children: 'center 30%',
             enhance: 'center 30%',
             replace: '70% 30%'
