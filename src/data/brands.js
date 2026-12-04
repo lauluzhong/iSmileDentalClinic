@@ -9,7 +9,6 @@
  * `h` is the drawn height in px, tuned so the marks look the same weight.
  */
 const INVISALIGN = { name: 'Invisalign', src: '/images/brands/invisalign.svg', w: 171, h0: 41, h: 30 };
-const TITAN = { name: 'Titan Digital Solutions', src: '/images/brands/titan-digital-solutions.png', w: 800, h0: 226, h: 36 };
 const DR_CLEAR = { name: 'Dr Clear Aligners', src: '/images/brands/dr-clear-aligners.png', w: 666, h0: 170, h: 34 };
 const ANGEL = { name: 'Angel Aligner', src: '/images/brands/angel-aligner.png', w: 1275, h0: 405, h: 46 };
 const CLEARSMILE = { name: 'ClearSmile', src: '/images/brands/clearsmile.png', w: 139, h0: 81, h: 40 };
@@ -17,7 +16,8 @@ const SMARTEE = { name: 'Smartee', src: '/images/brands/smartee.webp', w: 142, h
 const DAMON = { name: 'Damon System (Ormco)', src: '/images/brands/damon-braces.svg', w: 280, h0: 50, h: 32 };
 const OSSTEM = { name: 'Osstem Implant', src: '/images/brands/osstem.png', w: 321, h0: 120, h: 40 };
 
-const ALIGNERS = [INVISALIGN, ANGEL, CLEARSMILE, SMARTEE, DR_CLEAR, TITAN];
+// Titan removed: a supplier, not an aligner brand (owner, 4 Dec).
+const ALIGNERS = [INVISALIGN, ANGEL, CLEARSMILE, SMARTEE, DR_CLEAR];
 
 export const PAGE_BRANDS = {
     'services/straighten': ALIGNERS,

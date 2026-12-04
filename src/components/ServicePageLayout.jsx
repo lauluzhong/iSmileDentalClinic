@@ -107,7 +107,7 @@ export function ReviewCards({ authors }) {
     return (
         <section className="spx-reviews" aria-label="Google reviews">
             <div className="container">
-                <h2 className="section-title" data-reveal>What patients <em>say</em></h2>
+                <h2 className="section-title" data-reveal>What our patients <em>say</em></h2>
                 <div className="spx-rail spx-review-rail" data-reveal-group>
                     {picks.map((q) => (
                         <figure key={q.author} className="spx-review">
