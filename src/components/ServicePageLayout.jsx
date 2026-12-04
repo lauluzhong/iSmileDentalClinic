@@ -332,8 +332,27 @@ const SPX_CSS = `
                     font-family: var(--font-heading); font-weight: 600; font-size: var(--fs-lead);
                     color: var(--color-text-charcoal); margin: 0 auto 24px; max-width: 30ch; line-height: 1.5;
                 }
-                .sp-faq { padding: var(--space-section-lg) 0; }
-                .sp-faq .section-title { margin-bottom: 32px; }
+                /* ---------- FAQ: two columns on desktop (hubs and treatment pages share this) ---------- */
+                .hub-faq { padding: var(--space-section-lg) 0; }
+                .hub-faq-grid {
+                    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+                    gap: 72px; align-items: start;
+                }
+                .hub-faq-head { position: sticky; top: 120px; }
+                .hub-faq-intro {
+                    margin: 18px 0 0; max-width: 34ch;
+                    font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate);
+                }
+                .hub-faq .faq-accordion { margin: 0; max-width: none; }
+                .hub-faq .faq-accordion-trigger { font-size: 1.25rem; font-weight: 600; line-height: 1.35; padding: 24px 4px; }
+                .hub-faq .faq-accordion-panel-inner p { max-width: 64ch; }
+                @media (max-width: 1024px) {
+                    .hub-faq { padding: 56px 0; }
+                    .hub-faq-grid { grid-template-columns: 1fr; gap: 24px; }
+                    .hub-faq-head { position: static; }
+                    .hub-faq-intro { margin-top: 10px; max-width: none; }
+                    .hub-faq .faq-accordion-trigger { font-size: 1rem; padding: 16px 2px; }
+                }
                 .sp-cta { padding: var(--space-section-lg) 0; text-align: center; }
                 .sp-cta .statement { margin-bottom: 18px; }
                 .sp-cta-text { font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate); max-width: 460px; margin: 0 auto 32px; }
@@ -381,7 +400,7 @@ const SPX_CSS = `
                     .spx-how-grid { margin-top: 24px; }
                 }
                 @media (max-width: 768px) {
-                    .spx-sec, .spx-mid, .sp-faq { padding: 56px 0; }
+                    .spx-sec, .spx-mid { padding: 56px 0; }
                     .spx-fit-rail { margin-top: 40px; gap: 14px; }
                     .spx-fit-icon { margin: 22px 20px 0; width: 60px; height: 60px; }
                     .spx-fit-body { padding: 18px 20px 22px; }
@@ -581,9 +600,13 @@ export default function ServicePageLayout({
                 </div>
             </section>}
 
-            <section className="sp-faq spx-band-tint">
-                <div className="container">
-                    <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
+            {/* FAQ: heading on the left (sticky on desktop), questions on the right, same as the hubs */}
+            <section className="sp-faq hub-faq spx-band-tint">
+                <div className="container hub-faq-grid">
+                    <div className="hub-faq-head">
+                        <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
+                        <p className="hub-faq-intro" data-reveal>What patients ask us most. Tap a question to open it.</p>
+                    </div>
                     <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} reveal />
                 </div>
             </section>

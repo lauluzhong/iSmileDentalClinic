@@ -46,60 +46,6 @@ const HERO_ACCENTS = {
     enhance: 'Dream Smile.',
     children: 'Smiles & Airways.'
 };
-// The hubs' long-form section headings, reworded as the question each section
-// answers (round 13: folded into the FAQ; the answers are the sections' own
-// text). One question per hub keeps the "in Petaling Jaya" phrase.
-const HUB_SECTION_QUESTIONS = {
-    // children
-    "Children's dentistry in Petaling Jaya": "What does children's dentistry in Petaling Jaya cover at iSmile?",
-    'When to bring your child for a first visit': 'When is the right time for a first visit?',
-    'What happens at a check-up': "What happens at a child's check-up?",
-    'Preventing decay: cleaning, fluoride and sealants': 'How do cleaning, fluoride and sealants prevent decay?',
-    'Baby teeth, and why they get treated': 'Why do baby teeth get treated?',
-    'Breathing, habits and how the face grows': 'How do breathing and habits affect how the face grows?',
-    'Early orthodontics for children': 'What is early orthodontics for children?',
-    'If your child is nervous': 'What helps a nervous child?',
-    'Choosing a clinic for your child': 'How do I choose a clinic for my child?',
-    // straighten
-    'Teeth straightening in Petaling Jaya': 'What does teeth straightening in Petaling Jaya involve at iSmile?',
-    'Clear aligners and fixed braces, side by side': 'How do clear aligners and fixed braces compare, side by side?',
-    'Which aligner systems we work with': 'Which aligner systems do you work with?',
-    'What an orthodontic assessment involves': 'What does an orthodontic assessment involve?',
-    'Straightening for children and teenagers': 'How is straightening different for children and teenagers?',
-    'Government braces: who qualifies and what to weigh up': 'Who qualifies for government braces, and what should I weigh up?',
-    'What a private assessment adds': 'What does a private assessment add?',
-    'Retainers, and keeping the result': 'How do retainers keep the result?',
-    'Deciding whether to start': 'How do I decide whether to start?',
-    // replace
-    'Replacing a missing tooth in Petaling Jaya': 'Why replace a missing tooth, and how is it done in Petaling Jaya at iSmile?',
-    'The three ways a missing tooth is usually replaced': 'What are the three ways a missing tooth is usually replaced?',
-    'How implant treatment usually works': 'How does implant treatment usually work?',
-    'What makes an implant case straightforward, and what makes it complex': 'What makes an implant case straightforward, and what makes it complex?',
-    'When bone grafting comes into the conversation': 'When does bone grafting come into the conversation?',
-    'Crowns, bridges and dentures at our clinic': 'Do you also do crowns, bridges and dentures?',
-    'What happens at a tooth replacement consultation': 'What happens at a tooth replacement consultation?',
-    'Questions worth asking before you commit': 'What questions are worth asking before I commit?',
-    'Looking after an implant or a restoration': 'How do I look after an implant or a restoration?',
-    // enhance
-    'Cosmetic dentistry in Petaling Jaya': 'What does cosmetic dentistry in Petaling Jaya cover at iSmile?',
-    'What each treatment can change': 'What can each cosmetic treatment change?',
-    'Teeth whitening': 'How does professional teeth whitening work?',
-    'Composite and ceramic veneers': 'What are composite and ceramic veneers, and who do they suit?',
-    'Crowns and full mouth rehabilitation': 'When are crowns or full mouth rehabilitation used?',
-    'Planning a smile makeover': 'How is a smile makeover planned?',
-    'What happens at a cosmetic consultation': 'What happens at a cosmetic consultation?',
-    'Questions worth asking before cosmetic treatment': 'What questions are worth asking before cosmetic treatment?',
-    'Making cosmetic work last': 'How do I make cosmetic work last?',
-    // protect
-    'Check-ups, cleaning and repair in Petaling Jaya': 'Why do check-ups, cleaning and repair in Petaling Jaya matter?',
-    'What happens at a dental check-up': 'What happens at a dental check-up?',
-    'Scaling and polishing': 'What is scaling and polishing?',
-    'Fillings': 'What does a filling involve?',
-    'Root canal treatment': 'What is root canal treatment?',
-    'Wisdom teeth': 'Why do wisdom teeth cause trouble?',
-    'If you are in pain today': 'What should I do if I am in pain today?',
-    'Looking after your teeth between visits': 'How do I look after my teeth between visits?',
-};
 // Verbatim Google review lines (src/data/google-reviews.json) that match the
 // hub. The cards show the whole review via wholeReview(), which swaps any
 // dentist name for "…". Children: the three that speak about children (round 14).
@@ -180,13 +126,10 @@ const ServiceHub = () => {
     const benefitsList = data.experience.benefits || null;
     const comparisonList = data.experience.comparison || null;
 
-    // The hub's old long-form sections, folded into the FAQ as questions
-    // (owner, round 13). The answer is the section's own text, unchanged.
-    const guide = serviceContentFor(`services/${category}`);
-    const folded = guide.sections
-        .map((sec) => ({ q: HUB_SECTION_QUESTIONS[sec.heading], a: sec.body }))
-        .filter((f) => f.q && f.a);
-    const hubFaqs = [...folded.slice(0, 1), ...guide.faqs, ...folded.slice(1)];
+    // The hub FAQ (round 15): the consolidated questions in
+    // src/data/serviceContent/. The crawler block and FAQPage data are
+    // built from the same list.
+    const hubFaqs = serviceContentFor(`services/${category}`).faqs;
     const strip = hubNumbers(category);
     const img = `/images/services/hubs/${category}-hero-v3`;
 
@@ -311,7 +254,7 @@ const ServiceHub = () => {
                     <div className="container hub-faq-grid">
                         <div className="hub-faq-head">
                             <h2 id="hub-faq-heading" className="section-title" data-reveal>Common <em>questions</em></h2>
-                            <p className="hub-faq-intro" data-reveal>Short answers to what patients ask us most. Tap a question to open it.</p>
+                            <p className="hub-faq-intro" data-reveal>What patients ask us most. Tap a question to open it.</p>
                         </div>
                         <FaqAccordion
                             items={hubFaqs}
@@ -410,20 +353,6 @@ const ServiceHub = () => {
                 }
                 .hub-experience-item strong { font-weight: 600; }
 
-                /* ---------- FAQ: two columns on desktop ---------- */
-                .hub-faq { padding: var(--space-section-lg) 0; }
-                .hub-faq-grid {
-                    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-                    gap: 72px; align-items: start;
-                }
-                .hub-faq-head { position: sticky; top: 120px; }
-                .hub-faq-intro {
-                    margin: 18px 0 0; max-width: 34ch;
-                    font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate);
-                }
-                .hub-faq .faq-accordion { margin: 0; max-width: none; }
-                .hub-faq .faq-accordion-trigger { font-size: 1.25rem; font-weight: 600; line-height: 1.35; padding: 24px 4px; }
-                .hub-faq .faq-accordion-panel-inner p { max-width: 64ch; }
 
                 /* ---------- CTA ---------- */
                 .hub-cta-action { margin-top: 32px; }
@@ -442,11 +371,6 @@ const ServiceHub = () => {
                     .hub-comparison-title { padding: 0 6px 10px; }
                     .hub-experience-item { padding: 14px 6px; font-size: var(--fs-body); }
 
-                    .hub-faq { padding: 56px 0; }
-                    .hub-faq-grid { grid-template-columns: 1fr; gap: 24px; }
-                    .hub-faq-head { position: static; }
-                    .hub-faq-intro { margin-top: 10px; max-width: none; }
-                    .hub-faq .faq-accordion-trigger { font-size: 1rem; padding: 16px 2px; }
                 }
             `}</Style>
         </div>

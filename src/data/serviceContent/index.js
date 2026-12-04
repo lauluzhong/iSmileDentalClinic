@@ -12,7 +12,7 @@
  *   {
  *     path: 'services/children',
  *     sections: [ { heading: 'string', body: 'plain text\n\nparagraphs' } ],
- *     faqs: [ { q: 'string', a: 'string' } ],
+ *     faqs: [ { q: 'string', a: 'string', links?: [ { to: '/path', label: 'string' } ] } ],
  *   }
  *
  * `body` is PLAIN TEXT, not HTML — the renderer escapes it and splits on blank
@@ -43,7 +43,15 @@ function normalise(page) {
     .filter((s) => s.heading || s.body);
 
   const faqs = (Array.isArray(page.faqs) ? page.faqs : [])
-    .map((f) => ({ q: asString(f && f.q), a: asString(f && f.a) }))
+    .map((f) => ({
+      q: asString(f && f.q),
+      a: asString(f && f.a),
+      // Optional "more on this" links: the treatment page or post that
+      // answers the topics that moved off this page.
+      links: (Array.isArray(f && f.links) ? f.links : [])
+        .map((l) => ({ to: asString(l && l.to), label: asString(l && l.label) }))
+        .filter((l) => l.to.startsWith('/') && l.label),
+    }))
     .filter((f) => f.q && f.a);
 
   return { path, sections, faqs };

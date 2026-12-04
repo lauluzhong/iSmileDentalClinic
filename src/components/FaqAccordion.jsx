@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Style from './Style';
 
 /**
@@ -61,9 +62,24 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
                             className="faq-accordion-panel"
                         >
                             <div className="faq-accordion-panel-inner">
-                                {String(item.a).split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean).map((para, j) => (
-                                    <p key={j}>{para}</p>
-                                ))}
+                                {/* A text answer splits into paragraphs on blank lines;
+                                    an answer written as markup (a link inside) renders as it is. */}
+                                {typeof item.a === 'string'
+                                    ? item.a.split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean).map((para, j) => (
+                                        <p key={j}>{para}</p>
+                                    ))
+                                    : <p>{item.a}</p>}
+                                {Array.isArray(item.links) && item.links.length > 0 && (
+                                    <p className="faq-accordion-more">
+                                        More on this:{' '}
+                                        {item.links.map((l, j) => (
+                                            <React.Fragment key={l.to + j}>
+                                                {j > 0 && ' · '}
+                                                <Link to={l.to}>{l.label}</Link>
+                                            </React.Fragment>
+                                        ))}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -160,6 +176,9 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
                 }
 
                 .faq-accordion-panel-inner p:last-child { padding-bottom: 24px; }
+                .faq-accordion-more { font-size: 0.95rem !important; }
+                .faq-accordion-more a { color: var(--color-primary-deep); font-weight: 600; text-decoration: none; }
+                .faq-accordion-more a:hover { text-decoration: underline; }
 
                 @media (max-width: 1024px) {
                     .faq-accordion { margin-top: 28px; }

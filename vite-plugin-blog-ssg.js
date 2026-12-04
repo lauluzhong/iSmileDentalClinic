@@ -596,7 +596,11 @@ export default function blogSSG() {
             : '',
           faqs.length
             ? '    <section><h2>Frequently Asked Questions</h2>' +
-              faqs.map(f => '<h3>' + safe(f.q) + '</h3><p>' + safe(f.a) + '</p>').join('') +
+              faqs.map(f => '<h3>' + safe(f.q) + '</h3>' +
+                String(f.a).split(/\n\s*\n/).map(para => '<p>' + safe(para.trim()) + '</p>').join('') +
+                (Array.isArray(f.links) && f.links.length
+                  ? '<p>More on this: ' + f.links.map(l => '<a href="' + escapeHtml(l.to) + '">' + safe(l.label) + '</a>').join(' · ') + '</p>'
+                  : '')).join('') +
               '</section>'
             : '',
           categoryServices.length
