@@ -61,7 +61,9 @@ export function CountUp({ value, run }) {
         };
         setShown(0);
         f = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(f);
+        // Safety net: if frames are throttled (background tab), land on the exact value.
+        const safety = setTimeout(() => setShown(value), DURATION + 400);
+        return () => { cancelAnimationFrame(f); clearTimeout(safety); };
     }, [run, value]);
     return <span ref={span} className="tn-num" style={w ? { width: w } : undefined}>{fmt(shown)}</span>;
 }
@@ -132,7 +134,7 @@ export function TrustStyle() {
             .tn-section { padding: var(--space-section, 72px) 0; }
             .tn-title {
                 margin: 0; font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.03em;
-                font-size: var(--fs-h2, clamp(32px, 1.5vw + 22px, 44px)); line-height: 1.08; color: var(--color-text-charcoal);
+                font-size: clamp(36px, 3vw + 20px, 64px); line-height: 1.06; color: var(--color-text-charcoal);
             }
             .tn-num { display: inline-block; font-variant-numeric: tabular-nums; text-align: left; }
             .tn-proof { display: inline-flex; flex-direction: column; gap: 12px; margin-top: 28px; text-decoration: none; }
