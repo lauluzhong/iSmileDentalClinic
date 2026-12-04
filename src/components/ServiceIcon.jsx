@@ -2,129 +2,83 @@ import React from 'react';
 
 /**
  * Shared icon set for the treatment pages.
- * Style B, "Soft badge" (owner's pick, 4 Dec 2026): every icon sits in a
- * rounded pale-blue tile, drawn with 2-unit round line strokes in deep teal,
- * white-filled teeth and shapes, and solid deep-teal details. No faces, no
- * text. Not clinically exact by design.
+ * Style B, "Soft badge" (owner's pick, 4 Dec 2026): a rounded pale-blue tile
+ * with a deep-teal outline glyph. No faces, no text.
  *
- * Each icon draws inside a 48 x 48 box; the tile adds 8 units of padding on
- * every side (viewBox -8 -8 64 64, corner radius 18). `size` is the size of
- * the whole tile, so the tile and its radius stay in proportion everywhere.
- * Colours come from src/index.css.
+ * Glyphs: every icon is an unmodified outline icon from ONE family, Tabler
+ * Icons v3.55.0 (https://tabler.io/icons), so the 24-unit grid, round caps
+ * and stroke weight are identical across the set. Nothing here is hand-drawn.
+ * Licence: MIT, Copyright (c) 2020-2026 Pawel Kuna. The source icon name is
+ * recorded beside each entry. Healthicons (CC0) was the first choice but has
+ * only six dental glyphs, drawn as filled shapes of uneven weight, so it could
+ * not cover the set in one consistent style.
+ *
+ * Where Tabler has no direct picture of a concept, the nearest clean metaphor
+ * from the same family is used. To add an icon, copy the path data of a Tabler
+ * outline icon; do not draw one.
+ *
+ * Geometry: the glyph's 24-unit grid sits centred in a 36-unit tile
+ * (viewBox -6 -6 36 36, corner radius 10), so the drawn glyph fills about
+ * 55% of the tile. `size` is the size of the whole tile.
  *
  *   <ServiceIcon name="tooth-gap" size={60} />
  */
 
 const DEEP = 'var(--color-primary-deep, #006E8C)';
 const TILE = 'var(--color-tint-blue, #D8EEF5)';
-const W = { fill: '#fff' };   // white-filled shape with a teal outline
-const S = { fill: DEEP };     // solid teal detail
 
-// One tooth, about 18 wide x 26 tall, top-left at (0,0). Reused by name.
-// The stroke is divided by the scale so every tooth keeps a 2-unit line.
-const TOOTH = 'M5 0C1.6 0 0 3.2.8 7.6c.7 3.8 1.5 8.4 2.4 12.2.6 2.5 2.6 2.3 3-.3l.9-5.2c.3-1.5 2.3-1.5 2.6 0l.9 5.2c.4 2.6 2.4 2.8 3 .3.9-3.8 1.7-8.4 2.4-12.2C16.8 3.2 15.2 0 11.8 0c-1.6 0-2.4.8-3.4.8S6.6 0 5 0Z';
-const Tooth = ({ x, y, s = 1, ...rest }) => <path d={TOOTH} transform={`translate(${x} ${y}) scale(${s})`} strokeWidth={2 / s} {...W} {...rest} />;
-// Four-point sparkle centred on (cx, cy).
-const Spark = ({ cx, cy, r = 4 }) => {
-    const k = r * 0.28;
-    return <path d={`M${cx} ${cy - r}l${k} ${r - k} ${r - k} ${k} ${k - r} ${k} ${-k} ${r - k} ${-k} ${k - r} ${k - r} ${-k} ${r - k} ${-k}Z`} {...S} />;
-};
-const STAR = 'M37.5 5l1.8 3.6 4 .6-2.9 2.8.7 3.9-3.6-1.9-3.6 1.9.7-3.9-2.9-2.8 4-.6Z';
-
+// name: path data, one string per path of the source icon.
 const ICONS = {
-    // Three teeth at uneven angles over a gum line.
-    crooked: (<><path d="M3 37c7 2 13 2 21 0s14-2 21 0" /><g transform="rotate(-13 9 20)"><Tooth x={3.5} y={12} s={0.62} /></g><Tooth x={18.4} y={15} s={0.62} /><g transform="rotate(11 39 20)"><Tooth x={33.3} y={11} s={0.62} /></g></>),
-    // A clear tray: a soft white U shape.
-    aligner: (<><path d="M7 14c0 15 7 24 17 24s17-9 17-24h-7c0 11-4 17-10 17s-10-6-10-17Z" {...W} /><Spark cx={24} cy={12} r={5} /></>),
-    // A tooth with a chipped corner and the broken piece.
-    chip: (<><path d="M17 9c-4 0-6 3-5.2 8 .8 4.5 1.8 10 2.9 14.5.7 3 3.1 2.8 3.6-.3l1-6c.4-1.8 2.8-1.8 3.2 0l1 6c.5 3.1 2.9 3.3 3.6.3 1.1-4.5 2.1-10 2.9-14.5.4-2.6 0-4.6-1.2-6l-3.3 3-2.5-3.5c-1.2.5-2 .9-3.3.9-1.4 0-2.2-.8-3.7-.8Z" transform="translate(0 3)" {...W} /><path d="M34.5 8.5l6-3-1.5 6.5Z" {...S} /></>),
-    // A flat-topped worn tooth, with the height it has lost.
-    worn: (<><path d="M13 16h22c1 6-.4 12-2 18-.7 3-3.1 2.8-3.6-.3l-1-5c-.4-1.8-2.8-1.8-3.2 0l-1 5c-.5 3.1-2.9 3.3-3.6.3-1.6-6-3-12-1.6-18Z" {...W} /><path d="M13 9.5h22" strokeDasharray="0.1 4.2" strokeWidth="2.6" /></>),
-    // A smile with a teeth line and a sparkle.
-    smile: (<><path d="M6 20c11 3.4 25 3.4 36 0-4 11-10.5 16-18 16S10 31 6 20Z" {...W} /><path d="M17 23v5M24 23.6v6M31 23v5" /><Spark cx={39} cy={9} r={5} /></>),
-    // A nose with breath lines.
-    breathing: (<><path d="M22 5c-1 8-7 16-7 22 0 3.4 2.4 5.6 5.6 5.6 1.6 0 2.8-1 3.4-2.2.6 1.2 1.8 2.2 3.4 2.2 3.2 0 5.2-2.4 4.6-5.6C31 21 26 13 26 5Z" {...W} /><path d="M9 39c3-1.6 6-1.6 9 0M30 39c3-1.6 6-1.6 9 0M19.5 44c3-1.6 6-1.6 9 0" /></>),
-    // Closed lips with a solid tongue below.
-    tongue: (<><path d="M15.5 21v9c0 6.5 3.5 11.5 8.5 11.5s8.5-5 8.5-11.5v-9Z" {...S} /><path d="M24 26v8" stroke="#fff" /><path d="M5 17c5-5 9.5-6.5 13.5-4.5 2.2 1.1 3.5 1.7 5.5 1.7s3.3-.6 5.5-1.7C33.5 10.5 38 12 43 17c-4.5 4-10.5 5.5-19 5.5S9.5 21 5 17Z" {...W} /><path d="M11 17.5c8 1.4 18 1.4 26 0" /></>),
-    // A small tooth with a star.
-    'first-visit': (<><path d="M17 14c-4 0-6.5 3.5-5.5 8.5.6 3.2 1.4 6.5 2.3 9.5.8 2.6 3.3 2.4 3.8-.3l.6-3c.4-1.8 2.9-1.8 3.3 0l.6 3c.5 2.7 3 2.9 3.8.3.9-3 1.7-6.3 2.3-9.5 1-5-1.5-8.5-5.5-8.5-1.9 0-2.6.9-3.9.9s-2-.9-3.8-.9Z" {...W} /><path d={STAR} {...S} /></>),
-    // A shield with a tick.
-    shield: (<><path d="M24 4 8 10.5V22c0 9.5 6.5 16.5 16 21 9.5-4.5 16-11.5 16-21V10.5Z" {...W} /><path d="m16.5 23.5 5.5 5.5 9.5-10.5" strokeWidth="2.6" /></>),
-    // A tooth with ache lines on both sides.
-    ache: (<><Tooth x={14.6} y={11} s={1.05} /><path d="M6 9l4.5 3.5M3.5 20H9M42 9l-4.5 3.5M44.5 20H39" /><path d="M24 2.5v4" /></>),
-    // A tooth beside a solid swollen bump on the gum.
-    swelling: (<><Tooth x={4} y={8} s={0.95} /><path d="M26 35c0-7.5 3.8-12.5 8.5-12.5S43 27.5 43 35Z" {...S} /><path d="M3 35h42" strokeWidth="2.6" /></>),
-    // A tooth with a few stain spots.
-    stain: (<><Tooth x={13.6} y={9} s={1.15} /><circle cx="20.5" cy="16.5" r="1.9" {...S} /><circle cx="27.5" cy="19" r="1.5" {...S} /><circle cx="22.5" cy="23.5" r="1.2" {...S} /></>),
-    // A calendar with a solid header.
-    calendar: (<><rect x="7" y="10" width="34" height="31" rx="5" {...W} /><path d="M7 20v-5a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v5Z" {...S} /><path d="M16 5.5v6M32 5.5v6" strokeWidth="2.6" /><path d="M15.5 27.5h4M26 27.5h4M15.5 34h4" strokeWidth="2.6" /></>),
-    // A tooth lying sideways under a gum line.
-    stuck: (<><g transform="rotate(-78 24 31)"><Tooth x={15} y={18} s={1} /></g><path d="M3 12c7 2.4 13 2.4 21 0s14-2.4 21 0" strokeWidth="2.6" /></>),
-    // Two teeth, a gum line and a drop.
-    gums: (<><Tooth x={7} y={5} s={0.8} /><Tooth x={26.6} y={5} s={0.8} /><path d="M3 29c7-3 13-3 21 0s14 3 21 0" /><path d="M24 33.5c-2.4 3.4-3.6 5.2-3.6 7a3.6 3.6 0 0 0 7.2 0c0-1.8-1.2-3.6-3.6-7Z" {...S} /></>),
-    // Upper and lower teeth not meeting.
-    bite: (<><path d="M5 9h32v8c-4 2.4-8 2.4-10.7 0-2.6 2.4-6.6 2.4-10.6 0-2.7 2.4-6.7 2.4-10.7 0Z" {...W} /><path d="M11 39h32v-8c-4-2.4-8-2.4-10.7 0-2.6-2.4-6.6-2.4-10.6 0-2.7-2.4-6.7-2.4-10.7 0Z" {...W} /><path d="M15.7 9v4M26.3 9v4M21.7 39v-4M32.3 39v-4" /></>),
-    // Teeth with a wire and solid brackets.
-    braces: (<><Tooth x={2.5} y={12} s={0.72} /><Tooth x={17.5} y={12} s={0.72} /><Tooth x={32.5} y={12} s={0.72} /><path d="M2 20.5h44" /><rect x="7" y="18" width="4" height="5" rx="1.2" {...S} /><rect x="22" y="18" width="4" height="5" rx="1.2" {...S} /><rect x="37" y="18" width="4" height="5" rx="1.2" {...S} /><path d="M9 38c7 2.6 23 2.6 30 0" /></>),
-    // A tooth with a small solid hole.
-    cavity: (<><Tooth x={13.6} y={9} s={1.15} /><path d="M20 16.5c1.6-1.6 6.2-1.2 7.6.6.8 2.6-1.2 4.8-3.8 4.8s-4.6-2.6-3.8-5.4Z" {...S} /></>),
-    // A full denture arch.
-    denture: (<><path d="M5 31c0-11 8.5-20 19-20s19 9 19 20c-4 4.5-10.5 6.5-19 6.5S9 35.5 5 31Z" {...W} /><path d="M12 21l2.2 4.5M18.5 16.5l1.2 4.8M24 15v5M29.5 16.5l-1.2 4.8M36 21l-2.2 4.5" /><path d="M11 30.5c4 2 8 2.8 13 2.8s9-.8 13-2.8" /></>),
-
-    // A row of teeth with one missing: two teeth, a dashed space, a gum line.
-    'tooth-gap': (
-        <>
-            <Tooth x={2} y={11} s={0.78} />
-            <Tooth x={32} y={11} s={0.78} />
-            <path d="M19.5 14.5h9M19.5 14.5v10M28.5 14.5v10" strokeDasharray="2 3.4" />
-            <path d="M2 36c7 2 13 2 22 0s15-2 22 0" />
-        </>
-    ),
-    // A solid denture plate with three teeth, tipped off its ridge, two wobble marks.
-    'loose-denture': (
-        <>
-            <g transform="rotate(-8 24 24)">
-                <path d="M8 25h32a3.5 3.5 0 0 1 0 7H8a3.5 3.5 0 0 1 0-7Z" {...S} />
-                <Tooth x={9.5} y={10} s={0.56} />
-                <Tooth x={19} y={10} s={0.56} />
-                <Tooth x={28.5} y={10} s={0.56} />
-            </g>
-            <path d="M5 39.5c4 1.6 7 1.6 11 0M32 41.5c4 1.6 7 1.6 11 0" />
-        </>
-    ),
-    // One tooth lifted from the gum, with a solid upward arrow above it.
-    extraction: (
-        <>
-            <Tooth x={15} y={16} s={1} />
-            <path d="M24 12V6" strokeWidth="2.6" />
-            <path d="M19 7.5 24 1.5l5 6Z" {...S} />
-            <path d="M5 42.5c6-2 13-2 19 0s13 2 19 0" />
-        </>
-    ),
-    // A plain clock.
-    time: (
-        <>
-            <circle cx="24" cy="24" r="18" {...W} />
-            <path d="M24 13v11l7.5 4.5" strokeWidth="2.6" />
-            <circle cx="24" cy="24" r="1.6" {...S} />
-        </>
-    ),
-    // A cupped hand under a small tooth: care, comfort.
-    comfort: (
-        <>
-            <Tooth x={17} y={4} s={0.8} />
-            <path d="M5 31c3 0 5 1 7 3l4 3h11c2 0 3-2 1-3l-6-2" />
-            <path d="M12 34 8 42M16 37h12c3 0 6-2 9-5l3-3c1.4-1.4-.2-3.4-2-2.4L32 30" />
-        </>
-    ),
-    // A clipboard with a solid clip and a tick: decided at the assessment.
-    assessment: (
-        <>
-            <rect x="10" y="8" width="28" height="35" rx="4" {...W} />
-            <rect x="18" y="3.5" width="12" height="7" rx="2" {...S} />
-            <path d="M17 26.5l4.8 4.8 9.2-9.8" strokeWidth="2.6" />
-        </>
-    ),
+    // Tabler "dental" (MIT): teeth in general: a plain tooth.
+    crooked: ['M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5', 'M12 5.5l3 1.5'],
+    // Tabler "eye-off" (MIT): discreet, hard to see.
+    aligner: ['M10.585 10.587a2 2 0 0 0 2.829 2.828', 'M16.681 16.673a8.717 8.717 0 0 1 -4.681 1.327c-3.6 0 -6.6 -2 -9 -6c1.272 -2.12 2.712 -3.678 4.32 -4.674m2.86 -1.146a9.055 9.055 0 0 1 1.82 -.18c3.6 0 6.6 2 9 6c-.666 1.11 -1.379 2.067 -2.138 2.87', 'M3 3l18 18'],
+    // Tabler "dental-broken" (MIT): a cracked tooth.
+    chip: ['M12 5.5c-1.074 -.586 -2.583 -1.5 -4 -1.5c-2.1 0 -4 1.247 -4 5c0 4.899 1.056 8.41 2.671 10.537c.573 .756 1.97 .521 2.567 -.236c.398 -.505 .819 -1.439 1.262 -2.801c.292 -.771 .892 -1.504 1.5 -1.5c.602 0 1.21 .737 1.5 1.5c.443 1.362 .864 2.295 1.262 2.8c.597 .759 2 .993 2.567 .237c1.615 -2.127 2.671 -5.637 2.671 -10.537c0 -3.74 -1.908 -5 -4 -5c-1.423 0 -2.92 .911 -4 1.5', 'M12 5.5l1 2.5l-2 2l2 2'],
+    // Tabler "arrow-bar-to-down" (MIT): worn down to a lower line.
+    worn: ['M4 20l16 0', 'M12 14l0 -10', 'M12 14l4 -4', 'M12 14l-4 -4'],
+    // Tabler "sparkles" (MIT): a fresh, bright smile.
+    smile: ['M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6'],
+    // Tabler "wind" (MIT): breath, air flow.
+    breathing: ['M5 8h8.5a2.5 2.5 0 1 0 -2.34 -3.24', 'M3 12h15.5a2.5 2.5 0 1 1 -2.34 3.24', 'M4 16h5.5a2.5 2.5 0 1 1 -2.34 3.24'],
+    // Tabler "repeat" (MIT): a habit that repeats.
+    tongue: ['M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3', 'M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3'],
+    // Tabler "baby-carriage" (MIT): a very young child.
+    'first-visit': ['M6 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M16 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0', 'M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6', 'M6 9h14', 'M9 17l1 -3', 'M16 14l1 3'],
+    // Tabler "shield-check" (MIT): protection.
+    shield: ['M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06', 'M15 19l2 2l4 -4'],
+    // Tabler "bolt" (MIT): sharp pain.
+    ache: ['M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11'],
+    // Tabler "flame" (MIT): inflammation.
+    swelling: ['M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235'],
+    // Tabler "coffee" (MIT): coffee and tea stains.
+    stain: ['M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1', 'M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2', 'M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2', 'M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5', 'M16.746 16.726a3 3 0 1 0 .252 -5.555'],
+    // Tabler "calendar-event" (MIT): a date.
+    calendar: ['M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12', 'M16 3l0 4', 'M8 3l0 4', 'M4 11l16 0', 'M8 15h2v2h-2l0 -2'],
+    // Tabler "arrow-bar-to-up" (MIT): pushing up against a barrier.
+    stuck: ['M12 10l0 10', 'M12 10l4 4', 'M12 10l-4 4', 'M4 4l16 0'],
+    // Tabler "droplet" (MIT): a drop: bleeding gums.
+    gums: ['M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546'],
+    // Tabler "arrows-diff" (MIT): two rows that do not meet.
+    bite: ['M11 16h10', 'M11 16l4 4', 'M11 16l4 -4', 'M13 8h-10', 'M13 8l-4 4', 'M13 8l-4 -4'],
+    // Tabler "lock" (MIT): fixed in place.
+    braces: ['M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6', 'M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0', 'M8 11v-4a4 4 0 1 1 8 0v4'],
+    // Tabler "circle-dot" (MIT): a small hole.
+    cavity: ['M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0'],
+    // Tabler "replace" (MIT): a replacement set.
+    denture: ['M3 4a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4', 'M15 16a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4', 'M21 11v-3a2 2 0 0 0 -2 -2h-6l3 3m0 -6l-3 3', 'M3 13v3a2 2 0 0 0 2 2h6l-3 -3m0 6l3 -3'],
+    // Tabler "spacing-horizontal" (MIT): a space between two things.
+    'tooth-gap': ['M20 20h-2a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h2', 'M4 20h2a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2', 'M12 8v8'],
+    // Tabler "lock-open" (MIT): no longer held in place.
+    'loose-denture': ['M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6', 'M11 16a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M8 11v-5a4 4 0 0 1 8 0'],
+    // Tabler "arrow-bar-up" (MIT): lifted out.
+    extraction: ['M12 4l0 10', 'M12 4l4 4', 'M12 4l-4 4', 'M4 20l16 0'],
+    // Tabler "clock" (MIT): time.
+    time: ['M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0', 'M12 7v5l3 3'],
+    // Tabler "feather" (MIT): gentle.
+    comfort: ['M4 20l10 -10m0 -5v5h5m-9 -1v5h5m-9 -1v5h5m-5 -5l4 -4l4 -4', 'M19 10c.638 -.636 1 -1.515 1 -2.486a3.515 3.515 0 0 0 -3.517 -3.514c-.97 0 -1.847 .367 -2.483 1m-3 13l4 -4l4 -4'],
+    // Tabler "clipboard-check" (MIT): checked and agreed at the assessment.
+    assessment: ['M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2', 'M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2', 'M9 14l2 2l4 -4'],
 };
 
 export const SERVICE_ICON_NAMES = Object.keys(ICONS);
@@ -134,21 +88,21 @@ export default function ServiceIcon({ name, size = 60, className = '', title }) 
     if (!body) return null;
     return (
         <svg
-            viewBox="-8 -8 64 64"
+            viewBox="-6 -6 36 36"
             width={size}
             height={size}
             className={`service-icon ${className}`}
             fill="none"
             stroke={DEEP}
-            strokeWidth="2"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             role={title ? 'img' : undefined}
             aria-hidden={title ? undefined : true}
             aria-label={title}
         >
-            <rect x="-8" y="-8" width="64" height="64" rx="18" fill={TILE} stroke="none" />
-            {body}
+            <rect x="-6" y="-6" width="36" height="36" rx="10" fill={TILE} stroke="none" />
+            {body.map((d, i) => <path key={i} d={d} />)}
         </svg>
     );
 }
