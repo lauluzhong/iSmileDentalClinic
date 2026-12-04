@@ -14,7 +14,7 @@ export const TREATMENT_PAGES = {
         image: '/images/invisalign_hand.png',
         title: 'Clear Aligners', titleAccent: 'Aligners',
         lead: 'Straighten your teeth with clear trays you can take out. No brackets, no wires, and most people will not notice you are wearing them.',
-        reviews: [],
+        reviews: ['Sian Huey Quah', 'HUYNH THI BAO TRAN', 'Lydia Ng'],
         fit: [
             { icon: 'crooked', h: 'Crowded or crooked teeth', p: 'Aligners move teeth gently into line, one set of trays at a time.' },
             { icon: 'tooth-gap', h: 'Gaps between teeth', p: 'Small spaces can be closed slowly, without anything fixed to your teeth.' },
@@ -42,7 +42,7 @@ export const TREATMENT_PAGES = {
         image: '/images/veneers_hero_1765825257935.png',
         title: 'Cosmetic Dentistry', titleAccent: 'Dentistry',
         lead: 'A smile planned around your face. You see it and try it before anything is done to your teeth.',
-        reviews: [{ author: 'Sue Lynn Tiong', excerpt: '…creating natural-looking veneers, they consistently deliver. Treatment approach is holistic and focused on long-term oral health' }],
+        reviews: ['Sue Lynn Tiong', 'Milton Huang'],
         fit: [
             { icon: 'chip', h: 'Chips, gaps or stains', p: 'Small fixes that change how your whole smile looks.' },
             { icon: 'worn', h: 'Worn-down teeth', p: 'We rebuild worn teeth so they look right and work properly again.' },
@@ -69,7 +69,7 @@ export const TREATMENT_PAGES = {
         image: '/images/child_airway_hero_1765825276038.png',
         title: 'Myofunctional Orthodontics', titleAccent: 'Orthodontics',
         lead: 'Helping a child’s jaw grow well by fixing habits like mouth breathing. A soft brace, worn mostly at night.',
-        reviews: [],
+        reviews: ['Keith Woo', 'Gayatri Raja Mohan', 'Sook Yeen Lee'],
         fit: [
             { icon: 'breathing', h: 'Breathes through the mouth', p: 'Mouth breathing can change how the face and jaw grow. We help build nose breathing.' },
             { icon: 'crooked', h: 'Crowded teeth coming in', p: 'Guiding the jaw early can make more room for adult teeth.' },
@@ -96,7 +96,7 @@ export const TREATMENT_PAGES = {
         image: '/images/dentist-child.png',
         title: 'Pediatric Dentistry', titleAccent: 'Dentistry',
         lead: 'Gentle care for children from their very first tooth. We keep visits calm so they grow up unafraid of the dentist.',
-        reviews: ['Lydia Ng', 'Gayatri Raja Mohan'],
+        reviews: ['Lydia Ng', 'Gayatri Raja Mohan', 'Keith Woo'],
         fit: [
             { icon: 'first-visit', h: 'Your child’s first visit', p: 'Around age one, or within six months of the first tooth.' },
             { icon: 'shield', h: 'Stopping decay early', p: 'Sealants and fluoride protect young teeth before problems start.' },
@@ -123,7 +123,7 @@ export const TREATMENT_PAGES = {
         image: '/images/sensitivity_hero_1765825197668.png',
         title: 'Root Canal Treatment', titleAccent: 'Treatment',
         lead: 'Save a painful, infected tooth instead of losing it. Most people say it feels no worse than a filling.',
-        reviews: [{ author: 'mike ngui', excerpt: 'My fear of being in the dentist chair has been completely removed by the gentle care I received.' }],
+        reviews: ['mike ngui', 'Iwant Morenews', 'Benny Kong'],
         fit: [
             { icon: 'ache', h: 'A tooth that aches', p: 'Lasting pain, often worse with hot or cold, or at night.' },
             { icon: 'swelling', h: 'Swelling or a gum bump', p: 'Signs an infection has reached the root.' },
@@ -151,7 +151,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_enhance.png',
         title: 'Teeth Whitening', titleAccent: 'Whitening',
         lead: 'Whiter teeth at home, with trays made for your mouth. Slow and gentle, so the result lasts longer.',
-        reviews: [{ author: 'Max Loh', excerpt: '…having a brighter smile has definitely helped my confidence when meeting with clients.' }],
+        reviews: ['Max Loh', 'Roc1y'],
         fit: [
             { icon: 'stain', h: 'Coffee or tea stains', p: 'Everyday staining that brushing cannot shift.' },
             { icon: 'smile', h: 'Teeth that look dull', p: 'A few shades brighter, still looking natural.' },
@@ -179,7 +179,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_protect.png',
         title: 'Wisdom Tooth Surgery', titleAccent: 'Surgery',
         lead: 'Careful removal of wisdom teeth that are stuck, painful or crowding your mouth.',
-        reviews: [{ author: 'Sean Ho', excerpt: '…would warn me before any sort of pain arose and ensured that I was comfortable throughout.' }],
+        reviews: ['Sean Ho', 'Iwant Morenews', 'Karen Lam'],
         fit: [
             { icon: 'ache', h: 'Pain at the back', p: 'A sore, swollen gum behind your last tooth.' },
             { icon: 'stuck', h: 'A tooth stuck under the gum', p: 'Wisdom teeth that cannot come through properly.' },
@@ -208,10 +208,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_protect.png',
         title: 'Check-up and Cleaning', titleAccent: 'Cleaning',
         lead: 'A full check of your teeth and gums, plus a gentle clean. The easiest way to stop small problems growing.',
-        reviews: [
-            { author: 'John', excerpt: 'Great experience with scaling and polishing.' },
-            { author: 'Max Loh', excerpt: 'I used to find scaling quite uncomfortable with previous dentists, but she always makes the experience smooth and pain-free.' },
-        ],
+        reviews: ['John', 'Max Loh', 'Eugene Lee'],
         fit: [
             { icon: 'calendar', h: 'It has been a while', p: 'Most people should come every six months.' },
             { icon: 'gums', h: 'Bleeding gums', p: 'Often an early sign of gum disease. A clean helps.' },
@@ -238,10 +235,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_straighten.png',
         title: 'Braces', titleAccent: 'Braces',
         lead: 'Fixed braces, in metal or clear, to straighten teeth for teens and adults.',
-        reviews: [
-            { author: 'Sian Huey Quah', excerpt: 'My teenage daughter felt safe and comfortable throughout the treatment' },
-            { author: 'Angie Ng', excerpt: '…detailed in explaining every procedure and solution to my dental (braces) problem.' },
-        ],
+        reviews: ['Sian Huey Quah', 'Angie Ng', 'Andy Tey'],
         fit: [
             { icon: 'crooked', h: 'Crooked or crowded teeth', p: 'Braces can move teeth that need a lot of movement.' },
             { icon: 'bite', h: 'A bite that does not meet', p: 'Overbites, underbites and other bite problems.' },
@@ -268,7 +262,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_protect.png',
         title: 'Crowns and Bridges', titleAccent: 'Bridges',
         lead: 'A crown covers and protects a weak tooth. A bridge fills a gap using the teeth on either side.',
-        reviews: [],
+        reviews: ['Kah Mun Hew', 'YP Phang', 'Justin Sim'],
         fit: [
             { icon: 'chip', h: 'A cracked or broken tooth', p: 'A crown holds it together and stops it breaking further.' },
             { icon: 'shield', h: 'After a root canal', p: 'A crown protects a tooth that has become weaker.' },
@@ -295,7 +289,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_protect.png',
         title: 'Tooth Fillings', titleAccent: 'Fillings',
         lead: 'Fix a cavity with a tooth-coloured filling, usually in a single visit.',
-        reviews: [],
+        reviews: ['Ling Sue', 'Hj Lee', 'Wee Min Lee'],
         fit: [
             { icon: 'cavity', h: 'A cavity', p: 'A small hole from decay. Fixing it early keeps it small.' },
             { icon: 'ache', h: 'Sensitive to sweet or cold', p: 'Often the first sign of decay.' },
@@ -322,7 +316,7 @@ export const TREATMENT_PAGES = {
         image: '/images/sensitivity_hero_1765825197668.png',
         title: 'Toothache and Emergencies', titleAccent: 'Emergencies',
         lead: 'In pain or broke a tooth? Call or WhatsApp us and we will find you the earliest slot we can.',
-        reviews: [{ author: 'Teng Cheah', excerpt: 'went there because unexplainable toothache, no advance booking but the receptionist was kind to make arrangement for me.' }],
+        reviews: ['Teng Cheah', 'Tze Yau', 'Carisma K'],
         fit: [
             { icon: 'ache', h: 'Bad toothache', p: 'Pain that will not settle, or keeps you up at night.' },
             { icon: 'swelling', h: 'Swelling', p: 'A swollen face or gum can mean an infection.' },
@@ -349,7 +343,7 @@ export const TREATMENT_PAGES = {
         image: '/images/veneers_hero_1765825257935.png',
         title: 'Veneers', titleAccent: 'Veneers',
         lead: 'Thin covers on the front of your teeth to fix chips, gaps and stains. Natural-looking, planned around your smile.',
-        reviews: [{ author: 'Sue Lynn Tiong', excerpt: '…creating natural-looking veneers, they consistently deliver.' }],
+        reviews: ['Sue Lynn Tiong', 'Lydia Li'],
         fit: [
             { icon: 'chip', h: 'Chipped or uneven teeth', p: 'Veneers even out shape and length.' },
             { icon: 'tooth-gap', h: 'Small gaps', p: 'Close small spaces without braces.' },
@@ -376,7 +370,7 @@ export const TREATMENT_PAGES = {
         image: '/images/service_replace.png',
         title: 'Dentures', titleAccent: 'Dentures',
         lead: 'Removable teeth that let you eat, speak and smile with ease. For a few missing teeth or a full set.',
-        reviews: [{ author: 'Anson Chow', excerpt: '…helped my wife with her denture, and the fit and function are perfect.' }],
+        reviews: ['Anson Chow', 'Fong Lim', 'Adeline Chia'],
         fit: [
             { icon: 'tooth-gap', h: 'Several missing teeth', p: 'A partial denture fills the gaps.' },
             { icon: 'denture', h: 'All teeth missing', p: 'A full denture for the upper or lower jaw.' },

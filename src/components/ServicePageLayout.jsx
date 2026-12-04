@@ -6,7 +6,7 @@ import Button from './Button';
 import FaqAccordion from './FaqAccordion';
 import RelatedReading from './RelatedReading';
 import Style from './Style';
-import { resolve as resolveReview } from './ReviewQuotes';
+import { wholeReview } from './reviewText';
 import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
 import ServiceIcon from './ServiceIcon';
@@ -71,9 +71,29 @@ function FitCards({ items }) {
  * photo as a 36px round avatar. Styles copied verbatim below, not restyled.
  */
 const titleName = (a) => a.replace(/\b\w/g, (c) => c.toUpperCase());
+function ReviewText({ text }) {
+    const ref = useRef(null);
+    const [open, setOpen] = useState(false);
+    const [long, setLong] = useState(false);
+    useEffect(() => {
+        const el = ref.current;
+        if (el) setLong(el.scrollHeight > el.clientHeight + 2);
+    }, [text]);
+    return (
+        <blockquote>
+            <p ref={ref} className={open ? 'is-open' : ''}>“{text}”</p>
+            {(long || open) && (
+                <button type="button" className="spx-more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+                    {open ? 'Show less' : 'Read more'}
+                </button>
+            )}
+        </blockquote>
+    );
+}
+
 function ReviewCards({ authors }) {
     const picks = authors.map((item) => {
-        const r = resolveReview(item);
+        const r = wholeReview(typeof item === 'string' ? item : item.author);
         if (!r) return null;
         const src = reviewData.reviews.find((x) => x.author === r.author);
         return { ...r, avatar: src && src.avatar };
@@ -86,7 +106,7 @@ function ReviewCards({ authors }) {
                 <div className="spx-rail spx-review-rail">
                     {picks.map((q) => (
                         <figure key={q.author} className="spx-review">
-                            <blockquote><p>“{q.text}”</p></blockquote>
+                            <ReviewText text={q.text} />
                             <figcaption>
                                 {q.avatar
                                     ? <img src={q.avatar} alt="" aria-hidden="true" loading="eager" width="36" height="36" />
@@ -522,6 +542,20 @@ export default function ServicePageLayout({
                 .spx-steprows h3 { font-family: var(--font-heading); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--color-text-charcoal); margin: 2px 0 0; }
                 .spx-steprows p { font-size: var(--fs-body); line-height: 1.6; color: var(--color-text-slate); margin: 6px 0 0; max-width: 60ch; }
                 @media (max-width: 768px) { .spx-steprows { margin-top: 24px; } .spx-steprows li { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; padding: 18px 0; } }
+
+                /* ---------- round 7: whole reviews, clamped on phone ---------- */
+                .spx-review p { font-size: 1.05rem !important; line-height: 1.6 !important; }
+                .spx-more {
+                    appearance: none; background: none; border: 0; padding: 0; min-height: 44px; cursor: pointer;
+                    font-family: var(--font-heading); font-weight: 600; font-size: 0.95rem; color: var(--color-primary-deep);
+                }
+                @media (min-width: 769px) { .spx-more { display: none; } }
+                @media (max-width: 768px) {
+                    .spx-review p:not(.is-open) { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+                    .spx-review { justify-content: flex-start !important; }
+                    .spx-review figcaption { margin-top: auto; }
+                    .spx-review-rail { align-items: stretch; }
+                }
                 @media (max-width: 900px) {
                     .spx-how-grid { margin-top: 24px; }
                 }
