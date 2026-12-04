@@ -83,12 +83,14 @@ export function CountUp({ value, run, delay = 0 }) {
 
 const AVATARS = reviewData.reviews.filter((r) => r.avatar).slice(0, 3).map((r) => r.avatar);
 
-/** Left column: "9,716 families cared for." + avatars + rating pills. */
+/** Left column: "9,716 families have trusted us for 20 years." + avatars +
+ *  rating pills + "Petaling Jaya, since 2006". The owner chose "trusted us"
+ *  for this one line (4 Dec 2026); every other label stays "cared for". */
 export function TrustHeadline({ families, as: H = 'h2' }) {
     const [ref, phase] = useRunOnView();
     return (
         <div className={`tn-head tn-${phase}`} ref={ref}>
-            <H className="tn-title"><CountUp value={families} run={phase === 'run'} /> families<br />cared for.</H>
+            <H className="tn-title"><CountUp value={families} run={phase === 'run'} /> families have trusted us for 20 years.</H>
             <Link to="/reviews" className="tn-proof" aria-label={`Read our ${reviewStats.count} Google reviews`}>
                 <span className="tn-faces" aria-hidden="true">
                     {AVATARS.map((a) => <img key={a} src={a} alt="" width="40" height="40" loading="lazy" />)}
@@ -99,6 +101,7 @@ export function TrustHeadline({ families, as: H = 'h2' }) {
                     <span className="tn-pill">{reviewStats.count} reviews</span>
                 </span>
             </Link>
+            <p className="tn-since">Petaling Jaya, since 2006</p>
         </div>
     );
 }
@@ -148,6 +151,8 @@ export function TrustStyle() {
                 margin: 0; font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.03em;
                 font-size: clamp(28px, 1.6vw + 18px, 44px); line-height: 1.08; color: var(--color-text-charcoal);
             }
+            .tn-title { text-wrap: balance; max-width: 15em; }
+            .tn-since { margin: 14px 0 0; font-size: 0.875rem; line-height: 1.5; color: var(--color-text-grey); }
             .tn-num { display: inline-block; font-variant-numeric: tabular-nums; text-align: left; }
             .tn-item .tn-num { text-align: center; }
             .tn-proof { display: inline-flex; flex-direction: column; gap: 12px; margin-top: 28px; text-decoration: none; }

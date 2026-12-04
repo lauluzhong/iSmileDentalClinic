@@ -347,23 +347,23 @@ const Home = () => {
                 from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
                 to { opacity: 1; transform: none; filter: none; }
             }
-            .hero-title, .hero-subtitle, .hero-content .tn-title, .hero-content .tn-proof,
+            .hero-title, .hero-content .tn-title, .hero-content .tn-proof, .hero-content .tn-since,
             .hero-row2-actions, .hero-visual {
                 animation: hero-in 650ms cubic-bezier(0.16,1,0.3,1) both;
                 animation-delay: calc(var(--hi, 0) * 120ms);
             }
             .hero-title { --hi: 0; }
-            .hero-subtitle { --hi: 1; }
-            .hero-content .tn-title { --hi: 2; }
-            .hero-content .tn-proof { --hi: 3; }
+            .hero-content .tn-title { --hi: 1; }
+            .hero-content .tn-proof { --hi: 2; }
+            .hero-content .tn-since { --hi: 3; }
             .hero-row2-actions { --hi: 4; }
             .hero-visual { --hi: 5; }
             @media (max-width: 1024px) {
-                /* Phone order: headline, photos, line, families, tags, buttons. */
+                /* Phone order: headline, photos, families, tags, place line, buttons. */
                 .hero-visual { --hi: 1; }
-                .hero-subtitle { --hi: 2; }
-                .hero-content .tn-title { --hi: 3; }
-                .hero-content .tn-proof { --hi: 4; }
+                .hero-content .tn-title { --hi: 2; }
+                .hero-content .tn-proof { --hi: 3; }
+                .hero-content .tn-since { --hi: 4; }
                 .hero-row2-actions { --hi: 5; }
             }
         }
@@ -377,12 +377,6 @@ const Home = () => {
                         <h1 className="hero-title">
                             Dental care for <em>every generation.</em>
                         </h1>
-                        <p className="hero-subtitle hero-subtitle-desktop">
-                            The Petaling Jaya dentist whole families have stayed with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
-                        <p className="hero-subtitle hero-subtitle-mobile">
-                            The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
                         {/* Kommons block (owner, 5 Dec 2026; round 10: sits right
                             under the copy, its last line is the floor of the hero). */}
                         <TrustHeadline families={homeNumbers.families} />
@@ -930,7 +924,6 @@ const Home = () => {
         .hero-section { flex-direction: column; align-items: stretch !important; justify-content: center; }
         .hero-section > .container { width: 100%; box-sizing: border-box; }
         .hero-container { align-items: stretch !important; }
-        .hero-content .tn-head { margin-top: auto; padding-top: 12px; }
         .hero-content .tn-proof { margin-top: 20px; }
         .hero-row2-actions { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: auto; padding-top: 28px; }
         .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
@@ -942,10 +935,14 @@ const Home = () => {
                just below it and rolls in on the first scroll. */
             .hero-section { min-height: 100vh; min-height: 100svh; padding-bottom: 72px !important; }
             .hero-content, .hero-side { display: flex; flex-direction: column; min-width: 0; }
+            /* Round 12: no lead paragraph. The headline and the families block
+               sit together, pushed to the floor they share with the buttons. */
+            .hero-content { justify-content: flex-end; }
+            .hero-title { margin-bottom: 44px; }
         }
         @media (max-width: 1024px) {
             .hero-side { display: contents; }
-            .hero-content .tn-head { order: 5; margin-top: 4px; padding-top: 0; }
+            .hero-content .tn-head { order: 5; margin-top: 4px; }
             .hero-row2-actions { order: 6; margin-top: 24px; padding-top: 0; align-items: center; }
             .home-trust { padding: 8px 0 48px; }
         }
