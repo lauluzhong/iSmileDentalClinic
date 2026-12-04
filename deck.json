@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-04 23:30",
- "generated_at": "2026-12-04T23:30:17+08:00",
+ "generated_myt": "2026-12-05 00:00",
+ "generated_at": "2026-12-05T00:00:19+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 46.9,
   "nproc": 4,
   "load": [
-   0.28,
-   0.25,
-   0.31
+   0.49,
+   0.59,
+   0.51
   ],
-  "cpu_pct": 7.0,
-  "cpu_pct_sample": 2.6,
+  "cpu_pct": 12.2,
+  "cpu_pct_sample": 1.8,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4755,
-   "avail_mb": 3185,
-   "pct": 59.9,
+   "used_mb": 4551,
+   "avail_mb": 3389,
+   "pct": 57.3,
    "swap_total_mb": 2047,
    "swap_used_mb": 790
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2496628,
+    "age_s": 2498430,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2242656,
+    "age_s": 2244458,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-04 23:30 MYT"
+   "status_updated": "2026-12-05 00:00 MYT"
   },
   "last_clinic_push": "2026-12-04"
  },
@@ -239,41 +239,41 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2818119,
+    "revenue": 2809286,
     "direct": {
-     "locum": 882399,
-     "lab": 276381,
-     "materials": 293481,
-     "total": 1452262
+     "locum": 879633,
+     "lab": 275515,
+     "materials": 292562,
+     "total": 1447711
     },
-    "gross_profit": 1365857,
+    "gross_profit": 1361575,
     "fixed": {
-     "staff": 526952,
-     "director": 364454,
-     "owner_salary": 73387,
-     "premises": 189111,
-     "other_opex": 75252,
-     "total": 1229156
+     "staff": 525607,
+     "director": 363541,
+     "owner_salary": 72984,
+     "premises": 188646,
+     "other_opex": 75051,
+     "total": 1225830
     },
-    "ebitda": 1974,
+    "ebitda": 1889,
     "below": {
-     "depreciation": 352838,
-     "hp_interest": 30510,
-     "total": 383346
+     "depreciation": 351954,
+     "hp_interest": 30433,
+     "total": 382386
     },
-    "net_profit": -381372,
+    "net_profit": -380497,
     "one_off": {
-     "total": 134727,
+     "total": 133856,
      "bonus": 39000,
-     "codecapsule": 12435,
+     "codecapsule": 12419,
      "hrms": 1139,
      "autocount": 7619,
      "hardware": 2080,
      "legal": 15000,
      "migration_blast": 3700,
-     "jia_yin": 10721,
-     "social_hire": 5613,
-     "kids_area": 37419
+     "jia_yin": 10608,
+     "social_hire": 5516,
+     "kids_area": 36774
     },
     "actual_months": [
      "2026-01",
@@ -291,9 +291,9 @@
      "2026-11",
      "2026-12"
     ],
-    "method": "YTD actual + 0.9 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 31.3% and lab 9.8% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
+    "method": "YTD actual + 0.8 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 31.3% and lab 9.8% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
     "runrate_revenue_month": 273818,
-    "remaining_months": 0.87
+    "remaining_months": 0.84
    },
    "months": [
     {
