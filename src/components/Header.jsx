@@ -435,17 +435,8 @@ const Header = () => {
                                                                 aria-haspopup="true"
                                                                 aria-expanded={activeSubmenu === link.name}
                                                                 onClick={(e) => {
-                                                                    // The submenu title takes the place of the first
-                                                                    // main-menu item: measure where that item sits
-                                                                    // (the main list is bottom-anchored, so it depends
-                                                                    // on the screen height) and start the submenu there.
-                                                                    const scroller = e.currentTarget.closest('.mobile-sheet-scroll');
-                                                                    const list = e.currentTarget.closest('.mobile-sheet-list');
-                                                                    const firstRow = list?.firstElementChild;
-                                                                    if (scroller && list && firstRow) {
-                                                                        const listTop = Math.max(0, scroller.clientHeight - list.offsetHeight);
-                                                                        setSubmenuTop(Math.round(listTop + Math.max(0, (firstRow.offsetHeight - 44) / 2)));
-                                                                    }
+                                                                    // Submenus start at the top of the sheet (owner, 4 Dec).
+                                                                    setSubmenuTop(8);
                                                                     setVisitedSubmenu(true);
                                                                     setActiveSubmenu(link.name);
                                                                 }}
