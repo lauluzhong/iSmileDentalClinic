@@ -32,7 +32,7 @@ export const CORE_PAGES = [
       {
         category: "Visiting & Payments",
         questions: [
-          { q: "Where can I park?", a: "There is street parking is available around the clinic. For your convenience, there is also covered parking at Atria Shopping Gallery just a short 1 minute walk from our clinic." },
+          { q: "Where can I park?", a: "Street parking is available around the clinic. For your convenience, there is also covered parking at Atria Shopping Gallery just a short 1 minute walk from our clinic." },
           { q: "How do I schedule a visit?", a: "We operate strictly by appointment to ensure every patient receives dedicated care. Please call or WhatsApp us at +60163222135 to schedule your visit." },
           { q: "Do you accept credit cards?", a: "Yes, we accept all major credit cards, including Visa and Mastercard. We also support various E-wallets and DuitNow QR transfers for a contactless payment experience." },
           { q: "How can I obtain information regarding the pricing of treatments?", a: "Treatment costs vary based on individual needs. During your consultation, we will provide a personalized treatment plan and a clear breakdown of costs before you proceed." },
@@ -50,7 +50,7 @@ export const CORE_PAGES = [
       {
         category: "Children's Dental Care",
         questions: [
-          { q: "At what age should my child first see a dentist?", a: "We recommend bringing your child for their first dental visit by their first birthday, or within six months of their first tooth appearing. That is where both the Malaysian Dental Association and the American Academy of Pediatric Dentistry put it. Early visits help children feel comfortable and let us catch changes while they are still simple to manage. Early visits help children feel comfortable and establish good lifelong habits." },
+          { q: "At what age should my child first see a dentist?", a: "We recommend bringing your child for their first dental visit by their first birthday, or within six months of their first tooth appearing. That is where both the Malaysian Dental Association and the American Academy of Pediatric Dentistry put it. Early visits help children feel comfortable, build good lifelong habits, and let us catch changes while they are still simple to manage." },
           { q: "Can I bring my children with me?", a: "Absolutely! We are a family-oriented clinic and we love seeing children. Our team is trained to provide a gentle, step-by-step introduction to dentistry to ensure a positive and anxiety-free experience for your little ones." },
           { q: "What kind of dental services do you offer for children?", a: "We provide comprehensive paediatric dental care including routine check-ups, fluoride treatments, and pit & fissure sealants to prevent decay. We also specialize in early interceptive orthodontics and myofunctional therapy to support healthy jaw growth and airway development." },
         ],
