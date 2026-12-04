@@ -92,7 +92,7 @@ function ReviewText({ text }) {
     );
 }
 
-function ReviewCards({ authors }) {
+export function ReviewCards({ authors }) {
     const picks = authors.map((item) => {
         const r = wholeReview(typeof item === 'string' ? item : item.author);
         if (!r) return null;
@@ -123,53 +123,8 @@ function ReviewCards({ authors }) {
     );
 }
 
-export default function ServicePageLayout({
-    helmet, title, titleAccent, lead, image, heroImage, imageAlt, imagePosition, reviews = [],
-    fitTitle, fitAccent, fit = [],
-    howTitle, howAccent, howIntro, video, explainer, steps = [], expectTitle, expectAccent, expect = [],
-    faqTitle = 'Common questions', faqAccent = 'questions', compareText, compareLink, compareHref,
-    midText, faqs = [], faqIdPrefix, faqAnalyticsLabel,
-    ctaTitle, ctaText, ctaButtonLabel, bookingLabel, bookingSource, relatedKey,
-}) {
-    const { openBooking } = useBooking();
-    const { search } = useLocation();
-    const dark = new URLSearchParams(search).get('video') === 'dark';
-    // Video slot: prefer the captioned explainer if its file exists, then the
-    // dark loop (dark mode only), then the light loop. Probed client-side;
-    // the SPA rewrite answers 200 HTML for missing files, so check the type.
-    const [clip, setClip] = useState({ src: video && video.src, explainer: false });
-    useEffect(() => {
-        if (!video) return undefined;
-        let live = true;
-        const mode = dark ? 'dark' : 'light';
-        const tries = [
-            ...(explainer ? [{ src: `${explainer}-${mode}.mp4`, poster: `${explainer}-${mode}-poster.png`, explainer: true }] : []),
-            ...(dark ? [{ src: video.src.replace(/\.mp4$/, '-dark.mp4'), poster: video.poster.replace(/\.png$/, '-dark.png'), explainer: false }] : []),
-        ];
-        (async () => {
-            for (const t of tries) {
-                try {
-                    const r = await fetch(t.src, { method: 'HEAD' });
-                    if (r.ok && (r.headers.get('content-type') || '').startsWith('video')) {
-                        if (live) setClip(t);
-                        return;
-                    }
-                } catch (e) { /* fall through */ }
-            }
-            if (live) setClip({ src: video.src, explainer: false });
-        })();
-        return () => { live = false; };
-    }, [dark, video && video.src]);
-    // Hero photo: the dedicated implants photo if present, else the page image.
-    const fallback = image ? `${image.replace(/\.(png|jpe?g)$/i, '')}-1024w.jpg` : '';
-    const heroChain = [...(heroImage ? [`${heroImage}.webp`, `${heroImage}.jpg`] : []), fallback];
-    const [heroIdx, setHeroIdx] = useState(0);
-    const heroSrc = heroChain[heroIdx];
-
-    // Kommons-style fade-in, inside the /ui-ux limits: 20px rise + slight
-    // blur clearing, 400ms ease-out, ≤80ms stagger, once. Content is visible
-    // without JS (the hiding class is only added here) and under reduced
-    // motion nothing is hidden. Anything already on screen is marked in first.
+/** Kommons-style fade-in for [data-reveal] children (shared with the hubs). */
+export function useSpxReveal() {
     const rootRef = useRef(null);
     useEffect(() => {
         const root = rootRef.current;
@@ -183,128 +138,15 @@ export default function ServicePageLayout({
         els.filter((el) => !el.classList.contains('is-in')).forEach((el) => io.observe(el));
         return () => io.disconnect();
     }, []);
-    const book = (where) => openBooking(bookingLabel, `${bookingSource}-${where}`);
-    const i = titleAccent ? title.indexOf(titleAccent) : -1;
-    const h1 = i === -1 ? title : <>{title.slice(0, i)}<em>{titleAccent}</em>{title.slice(i + titleAccent.length)}</>;
+    return rootRef;
+}
 
-    return (
-        <div className="specialty-page spx" ref={rootRef}>
-            {helmet}
-            <section className="spx-hero">
-                <div className="spx-hero-media">
-                    <img
-                        src={heroSrc}
-                        onError={() => setHeroIdx((n) => Math.min(n + 1, heroChain.length - 1))}
-                        alt={imageAlt || title}
-                        style={{ objectPosition: imagePosition }}
-                        loading="eager"
-                        fetchpriority="high"
-                    />
-                    <div className="spx-hero-scrim" aria-hidden="true" />
-                </div>
-                <div className="container spx-hero-copy">
-                    <h1 className="svc-hero-title" data-reveal>{h1}</h1>
-                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{lead}</p>
-                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
-                        <Button onClick={() => book('hero')}>{ctaButtonLabel}</Button>
-                    </div>
-                </div>
-            </section>
+/** The template's styles, shared with the hub pages (Services.jsx). */
+export function SpxStyle() {
+    return <Style>{SPX_CSS}</Style>;
+}
 
-            <ReviewCards authors={reviews} />
-
-            {relatedKey && <TrustSection slug={relatedKey.split('/').pop()} />}
-
-            <section className="spx-sec spx-band-tint">
-                <div className="container">
-                    <h2 className="section-title" data-reveal>{accent(fitTitle, fitAccent)}</h2>
-                    <FitCards items={fit} />
-                </div>
-            </section>
-
-            <section className={`spx-sec spx-band-white spx-how${dark ? ' spx-how--dark' : ''}`}>
-                <div className="container">
-                    <h2 className="section-title" data-reveal>{accent(howTitle, howAccent)}</h2>
-                    {howIntro && <p className="spx-intro">{howIntro}</p>}
-                    {video ? (
-                        <>
-                            <div className="spx-how-grid" data-reveal>
-                                <LoopVideo
-                                    {...video}
-                                    key={clip.src}
-                                    src={clip.src}
-                                    poster={clip.poster || video.poster}
-                                    explainer={clip.explainer}
-                                />
-                            </div>
-                            <ol className="spx-stepline">
-                                {steps.map((st, k) => (
-                                    <li key={st.short}><span className="spx-stepline-num">{pad(k + 1)}</span>{st.short}</li>
-                                ))}
-                            </ol>
-                        </>
-                    ) : (
-                        <ol className="spx-steprows">
-                            {steps.map((st, k) => (
-                                <li key={st.short} data-reveal>
-                                    <span className="spx-steprows-num">{pad(k + 1)}</span>
-                                    <div>
-                                        <h3>{st.short}</h3>
-                                        {st.note && <p>{st.note}</p>}
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
-                    )}
-                </div>
-            </section>
-
-            <section className="spx-sec spx-band-tint">
-                <div className="container">
-                    <h2 className="section-title" data-reveal>{accent(expectTitle, expectAccent)}</h2>
-                    <div className="spx-expect">
-                        {expect.map((e) => (
-                            <div className="spx-expect-col" key={e.h} data-reveal>
-                                <ServiceIcon name={e.icon} size={52} className="spx-expect-icon" />
-                                <h3>{e.h}</h3>
-                                <p>{e.p}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {midText && <section className="spx-mid spx-band-white">
-                <div className="container">
-                    <p>{midText}</p>
-                    <Button onClick={() => book('mid')}>{ctaButtonLabel}</Button>
-                </div>
-            </section>}
-
-            <section className="sp-faq spx-band-tint">
-                <div className="container">
-                    <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
-                    <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
-                </div>
-            </section>
-
-            <section className="sp-cta spx-band-white">
-                <div className="container">
-                    {compareText && (
-                        <p className="spx-compare">
-                            {compareText}{' '}
-                            <Link to={compareHref} className="spx-compare-link">{compareLink} <ArrowRight size={16} /></Link>
-                        </p>
-                    )}
-                    <h2 className="statement">{ctaTitle}</h2>
-                    <p className="sp-cta-text">{ctaText}</p>
-                    <Button onClick={() => book('closing')}>{ctaButtonLabel}</Button>
-                </div>
-            </section>
-
-            <RelatedReading pathKey={relatedKey} />
-
-            <Style>{`
+const SPX_CSS = `
                 .spx { --ease: cubic-bezier(0.16,1,0.3,1); --hl: rgba(16,42,51,0.12); }
                 .spx .section-title {
                     margin: 0; font-family: var(--font-heading); font-size: var(--fs-h2); font-weight: 700;
@@ -615,7 +457,178 @@ export default function ServicePageLayout({
                     .spx-review-rail { margin-top: 40px; }
                     .spx-rail > * { flex-basis: 86%; }
                 }
-`}</Style>
+`;
+
+export default function ServicePageLayout({
+    helmet, title, titleAccent, lead, image, heroImage, imageAlt, imagePosition, reviews = [],
+    fitTitle, fitAccent, fit = [],
+    howTitle, howAccent, howIntro, video, explainer, steps = [], expectTitle, expectAccent, expect = [],
+    faqTitle = 'Common questions', faqAccent = 'questions', compareText, compareLink, compareHref,
+    midText, faqs = [], faqIdPrefix, faqAnalyticsLabel,
+    ctaTitle, ctaText, ctaButtonLabel, bookingLabel, bookingSource, relatedKey,
+}) {
+    const { openBooking } = useBooking();
+    const { search } = useLocation();
+    const dark = new URLSearchParams(search).get('video') === 'dark';
+    // Video slot: prefer the captioned explainer if its file exists, then the
+    // dark loop (dark mode only), then the light loop. Probed client-side;
+    // the SPA rewrite answers 200 HTML for missing files, so check the type.
+    const [clip, setClip] = useState({ src: video && video.src, explainer: false });
+    useEffect(() => {
+        if (!video) return undefined;
+        let live = true;
+        const mode = dark ? 'dark' : 'light';
+        const tries = [
+            ...(explainer ? [{ src: `${explainer}-${mode}.mp4`, poster: `${explainer}-${mode}-poster.png`, explainer: true }] : []),
+            ...(dark ? [{ src: video.src.replace(/\.mp4$/, '-dark.mp4'), poster: video.poster.replace(/\.png$/, '-dark.png'), explainer: false }] : []),
+        ];
+        (async () => {
+            for (const t of tries) {
+                try {
+                    const r = await fetch(t.src, { method: 'HEAD' });
+                    if (r.ok && (r.headers.get('content-type') || '').startsWith('video')) {
+                        if (live) setClip(t);
+                        return;
+                    }
+                } catch (e) { /* fall through */ }
+            }
+            if (live) setClip({ src: video.src, explainer: false });
+        })();
+        return () => { live = false; };
+    }, [dark, video && video.src]);
+    // Hero photo: the dedicated implants photo if present, else the page image.
+    const fallback = image ? `${image.replace(/\.(png|jpe?g)$/i, '')}-1024w.jpg` : '';
+    const heroChain = [...(heroImage ? [`${heroImage}.webp`, `${heroImage}.jpg`] : []), fallback];
+    const [heroIdx, setHeroIdx] = useState(0);
+    const heroSrc = heroChain[heroIdx];
+
+    // Kommons-style fade-in, inside the /ui-ux limits: 20px rise + slight
+    // blur clearing, 400ms ease-out, ≤80ms stagger, once. Content is visible
+    // without JS (the hiding class is only added here) and under reduced
+    // motion nothing is hidden. Anything already on screen is marked in first.
+    const rootRef = useSpxReveal();
+    const book = (where) => openBooking(bookingLabel, `${bookingSource}-${where}`);
+    const i = titleAccent ? title.indexOf(titleAccent) : -1;
+    const h1 = i === -1 ? title : <>{title.slice(0, i)}<em>{titleAccent}</em>{title.slice(i + titleAccent.length)}</>;
+
+    return (
+        <div className="specialty-page spx" ref={rootRef}>
+            {helmet}
+            <section className="spx-hero">
+                <div className="spx-hero-media">
+                    <img
+                        src={heroSrc}
+                        onError={() => setHeroIdx((n) => Math.min(n + 1, heroChain.length - 1))}
+                        alt={imageAlt || title}
+                        style={{ objectPosition: imagePosition }}
+                        loading="eager"
+                        fetchpriority="high"
+                    />
+                    <div className="spx-hero-scrim" aria-hidden="true" />
+                </div>
+                <div className="container spx-hero-copy">
+                    <h1 className="svc-hero-title" data-reveal>{h1}</h1>
+                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{lead}</p>
+                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
+                        <Button onClick={() => book('hero')}>{ctaButtonLabel}</Button>
+                    </div>
+                </div>
+            </section>
+
+            <ReviewCards authors={reviews} />
+
+            {relatedKey && <TrustSection slug={relatedKey.split('/').pop()} />}
+
+            <section className="spx-sec spx-band-tint">
+                <div className="container">
+                    <h2 className="section-title" data-reveal>{accent(fitTitle, fitAccent)}</h2>
+                    <FitCards items={fit} />
+                </div>
+            </section>
+
+            <section className={`spx-sec spx-band-white spx-how${dark ? ' spx-how--dark' : ''}`}>
+                <div className="container">
+                    <h2 className="section-title" data-reveal>{accent(howTitle, howAccent)}</h2>
+                    {howIntro && <p className="spx-intro">{howIntro}</p>}
+                    {video ? (
+                        <>
+                            <div className="spx-how-grid" data-reveal>
+                                <LoopVideo
+                                    {...video}
+                                    key={clip.src}
+                                    src={clip.src}
+                                    poster={clip.poster || video.poster}
+                                    explainer={clip.explainer}
+                                />
+                            </div>
+                            <ol className="spx-stepline">
+                                {steps.map((st, k) => (
+                                    <li key={st.short}><span className="spx-stepline-num">{pad(k + 1)}</span>{st.short}</li>
+                                ))}
+                            </ol>
+                        </>
+                    ) : (
+                        <ol className="spx-steprows">
+                            {steps.map((st, k) => (
+                                <li key={st.short} data-reveal>
+                                    <span className="spx-steprows-num">{pad(k + 1)}</span>
+                                    <div>
+                                        <h3>{st.short}</h3>
+                                        {st.note && <p>{st.note}</p>}
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    )}
+                </div>
+            </section>
+
+            <section className="spx-sec spx-band-tint">
+                <div className="container">
+                    <h2 className="section-title" data-reveal>{accent(expectTitle, expectAccent)}</h2>
+                    <div className="spx-expect">
+                        {expect.map((e) => (
+                            <div className="spx-expect-col" key={e.h} data-reveal>
+                                <ServiceIcon name={e.icon} size={52} className="spx-expect-icon" />
+                                <h3>{e.h}</h3>
+                                <p>{e.p}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {midText && <section className="spx-mid spx-band-white">
+                <div className="container">
+                    <p>{midText}</p>
+                    <Button onClick={() => book('mid')}>{ctaButtonLabel}</Button>
+                </div>
+            </section>}
+
+            <section className="sp-faq spx-band-tint">
+                <div className="container">
+                    <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
+                    <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
+                </div>
+            </section>
+
+            <section className="sp-cta spx-band-white">
+                <div className="container">
+                    {compareText && (
+                        <p className="spx-compare">
+                            {compareText}{' '}
+                            <Link to={compareHref} className="spx-compare-link">{compareLink} <ArrowRight size={16} /></Link>
+                        </p>
+                    )}
+                    <h2 className="statement">{ctaTitle}</h2>
+                    <p className="sp-cta-text">{ctaText}</p>
+                    <Button onClick={() => book('closing')}>{ctaButtonLabel}</Button>
+                </div>
+            </section>
+
+            <RelatedReading pathKey={relatedKey} />
+
+            <SpxStyle />
         </div>
     );
 }

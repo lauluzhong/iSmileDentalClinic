@@ -4,10 +4,10 @@ import { Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
-import HeroPhoto from '../components/HeroPhoto';
-import ReviewQuotes from '../components/ReviewQuotes';
-import ServiceNumbers from '../components/ServiceNumbers';
-import { Reveal, FadeIn } from '../components/Reveal';
+import FaqAccordion from '../components/FaqAccordion';
+import { ReviewCards, SpxStyle, useSpxReveal } from '../components/ServicePageLayout';
+import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
+import { serviceContentFor } from '../data/serviceContent/index.js';
 import Style from '../components/Style';
 import { servicesData } from '../data/servicesData';
 import ServicesLanding from './ServicesLanding';
@@ -34,7 +34,6 @@ const Dentures = lazy(() => import('./specialties/Dentures'));
 // Lazy-loaded Location Pages
 const DamansaraJaya = lazy(() => import('./locations/DamansaraJaya'));
 
-import ServiceGuide from '../components/ServiceGuide';
 
 // The one serif-italic accent phrase per headline (design contract). The data
 // strings stay untouched; the accent is a render-time split so the visible
@@ -46,20 +45,59 @@ const HERO_ACCENTS = {
     enhance: 'Dream Smile.',
     children: 'Smiles & Airways.'
 };
-// Owner-approved all-time figures (rounded up), one line per service a hub
-// covers. Rendered static under the hub lead by ServiceNumbers.
-const HUB_NUMBERS = {
-    protect: ['45,000+ fillings to stop decay before it turns into toothache'],
-    straighten: ['600+ people have straightened their teeth with us'],
-    replace: [
-        '3,000+ crowns to protect cracked and weak teeth, so patients can bite and chew with confidence',
-        '2,000+ dentures made so patients can eat, speak and smile comfortably again'
-    ],
-    enhance: [
-        '1,000+ patients have whitened their teeth with us',
-        '1,200+ veneers made to fix chips, gaps and stains'
-    ],
-    children: ['4,000+ children have had their check-ups with us, many since their first tooth']
+// The hubs' long-form section headings, reworded as the question each section
+// answers (round 13: folded into the FAQ; the answers are the sections' own
+// text). One question per hub keeps the "in Petaling Jaya" phrase.
+const HUB_SECTION_QUESTIONS = {
+    // children
+    "Children's dentistry in Petaling Jaya": "What does children's dentistry in Petaling Jaya cover at iSmile?",
+    'When to bring your child for a first visit': 'When is the right time for a first visit?',
+    'What happens at a check-up': "What happens at a child's check-up?",
+    'Preventing decay: cleaning, fluoride and sealants': 'How do cleaning, fluoride and sealants prevent decay?',
+    'Baby teeth, and why they get treated': 'Why do baby teeth get treated?',
+    'Breathing, habits and how the face grows': 'How do breathing and habits affect how the face grows?',
+    'Early orthodontics for children': 'What is early orthodontics for children?',
+    'If your child is nervous': 'What helps a nervous child?',
+    'Choosing a clinic for your child': 'How do I choose a clinic for my child?',
+    // straighten
+    'Teeth straightening in Petaling Jaya': 'What does teeth straightening in Petaling Jaya involve at iSmile?',
+    'Clear aligners and fixed braces, side by side': 'How do clear aligners and fixed braces compare, side by side?',
+    'Which aligner systems we work with': 'Which aligner systems do you work with?',
+    'What an orthodontic assessment involves': 'What does an orthodontic assessment involve?',
+    'Straightening for children and teenagers': 'How is straightening different for children and teenagers?',
+    'Government braces: who qualifies and what to weigh up': 'Who qualifies for government braces, and what should I weigh up?',
+    'What a private assessment adds': 'What does a private assessment add?',
+    'Retainers, and keeping the result': 'How do retainers keep the result?',
+    'Deciding whether to start': 'How do I decide whether to start?',
+    // replace
+    'Replacing a missing tooth in Petaling Jaya': 'Why replace a missing tooth, and how is it done in Petaling Jaya at iSmile?',
+    'The three ways a missing tooth is usually replaced': 'What are the three ways a missing tooth is usually replaced?',
+    'How implant treatment usually works': 'How does implant treatment usually work?',
+    'What makes an implant case straightforward, and what makes it complex': 'What makes an implant case straightforward, and what makes it complex?',
+    'When bone grafting comes into the conversation': 'When does bone grafting come into the conversation?',
+    'Crowns, bridges and dentures at our clinic': 'Do you also do crowns, bridges and dentures?',
+    'What happens at a tooth replacement consultation': 'What happens at a tooth replacement consultation?',
+    'Questions worth asking before you commit': 'What questions are worth asking before I commit?',
+    'Looking after an implant or a restoration': 'How do I look after an implant or a restoration?',
+    // enhance
+    'Cosmetic dentistry in Petaling Jaya': 'What does cosmetic dentistry in Petaling Jaya cover at iSmile?',
+    'What each treatment can change': 'What can each cosmetic treatment change?',
+    'Teeth whitening': 'How does professional teeth whitening work?',
+    'Composite and ceramic veneers': 'What are composite and ceramic veneers, and who do they suit?',
+    'Crowns and full mouth rehabilitation': 'When are crowns or full mouth rehabilitation used?',
+    'Planning a smile makeover': 'How is a smile makeover planned?',
+    'What happens at a cosmetic consultation': 'What happens at a cosmetic consultation?',
+    'Questions worth asking before cosmetic treatment': 'What questions are worth asking before cosmetic treatment?',
+    'Making cosmetic work last': 'How do I make cosmetic work last?',
+    // protect
+    'Check-ups, cleaning and repair in Petaling Jaya': 'Why do check-ups, cleaning and repair in Petaling Jaya matter?',
+    'What happens at a dental check-up': 'What happens at a dental check-up?',
+    'Scaling and polishing': 'What is scaling and polishing?',
+    'Fillings': 'What does a filling involve?',
+    'Root canal treatment': 'What is root canal treatment?',
+    'Wisdom teeth': 'Why do wisdom teeth cause trouble?',
+    'If you are in pain today': 'What should I do if I am in pain today?',
+    'Looking after your teeth between visits': 'How do I look after my teeth between visits?',
 };
 // Verbatim Google review lines (src/data/google-reviews.json) that match the
 // hub and name no dentist. Only the children hub has one today; never invent.
@@ -89,6 +127,7 @@ const withAccent = (text, accent) => {
 const ServiceHub = () => {
     const { openBooking } = useBooking();
     const { category } = useParams();
+    const rootRef = useSpxReveal();
     const location = useLocation();
 
     // Handle hash scrolling from footer link
@@ -139,60 +178,87 @@ const ServiceHub = () => {
     const benefitsList = data.experience.benefits || null;
     const comparisonList = data.experience.comparison || null;
 
+    // The hub's old long-form sections, folded into the FAQ as questions
+    // (owner, round 13). The answer is the section's own text, unchanged.
+    const guide = serviceContentFor(`services/${category}`);
+    const folded = guide.sections
+        .map((sec) => ({ q: HUB_SECTION_QUESTIONS[sec.heading], a: sec.body }))
+        .filter((f) => f.q && f.a);
+    const hubFaqs = [...folded.slice(0, 1), ...guide.faqs, ...folded.slice(1)];
+    const strip = hubNumbers(category);
+    const img = `/images/service_${category}`;
+
     return (
-        <div className="service-hub">
+        <div className="service-hub spx" ref={rootRef}>
             <Helmet>
                 <title>{seo.title}</title>
                 <meta name="description" content={seo.desc} />
                 <link rel="canonical" href={seo.canonical} />
             </Helmet>
 
-            {/* Hero — the shared service-page hero: title, lead, one button, real photo */}
-            <section className="svc-hero hub-hero-light">
-                <div className="container svc-hero-grid">
-                    <div className="svc-hero-copy">
-                        <h1 className="svc-hero-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
-                        <p className="svc-hero-lead">{data.description}</p>
-                        <div className="svc-hero-action">
-                            <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
-                        </div>
+            {/* Hero: the treatment-page hero, words on the photo */}
+            <section className="spx-hero">
+                <div className="spx-hero-media">
+                    <picture>
+                        <source type="image/avif" srcSet={`${img}-768w.avif 768w, ${img}.avif 1024w`} sizes="100vw" />
+                        <source type="image/webp" srcSet={`${img}-768w.webp 768w, ${img}.webp 1024w`} sizes="100vw" />
+                        <img
+                            src={`${img}-1024w.jpg`}
+                            alt={data.displayTitle}
+                            style={{ objectPosition: getImgPosition(category) }}
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                    </picture>
+                    <div className="spx-hero-scrim" aria-hidden="true" />
+                </div>
+                <div className="container spx-hero-copy">
+                    <h1 className="svc-hero-title" data-reveal>{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
+                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{data.description}</p>
+                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
+                        <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
                     </div>
-                    <HeroPhoto
-                        src={`/images/service_${category}.png`}
-                        alt={data.displayTitle}
-                        position={getImgPosition(category)}
-                    />
                 </div>
             </section>
-            <div className="container hub-numbers-wrap">
-                <ServiceNumbers lines={HUB_NUMBERS[category]} className="hub-numbers" />
-            </div>
 
-            {/* Key Services — hairline rows — and the Tier 1 spotlight */}
-            <div className="container hub-services-section">
-                <FadeIn>
-                    <h2 className="system-title hub-services-title">Key Services</h2>
+            {/* Exact figures, full-bleed band (same component as the treatment pages) */}
+            {strip && (
+                <section className="tn-section hub-numbers-band" aria-label="iSmile in numbers">
+                    <StatsBand items={strip} />
+                    <TrustStyle />
+                </section>
+            )}
+
+            <ReviewCards authors={HUB_REVIEWS[category]} />
+
+            {/* Key Services: hairline rows linking to the treatment pages, then the spotlight */}
+            <section className="hub-services-section spx-band-tint">
+                <div className="container">
+                    <h2 className="section-title hub-services-title" data-reveal>Key <em>Services</em></h2>
                     <ul className="hub-service-list">
                         {data.services.map((item, i) => (
                             <li key={i} className="hub-service-row">
-                                <div className="hub-service-main">
-                                    {item.path ? (
-                                        <Link to={item.path} className="hub-service-name hub-service-name-link">
-                                            {item.name}
-                                            <ArrowUpRight size={16} className="hub-service-arrow" />
-                                        </Link>
-                                    ) : (
-                                        <span className="hub-service-name">{item.name}</span>
-                                    )}
-                                    <p className="hub-service-desc">{item.desc}</p>
-                                </div>
+                                {item.path ? (
+                                    <Link to={item.path} className="hub-service-main hub-service-link">
+                                        <span className="hub-service-text">
+                                            <span className="hub-service-name">{item.name}</span>
+                                            <span className="hub-service-desc">{item.desc}</span>
+                                        </span>
+                                        <ArrowUpRight size={20} className="hub-service-arrow" aria-hidden="true" />
+                                    </Link>
+                                ) : (
+                                    <div className="hub-service-main">
+                                        <span className="hub-service-text">
+                                            <span className="hub-service-name">{item.name}</span>
+                                            <span className="hub-service-desc">{item.desc}</span>
+                                        </span>
+                                    </div>
+                                )}
                             </li>
                         ))}
                     </ul>
-                </FadeIn>
 
-                <FadeIn delay={0.15}>
-                    <div className="hub-tier1">
+                    <div className="hub-tier1" data-reveal>
                         <Link to={data.tier1.path} className="hub-tier1-title-link">
                             <h3 className="hub-tier1-title">{data.tier1.title}</h3>
                         </Link>
@@ -201,19 +267,15 @@ const ServiceHub = () => {
                             Learn More <ArrowRight size={16} />
                         </Link>
                     </div>
-                </FadeIn>
-            </div>
+                </div>
+            </section>
 
-            {/* Experience — title + lead on the left, hairline list on the right */}
-            <div className="hub-experience">
+            {/* Experience: title + lead on the left, hairline list on the right */}
+            <section className="hub-experience spx-band-white">
                 <div className="container hub-experience-grid">
                     <div className="hub-experience-copy">
-                        <Reveal width="100%">
-                            <h2 className="system-title">{withAccent(data.experience.title, EXPERIENCE_ACCENTS[category])}</h2>
-                        </Reveal>
-                        <Reveal delay={0.15} width="100%">
-                            <p className="hub-experience-lead">{data.experience.desc}</p>
-                        </Reveal>
+                        <h2 className="section-title" data-reveal>{withAccent(data.experience.title, EXPERIENCE_ACCENTS[category])}</h2>
+                        <p className="hub-experience-lead" data-reveal style={{ '--d': '80ms' }}>{data.experience.desc}</p>
                     </div>
                     <div className="hub-experience-list-wrap">
                         {benefitsList && (
@@ -237,143 +299,137 @@ const ServiceHub = () => {
                         )}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <ReviewQuotes authors={HUB_REVIEWS[category]} />
-
-            <ServiceGuide category={category} />
+            {/* FAQ: heading on the left (sticky on desktop), accordion on the right */}
+            {hubFaqs.length > 0 && (
+                <section className="hub-faq spx-band-tint" aria-labelledby="hub-faq-heading">
+                    <div className="container hub-faq-grid">
+                        <div className="hub-faq-head">
+                            <h2 id="hub-faq-heading" className="section-title" data-reveal>Common <em>questions</em></h2>
+                            <p className="hub-faq-intro">Short answers to what patients ask us most. Tap a question to open it.</p>
+                        </div>
+                        <FaqAccordion
+                            items={hubFaqs}
+                            idPrefix={`service-${category}`}
+                            analyticsLabel={`service-hub-${category}`}
+                        />
+                    </div>
+                </section>
+            )}
 
             {/* CTA */}
-            <div className="container hub-cta">
-                <FadeIn>
+            <section className="sp-cta hub-cta spx-band-white">
+                <div className="container">
                     <h2 className="statement">Ready for a <em>healthier smile?</em></h2>
                     <div className="hub-cta-action">
                         <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-cta")}>Book Consultation</Button>
                     </div>
-                </FadeIn>
-            </div>
+                </div>
+            </section>
 
             <RelatedReading pathKey={`services/${category}`} />
 
+            <SpxStyle />
             <Style>{`
-                .hub-numbers-wrap .hub-numbers { max-width: var(--measure); }
+                .hub-numbers-band { padding-top: 8px; }
 
                 /* ---------- Key Services + Tier 1 ---------- */
-                .hub-services-section { padding: var(--space-section-lg) 20px 0; }
-                .hub-services-title { margin-bottom: 8px; }
+                .hub-services-section { padding: var(--space-section-lg) 0; }
                 .hub-service-list {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
+                    list-style: none; padding: 0; margin: 40px 0 0;
                     border-top: 1px solid var(--hairline);
                 }
-                .hub-service-row {
-                    position: relative;
-                    border-bottom: 1px solid var(--hairline);
-                    overflow: hidden;
+                .hub-service-row { border-bottom: 1px solid var(--hairline); }
+                .hub-service-main {
+                    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+                    padding: 22px 4px; min-height: 44px; text-decoration: none;
                 }
-                .hub-service-main { position: relative; z-index: 1; padding: 22px 12px; }
+                .hub-service-text { display: block; min-width: 0; }
                 .hub-service-name {
-                    font-family: var(--font-heading);
-                    font-size: var(--fs-lead);
-                    font-weight: 600;
-                    color: var(--color-text-charcoal);
+                    display: block;
+                    font-family: var(--font-heading); font-size: var(--fs-lead); font-weight: 600;
+                    color: var(--color-text-charcoal); transition: color 200ms ease-out;
                 }
-                .hub-service-name-link {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    color: var(--color-primary-deep);
-                    text-decoration: none;
-                }
-                .hub-service-name-link { transition: color 200ms ease-out; }
-                @media (hover: hover) { .hub-service-name-link:hover { color: var(--color-primary-teal); } }
-                .hub-service-arrow { flex-shrink: 0; opacity: 0.7; }
                 .hub-service-desc {
-                    margin: 4px 0 0;
-                    font-size: var(--fs-body);
-                    color: var(--color-text-slate);
-                    line-height: 1.5;
+                    display: block; margin-top: 4px; max-width: 64ch;
+                    font-size: var(--fs-body); color: var(--color-text-slate); line-height: 1.5;
+                }
+                .hub-service-arrow { flex: none; color: var(--color-primary-deep); transition: transform 250ms var(--ease); }
+                @media (hover: hover) {
+                    .hub-service-link:hover .hub-service-name { color: var(--color-primary-deep); }
+                    .hub-service-link:hover .hub-service-arrow { transform: translate(3px, -3px); }
                 }
 
-                .hub-tier1 { padding: 56px 12px 0; max-width: 640px; }
+                .hub-tier1 { padding: 56px 4px 0; max-width: 640px; }
                 .hub-tier1-title-link { text-decoration: none; }
                 .hub-tier1-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-h3);
-                    line-height: 1.2;
-                    letter-spacing: -0.01em;
-                    color: var(--color-text-charcoal);
-                    margin: 0 0 12px;
-                    transition: color 200ms ease-out;
+                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-h3);
+                    line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-charcoal);
+                    margin: 0 0 12px; transition: color 200ms ease-out;
                 }
                 .hub-tier1-title-link:hover .hub-tier1-title { color: var(--color-primary-deep); }
-                .hub-tier1-desc {
-                    font-size: var(--fs-body);
-                    color: var(--color-text-slate);
-                    line-height: 1.6;
-                    margin: 0 0 20px;
-                }
+                .hub-tier1-desc { font-size: var(--fs-body); color: var(--color-text-slate); line-height: 1.6; margin: 0 0 20px; }
 
                 /* ---------- Experience ---------- */
-                .hub-experience { padding: var(--space-section-lg) 0 0; }
+                .hub-experience { padding: var(--space-section-lg) 0; }
                 .hub-experience-grid {
-                    display: grid;
-                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                    gap: 60px;
-                    align-items: start;
+                    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: 60px; align-items: start;
                 }
                 .hub-experience-lead {
-                    font-size: var(--fs-lead);
-                    line-height: 1.65;
-                    color: var(--color-text-slate);
-                    margin: 20px 0 0;
-                    max-width: 90%;
+                    font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate);
+                    margin: 20px 0 0; max-width: 90%;
                 }
                 .hub-comparison-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-body);
-                    letter-spacing: -0.01em;
-                    color: var(--color-text-charcoal);
-                    margin: 0 0 4px;
-                    padding: 0 12px 14px;
+                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-body);
+                    letter-spacing: -0.01em; color: var(--color-text-charcoal);
+                    margin: 0 0 4px; padding: 0 12px 14px;
                 }
-                .hub-experience-list {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                    border-top: 1px solid var(--hairline);
-                }
+                .hub-experience-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--hairline); }
                 .hub-experience-item {
-                    padding: 18px 12px;
-                    border-bottom: 1px solid var(--hairline);
-                    font-size: var(--fs-body);
-                    line-height: 1.55;
-                    color: var(--color-text-charcoal);
+                    padding: 18px 12px; border-bottom: 1px solid var(--hairline);
+                    font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-charcoal);
                 }
                 .hub-experience-item strong { font-weight: 600; }
 
+                /* ---------- FAQ: two columns on desktop ---------- */
+                .hub-faq { padding: var(--space-section-lg) 0; }
+                .hub-faq-grid {
+                    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+                    gap: 72px; align-items: start;
+                }
+                .hub-faq-head { position: sticky; top: 120px; }
+                .hub-faq-intro {
+                    margin: 18px 0 0; max-width: 34ch;
+                    font-size: var(--fs-body); line-height: 1.65; color: var(--color-text-slate);
+                }
+                .hub-faq .faq-accordion { margin: 0; max-width: none; }
+                .hub-faq .faq-accordion-trigger { font-size: 1.25rem; font-weight: 600; line-height: 1.35; padding: 24px 4px; }
+                .hub-faq .faq-accordion-panel-inner p { max-width: 64ch; }
+
                 /* ---------- CTA ---------- */
-                .hub-cta { text-align: center; padding: var(--space-section-lg) 20px; }
                 .hub-cta-action { margin-top: 32px; }
 
                 @media (max-width: 1024px) {
-
-                    .hub-services-section { padding: 48px 16px 0; }
-                    .hub-service-main { padding: 18px 6px; }
+                    .hub-services-section { padding: 56px 0; }
+                    .hub-service-list { margin-top: 24px; }
+                    .hub-service-main { padding: 18px 2px; gap: 14px; }
                     .hub-service-name { font-size: var(--fs-body); }
                     .hub-service-desc { font-size: var(--fs-small); }
-                    .hub-tier1 { padding: 40px 6px 0; }
+                    .hub-tier1 { padding: 40px 2px 0; }
 
-                    .hub-experience { padding: 48px 0 0; }
+                    .hub-experience { padding: 56px 0; }
                     .hub-experience-grid { grid-template-columns: 1fr; gap: 28px; }
                     .hub-experience-lead { max-width: 100%; font-size: var(--fs-body); line-height: 1.55; margin-top: 12px; }
                     .hub-comparison-title { padding: 0 6px 10px; }
                     .hub-experience-item { padding: 14px 6px; font-size: var(--fs-body); }
 
-                    .hub-cta { padding: 56px 16px; }
+                    .hub-faq { padding: 56px 0; }
+                    .hub-faq-grid { grid-template-columns: 1fr; gap: 24px; }
+                    .hub-faq-head { position: static; }
+                    .hub-faq-intro { margin-top: 10px; max-width: none; }
+                    .hub-faq .faq-accordion-trigger { font-size: 1rem; padding: 16px 2px; }
                 }
             `}</Style>
         </div>

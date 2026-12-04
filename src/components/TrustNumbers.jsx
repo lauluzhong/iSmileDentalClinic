@@ -22,6 +22,8 @@ import siteNumbers from '../data/site-numbers.json';
 
 export const pageNumbers = (slug) => siteNumbers.pages[slug] || null;
 export const homeNumbers = siteNumbers.homepage;
+/** Hub strip: figures copied from the hub's treatment pages (no hub totals). */
+export const hubNumbers = (cat) => (siteNumbers.hubs && siteNumbers.hubs[cat] ? siteNumbers.hubs[cat].strip : null);
 
 const DURATION = 900;
 const STAGGER = 90;

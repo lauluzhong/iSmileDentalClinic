@@ -122,7 +122,7 @@
         },
         {
           "value": 300,
-          "label": "people fitted with bridges",
+          "label": "smiles with gaps closed",
           "counts": "Distinct patients who had a bridge"
         }
       ]
@@ -162,7 +162,7 @@
         },
         {
           "value": 427,
-          "label": "removed by minor surgery",
+          "label": "careful surgical removals",
           "counts": "Wisdom teeth removed under the surgical or impacted extraction codes"
         }
       ]
@@ -177,7 +177,7 @@
         },
         {
           "value": 1285,
-          "label": "veneers made to measure",
+          "label": "veneers shaped for each smile",
           "counts": "Every veneer made"
         },
         {
@@ -282,7 +282,7 @@
         },
         {
           "value": 1285,
-          "label": "veneers made to measure",
+          "label": "veneers shaped for each smile",
           "counts": "Every veneer made"
         },
         {
@@ -327,11 +327,135 @@
         },
         {
           "value": 139,
-          "label": "people given implants",
+          "label": "smiles restored with implants",
           "counts": "Distinct patients who had implant treatment"
         }
       ]
     }
   },
-  "note": "Pages: strip[0] = families cared for (that treatment), rest biggest to smallest. Homepage: families headline + strip. 'counts' says what each figure literally counts; a label must stay true to it (see Website-audit-2026-12-03/number-labels.md). asOf is not shown on the site."
+  "hubs": {
+    "protect": {
+      "strip": [
+        {
+          "value": 48949,
+          "label": "cleanings, year after year",
+          "counts": "Every completed cleaning since 2006 (repeat cleanings counted)",
+          "from": "check-up-cleaning"
+        },
+        {
+          "value": 43667,
+          "label": "fillings placed",
+          "counts": "Every completed filling (repeat fillings counted)",
+          "from": "fillings"
+        },
+        {
+          "value": 2085,
+          "label": "teeth given another chance",
+          "counts": "Distinct teeth given root canal treatment, each patient's tooth once",
+          "from": "root-canal"
+        },
+        {
+          "value": 1928,
+          "label": "wisdom teeth taken out",
+          "counts": "Every extraction of a wisdom tooth",
+          "from": "wisdom-tooth"
+        }
+      ]
+    },
+    "straighten": {
+      "strip": [
+        {
+          "value": 530,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "braces"
+        },
+        {
+          "value": 15859,
+          "label": "visits along the way",
+          "counts": "Distinct patient-days with any orthodontic or retainer work",
+          "from": "braces"
+        },
+        {
+          "value": 668,
+          "label": "journeys to straighter teeth",
+          "counts": "Distinct patients who started orthodontic treatment",
+          "from": "braces"
+        }
+      ]
+    },
+    "replace": {
+      "strip": [
+        {
+          "value": 2015,
+          "label": "dentures made to measure",
+          "counts": "Every denture made",
+          "from": "dentures"
+        },
+        {
+          "value": 300,
+          "label": "smiles with gaps closed",
+          "counts": "Distinct patients who had a bridge",
+          "from": "crowns-bridges"
+        },
+        {
+          "value": 218,
+          "label": "teeth replaced with implants",
+          "counts": "Distinct implant teeth, each patient's tooth once",
+          "from": "dental-implants"
+        }
+      ]
+    },
+    "enhance": {
+      "strip": [
+        {
+          "value": 1074,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "cosmetic-dentistry"
+        },
+        {
+          "value": 1285,
+          "label": "veneers shaped for each smile",
+          "counts": "Every veneer made",
+          "from": "cosmetic-dentistry"
+        },
+        {
+          "value": 992,
+          "label": "smiles brightened",
+          "counts": "Distinct patients who had whitening",
+          "from": "cosmetic-dentistry"
+        }
+      ]
+    },
+    "children": {
+      "strip": [
+        {
+          "value": 2532,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 4680,
+          "label": "cleanings for little teeth",
+          "counts": "Every completed child cleaning (repeat cleanings counted)",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 3937,
+          "label": "children looked after",
+          "counts": "Distinct patients whose first completed visit was before age 18",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 2401,
+          "label": "teeth sealed",
+          "counts": "Distinct teeth given a sealant, each patient's tooth once",
+          "from": "pediatric-dentistry"
+        }
+      ]
+    }
+  },
+  "note": "Pages: strip[0] = families cared for (that treatment), rest biggest to smallest. Homepage: families headline + strip. 'counts' says what each figure literally counts; a label must stay true to it (see Website-audit-2026-12-03/number-labels.md). asOf is not shown on the site. Hubs: every figure is copied from the treatment page named in 'from'; no hub-level totals are computed (families cannot be added across treatments)."
 }

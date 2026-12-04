@@ -925,6 +925,9 @@ const Home = () => {
         .hero-section > .container { width: 100%; box-sizing: border-box; }
         .hero-container { align-items: stretch !important; }
         .hero-content .tn-proof { margin-top: 20px; }
+        /* Round 13: the families line is told apart from the near-black h1 by
+           colour, not glow: the whole line in the brand deep teal (#006E8C). */
+        .hero-content .tn-title { color: var(--color-primary-deep); }
         .hero-row2-actions { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: auto; padding-top: 28px; }
         .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
         .hero-join:hover { color: var(--color-primary-teal); }
@@ -935,10 +938,9 @@ const Home = () => {
                just below it and rolls in on the first scroll. */
             .hero-section { min-height: 100vh; min-height: 100svh; padding-bottom: 72px !important; }
             .hero-content, .hero-side { display: flex; flex-direction: column; min-width: 0; }
-            /* Round 12: no lead paragraph. The headline and the families block
-               sit together, pushed to the floor they share with the buttons. */
-            .hero-content { justify-content: flex-end; }
-            .hero-title { margin-bottom: 44px; }
+            /* Round 13: the h1 starts level with the top of the photos; the
+               families block keeps the floor it shares with the buttons. */
+            .hero-content { justify-content: space-between; }
         }
         @media (max-width: 1024px) {
             .hero-side { display: contents; }
