@@ -343,6 +343,12 @@ const Home = () => {
                         <h1 className="hero-title">
                             Dental care for <em>every generation.</em>
                         </h1>
+                        <p className="hero-subtitle hero-subtitle-desktop">
+                            From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
+                        </p>
+                        <p className="hero-subtitle hero-subtitle-mobile">
+                            The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
+                        </p>
                     </div>
 
                     <div className="hero-visual">
@@ -359,33 +365,21 @@ const Home = () => {
                         </div>
                     </div>
                 </div>
+                {/* Kommons row (owner, 5 Dec 2026): exact families figure + reviews
+                    under the copy; Book + join link on the same row, right. */}
+                <div className="container hero-row2">
+                    <TrustHeadline families={homeNumbers.families} />
+                    <div className="hero-row2-actions">
+                        <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
+                        <Link to="/careers" className="hero-join">Learn how to join</Link>
+                    </div>
+                </div>
             </section>
 
-            {/* ============ 1b. NUMBERS — three all-time figures, three switchable designs ============ */}
-            {/* Owner-approved rounded figures (Marketing-numbers/ALL-TIME-NUMBERS.md).
-                One gradient card; the figures roll up once as the card enters
-                view (owner's ask, 3 Nov; this section only). */}
-            {/* ============ 1b. TRUST — Kommons layout (owner, 5 Dec 2026): exact
-                families figure + reviews on the left, lead + Book on the right,
-                then the exact all-time strip. Replaces the rounded HomeNumbers card. */}
+
+            {/* ============ 1b. NUMBERS — exact all-time figures (site-numbers.json) ============ */}
             <section className="home-trust" aria-label="iSmile in numbers">
-                <div className="container">
-                    <div className="home-trust-grid">
-                        <TrustHeadline families={homeNumbers.families} />
-                        <div className="home-trust-copy">
-                            <p className="hero-subtitle hero-subtitle-desktop">
-                                From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                            </p>
-                            <p className="hero-subtitle hero-subtitle-mobile">
-                                The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                            </p>
-                            <div className="hero-actions">
-                                <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
-                            </div>
-                        </div>
-                    </div>
-                    <StatsStrip items={homeNumbers.strip} />
-                </div>
+                <div className="container"><StatsStrip items={homeNumbers.strip} /></div>
                 <TrustStyle />
             </section>
 
@@ -892,17 +886,22 @@ const Home = () => {
             .closing-title { font-size: 1.9rem; }
         }
       
-        /* ---------- 1b. Kommons trust block ---------- */
-        .hero-section { min-height: 0 !important; padding: 160px 0 56px !important; }
-        .hero-title { margin-bottom: 0 !important; }
-        .home-trust { padding: 40px 0 72px; position: relative; }
-        .home-trust-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 56px; align-items: start; }
-        .home-trust .hero-subtitle { margin-top: 0; }
+        /* ---------- 1b. Kommons row + strip (round 9) ---------- */
+        .hero-section { flex-direction: column; align-items: stretch !important; justify-content: center; }
+        @media (min-width: 1025px) { .hero-section { padding-bottom: 64px !important; } }
+        .hero-container { align-items: start !important; }
+        .hero-section .hero-container + .hero-row2 { margin-top: 48px; }
+        .hero-row2 { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 56px; align-items: start; }
+        .hero-row2 .tn-proof { margin-top: 20px; }
+        .hero-row2-actions { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; padding-top: 6px; }
+        .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 44px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
+        .hero-join:hover { color: var(--color-primary-teal); }
+        .home-trust { padding: 0 0 72px; }
+        .home-trust .tn-strip-wrap { margin-top: 0; }
         @media (max-width: 1024px) {
-            .hero-section { padding: 120px 0 8px !important; }
-            .hero-visual { margin-bottom: 0 !important; }
-            .home-trust { padding: 24px 0 48px; }
-            .home-trust-grid { grid-template-columns: 1fr; gap: 28px; }
+            .hero-section .hero-container + .hero-row2 { margin-top: 8px; }
+            .hero-row2 { grid-template-columns: 1fr; gap: 28px; }
+            .home-trust { padding: 8px 0 48px; }
         }
 `}</Style>
         </div>

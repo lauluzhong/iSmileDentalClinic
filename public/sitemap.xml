@@ -61,12 +61,32 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ismile.com.my/services/protect/check-up-cleaning</loc>
+    <loc>https://ismile.com.my/services/replace/dental-implants</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/root-canal</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/wisdom-tooth</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/straighten/clear-aligners</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ismile.com.my/services/straighten/braces</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ismile.com.my/services/protect/check-up-cleaning</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -92,26 +112,6 @@
   </url>
   <url>
     <loc>https://ismile.com.my/services/replace/dentures</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ismile.com.my/services/replace/dental-implants</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ismile.com.my/services/protect/root-canal</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ismile.com.my/services/protect/wisdom-tooth</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://ismile.com.my/services/straighten/clear-aligners</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
