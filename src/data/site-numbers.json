@@ -77,7 +77,7 @@
         },
         {
           "value": 2085,
-          "label": "root canals done here",
+          "label": "painful teeth restored",
           "counts": "Distinct teeth given root canal treatment at the clinic, any reason"
         }
       ]
@@ -197,7 +197,7 @@
         },
         {
           "value": 2015,
-          "label": "dentures made to measure",
+          "label": "smiles completed with dentures",
           "counts": "Every denture made"
         },
         {
@@ -388,7 +388,7 @@
       "strip": [
         {
           "value": 2015,
-          "label": "dentures made to measure",
+          "label": "smiles completed with dentures",
           "counts": "Every denture made",
           "from": "dentures"
         },
