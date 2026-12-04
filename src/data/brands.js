@@ -14,10 +14,15 @@ const ANGEL = { name: 'Angel Aligner', src: '/images/brands/angel-aligner.png', 
 const CLEARSMILE = { name: 'ClearSmile', src: '/images/brands/clearsmile.png', w: 139, h0: 81, h: 40 };
 const SMARTEE = { name: 'Smartee', src: '/images/brands/smartee.webp', w: 142, h0: 29, h: 21 };
 const DAMON = { name: 'Damon System (Ormco)', src: '/images/brands/damon-braces.svg', w: 280, h0: 50, h: 32 };
+// LM Activator: the mark in the header of lm-activator.com (LM-Instruments / LM-Dental, Finland).
+const LM_ACTIVATOR = { name: 'LM Activator (LM-Dental)', src: '/images/brands/lm-activator.svg', w: 238, h0: 119, h: 40 };
+const MYO_MUNCHEE = { name: 'Myo Munchee', src: '/images/brands/myo-munchee.svg', w: 262, h0: 25, h: 17 };
 const OSSTEM = { name: 'Osstem Implant', src: '/images/brands/osstem.png', w: 321, h0: 120, h: 40 };
 
 // Titan removed: a supplier, not an aligner brand (owner, 4 Dec).
 const ALIGNERS = [INVISALIGN, ANGEL, CLEARSMILE, SMARTEE, DR_CLEAR];
+// Myobrace deliberately absent: no longer used (clinic manager, 4 Dec 2026).
+const ACTIVATORS = [LM_ACTIVATOR, MYO_MUNCHEE];
 
 export const PAGE_BRANDS = {
     'services/straighten': ALIGNERS,
@@ -25,6 +30,8 @@ export const PAGE_BRANDS = {
     'services/replace': [OSSTEM],
     'services/replace/dental-implants': [OSSTEM],
     'services/straighten/braces': [DAMON],
+    'services/children': ACTIVATORS,
+    'services/children/myofunctional': ACTIVATORS,
 };
 
 export const brandsFor = (pathKey) => PAGE_BRANDS[pathKey] || [];
