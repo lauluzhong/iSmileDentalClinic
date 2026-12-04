@@ -1,5 +1,5 @@
 import { useBooking } from '../context/BookingContext';
-import React, { useEffect, lazy, Suspense } from 'react';
+import React, { useEffect } from 'react';
 import { Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
@@ -8,34 +8,36 @@ import FaqAccordion from '../components/FaqAccordion';
 import { ReviewCards, SpxStyle, BrandStrip, heroPlaceholderStyle } from '../components/ServicePageLayout';
 import { brandsFor } from '../data/brands';
 import { HERO_SIZES, heroSrcSet, heroFallback, hubHero } from '../data/heroImages';
-import useReveal from '../components/useReveal';
+import useReveal, { useHeroEntrance } from '../components/useReveal';
 import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
 import { serviceContentFor } from '../data/serviceContent/index.js';
 import Style from '../components/Style';
 import { servicesData } from '../data/servicesData';
 import ServicesLanding from './ServicesLanding';
 import { Helmet } from 'react-helmet-async';
-import Loader from '../components/Loader';
+import { lazyPage, specialtyLoaders } from '../lib/routeChunks';
 
-// Lazy-loaded Specialty Pages
-const WisdomToothSurgery = lazy(() => import('./specialties/WisdomToothSurgery'));
-const ClearAligners = lazy(() => import('./specialties/ClearAligners'));
-const DentalImplants = lazy(() => import('./specialties/DentalImplants'));
-const TeethWhitening = lazy(() => import('./specialties/TeethWhitening'));
-const RootCanalTreatment = lazy(() => import('./specialties/RootCanalTreatment'));
-const MyofunctionalOrthodontics = lazy(() => import('./specialties/MyofunctionalOrthodontics'));
-const CosmeticDentistry = lazy(() => import('./specialties/CosmeticDentistry'));
-const PediatricDentistry = lazy(() => import('./specialties/PediatricDentistry'));
-const CheckUpCleaning = lazy(() => import('./specialties/CheckUpCleaning'));
-const Braces = lazy(() => import('./specialties/Braces'));
-const CrownsBridges = lazy(() => import('./specialties/CrownsBridges'));
-const Fillings = lazy(() => import('./specialties/Fillings'));
-const ToothacheEmergency = lazy(() => import('./specialties/ToothacheEmergency'));
-const Veneers = lazy(() => import('./specialties/Veneers'));
-const Dentures = lazy(() => import('./specialties/Dentures'));
+// Lazy-loaded Specialty Pages. lazyPage (lib/routeChunks.js) brings its own
+// Suspense, and skips it when the chunk is already loaded so a pre-rendered
+// page hydrates in one pass. The loaders are shared with link prefetch.
+const WisdomToothSurgery = lazyPage(specialtyLoaders['protect/wisdom-tooth']);
+const ClearAligners = lazyPage(specialtyLoaders['straighten/clear-aligners']);
+const DentalImplants = lazyPage(specialtyLoaders['replace/dental-implants']);
+const TeethWhitening = lazyPage(specialtyLoaders['enhance/teeth-whitening']);
+const RootCanalTreatment = lazyPage(specialtyLoaders['protect/root-canal']);
+const MyofunctionalOrthodontics = lazyPage(specialtyLoaders['children/myofunctional']);
+const CosmeticDentistry = lazyPage(specialtyLoaders['enhance/cosmetic-dentistry']);
+const PediatricDentistry = lazyPage(specialtyLoaders['children/pediatric-dentistry']);
+const CheckUpCleaning = lazyPage(specialtyLoaders['protect/check-up-cleaning']);
+const Braces = lazyPage(specialtyLoaders['straighten/braces']);
+const CrownsBridges = lazyPage(specialtyLoaders['protect/crowns-bridges']);
+const Fillings = lazyPage(specialtyLoaders['protect/fillings']);
+const ToothacheEmergency = lazyPage(specialtyLoaders['protect/toothache-emergency']);
+const Veneers = lazyPage(specialtyLoaders['enhance/veneers']);
+const Dentures = lazyPage(specialtyLoaders['replace/dentures']);
 
 // Lazy-loaded Location Pages
-const DamansaraJaya = lazy(() => import('./locations/DamansaraJaya'));
+const DamansaraJaya = lazyPage(specialtyLoaders['locations/damansara-jaya']);
 
 
 // The one serif-italic accent phrase per headline (design contract). The data
@@ -78,6 +80,7 @@ const ServiceHub = () => {
     const { openBooking } = useBooking();
     const { category } = useParams();
     const rootRef = useReveal();
+    const heroEnter = useHeroEntrance();
     const location = useLocation();
 
     // Handle hash scrolling from footer link
@@ -136,7 +139,7 @@ const ServiceHub = () => {
     const img = hubHero(category);
 
     return (
-        <div className="service-hub spx" ref={rootRef}>
+        <div className={`service-hub spx${heroEnter}`} ref={rootRef}>
             <Helmet>
                 <title>{seo.title}</title>
                 <meta name="description" content={seo.desc} />
@@ -388,91 +391,27 @@ const Services = () => {
             <Route path="/" element={<ServicesLanding />} />
 
             {/* Location Pages */}
-            <Route path="locations/damansara-jaya" element={(
-                <Suspense fallback={<Loader />}>
-                    <DamansaraJaya />
-                </Suspense>
-            )} />
+            <Route path="locations/damansara-jaya" element={<DamansaraJaya />} />
 
             {/* Main Category Pages */}
             <Route path=":category" element={<ServiceHub />} />
 
             {/* Specialty Sub-Pages */}
-            <Route path="protect/wisdom-tooth" element={(
-                <Suspense fallback={<Loader />}>
-                    <WisdomToothSurgery />
-                </Suspense>
-            )} />
-            <Route path="protect/root-canal" element={(
-                <Suspense fallback={<Loader />}>
-                    <RootCanalTreatment />
-                </Suspense>
-            )} />
-            <Route path="straighten/clear-aligners" element={(
-                <Suspense fallback={<Loader />}>
-                    <ClearAligners />
-                </Suspense>
-            )} />
-            <Route path="replace/dental-implants" element={(
-                <Suspense fallback={<Loader />}>
-                    <DentalImplants />
-                </Suspense>
-            )} />
-            <Route path="enhance/teeth-whitening" element={(
-                <Suspense fallback={<Loader />}>
-                    <TeethWhitening />
-                </Suspense>
-            )} />
-            <Route path="children/myofunctional" element={(
-                <Suspense fallback={<Loader />}>
-                    <MyofunctionalOrthodontics />
-                </Suspense>
-            )} />
-            <Route path="enhance/cosmetic-dentistry" element={(
-                <Suspense fallback={<Loader />}>
-                    <CosmeticDentistry />
-                </Suspense>
-            )} />
-            <Route path="children/pediatric-dentistry" element={(
-                <Suspense fallback={<Loader />}>
-                    <PediatricDentistry />
-                </Suspense>
-            )} />
-            <Route path="protect/check-up-cleaning" element={(
-                <Suspense fallback={<Loader />}>
-                    <CheckUpCleaning />
-                </Suspense>
-            )} />
-            <Route path="straighten/braces" element={(
-                <Suspense fallback={<Loader />}>
-                    <Braces />
-                </Suspense>
-            )} />
-            <Route path="protect/crowns-bridges" element={(
-                <Suspense fallback={<Loader />}>
-                    <CrownsBridges />
-                </Suspense>
-            )} />
-            <Route path="protect/fillings" element={(
-                <Suspense fallback={<Loader />}>
-                    <Fillings />
-                </Suspense>
-            )} />
-            <Route path="protect/toothache-emergency" element={(
-                <Suspense fallback={<Loader />}>
-                    <ToothacheEmergency />
-                </Suspense>
-            )} />
-            <Route path="enhance/veneers" element={(
-                <Suspense fallback={<Loader />}>
-                    <Veneers />
-                </Suspense>
-            )} />
-            <Route path="replace/dentures" element={(
-                <Suspense fallback={<Loader />}>
-                    <Dentures />
-                </Suspense>
-            )} />
+            <Route path="protect/wisdom-tooth" element={<WisdomToothSurgery />} />
+            <Route path="protect/root-canal" element={<RootCanalTreatment />} />
+            <Route path="straighten/clear-aligners" element={<ClearAligners />} />
+            <Route path="replace/dental-implants" element={<DentalImplants />} />
+            <Route path="enhance/teeth-whitening" element={<TeethWhitening />} />
+            <Route path="children/myofunctional" element={<MyofunctionalOrthodontics />} />
+            <Route path="enhance/cosmetic-dentistry" element={<CosmeticDentistry />} />
+            <Route path="children/pediatric-dentistry" element={<PediatricDentistry />} />
+            <Route path="protect/check-up-cleaning" element={<CheckUpCleaning />} />
+            <Route path="straighten/braces" element={<Braces />} />
+            <Route path="protect/crowns-bridges" element={<CrownsBridges />} />
+            <Route path="protect/fillings" element={<Fillings />} />
+            <Route path="protect/toothache-emergency" element={<ToothacheEmergency />} />
+            <Route path="enhance/veneers" element={<Veneers />} />
+            <Route path="replace/dentures" element={<Dentures />} />
         </Routes>
     );
 };

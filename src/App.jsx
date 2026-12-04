@@ -9,7 +9,7 @@ import ClarityAnalytics from './components/Analytics/ClarityAnalytics';
 import Loader from './components/Loader';
 import { initAttribution, enrichEvent } from './lib/attribution';
 import { endFirstPaint } from './lib/firstPaint';
-import { pageLoaders, installRoutePrefetch } from './lib/routeChunks';
+import { pageLoaders, installRoutePrefetch, lazyPage } from './lib/routeChunks';
 import { INTL_ROUTES } from './i18n/intlRoutes.jsx';
 
 // Primary pages (synchronous)
@@ -19,7 +19,9 @@ import Home from './pages/Home';
 // loaders live in lib/routeChunks.js so link hover/idle prefetch warms the
 // exact same chunks.
 const About = lazy(pageLoaders.about);
-const Services = lazy(pageLoaders.services);
+// Pre-rendered at build time: lazyPage brings its own Suspense and skips it
+// when the chunk is already loaded, so the page hydrates with the shell.
+const Services = lazyPage(pageLoaders.services);
 const Reviews = lazy(pageLoaders.reviews);
 const Blog = lazy(pageLoaders.blog);
 const BlogPost = lazy(pageLoaders.blogPost);
@@ -43,6 +45,9 @@ function App() {
   // so anything mounting from here on is a genuine client render and animates.
   useEffect(() => {
     endFirstPaint();
+    // Pre-rendered /services pages keep their crawler-only text block after
+    // #root (scripts/prerender-home.js). The real page is now live, so it goes.
+    document.getElementById('ssg-content')?.remove();
   }, []);
 
   // Initialize attribution tracking
@@ -90,7 +95,7 @@ function App() {
               Thus <PageTransition> triggers.
           */}
           <Route path="/dentists/*" element={<PageTransition><Suspense fallback={<Loader />}><Dentists /></Suspense></PageTransition>} />
-          <Route path="/services/*" element={<PageTransition instantOnLoad><Suspense fallback={<Loader />}><Services /></Suspense></PageTransition>} />
+          <Route path="/services/*" element={<PageTransition instantOnLoad><Services /></PageTransition>} />
           <Route path="/reviews" element={<PageTransition><Suspense fallback={<Loader />}><Reviews /></Suspense></PageTransition>} />
           <Route path="/blog" element={<PageTransition><Suspense fallback={<Loader />}><Blog /></Suspense></PageTransition>} />
           <Route path="/blog/:slug" element={<PageTransition><Suspense fallback={<Loader />}><BlogPost /></Suspense></PageTransition>} />

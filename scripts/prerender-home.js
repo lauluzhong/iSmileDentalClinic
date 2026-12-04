@@ -47,6 +47,7 @@ let html = fs.readFileSync(indexPath, 'utf-8');
 if (html.includes(MARKER)) {
   console.log('[prerender-home] dist/index.html already pre-rendered — skipping.');
   await prerenderIntl(fs.readFileSync(appShellPath, 'utf-8'));
+  await prerenderServices();
   process.exit(0);
 }
 if (!html.includes(ROOT_DIV)) {
@@ -81,6 +82,60 @@ console.log('[prerender-home] ✓ Pre-rendered "/" into dist/index.html (' +
 //    The page is lazy-loaded, so the first render only starts the import;
 //    the second, after it resolves, renders the real page.
 await prerenderIntl(fs.readFileSync(appShellPath, 'utf-8'));
+
+// 4. The /services pages (5 Dec 2026): the landing page, the five hubs, the
+//    treatment pages and the location page.
+await prerenderServices();
+
+/**
+ * Each /services page already has a document at dist/<path>/index.html,
+ * written by vite-plugin-blog-ssg.js: the right <head> (title, canonical,
+ * JSON-LD, hero preload) and a crawler-only #ssg-content block that an inline
+ * script deleted once React had drawn the page. So a phone had to download
+ * and run all the JS before the hero photo could even be requested by <img>.
+ *
+ * Here the real page, rendered by the same components, goes into #root and
+ * main.jsx hydrates it. The <head> is left exactly as the plugin wrote it.
+ *
+ * The crawler block stays in the document, word for word, because it carries
+ * copy the visible page does not (the search-result heading, the long intro,
+ * the plain site nav). It moves to after #root, so it sits below the footer
+ * instead of above the page, and App.jsx removes it once React has hydrated,
+ * which is what the inline swap script did before. That script watched #root
+ * for new children and hydration adds none, so it is dropped here.
+ */
+async function prerenderServices() {
+  const s = ssr || await import(pathToFileURL(ssrEntry).href);
+  const CONTENT = /^[ \t]*<!-- ssg:content -->[\s\S]*?<!-- \/ssg:content -->[ \t]*\n/m;
+  const SWAP = /^[ \t]*<!-- ssg:swap -->[\s\S]*?<!-- \/ssg:swap -->[ \t]*\n/m;
+  let done = 0;
+  for (const route of s.SERVICE_ROUTES) {
+    const file = path.join(distDir, route, 'index.html');
+    if (!fs.existsSync(file)) fail('No document for ' + route + ' (vite-plugin-blog-ssg.js should have written it).');
+    let page = fs.readFileSync(file, 'utf-8');
+    if (page.includes('<!-- prerendered:' + route + ' -->')) { done++; continue; }
+
+    const block = (page.match(CONTENT) || [])[0];
+    if (!block || !SWAP.test(page) || !page.includes(ROOT_DIV)) {
+      fail('Unexpected document shape for ' + route + ' (ssg:content / ssg:swap / empty #root).');
+    }
+
+    // Load the lazy page chunks first so the render does not stop at the
+    // route loading line. The client does the same before it hydrates.
+    await s.preloadRoute(route);
+    const markup = s.render(route, {});
+    if (markup.includes('route-loading')) fail('Page chunk did not load for ' + route + '.');
+    if (!/<h1[\s>]/.test(markup)) fail('No <h1> in the rendered page for ' + route + '.');
+    if (!/<img[^>]+fetchpriority="high"/i.test(markup)) fail('No high-priority hero <img> in the rendered page for ' + route + '.');
+
+    page = page.replace(CONTENT, '').replace(SWAP, '');
+    page = page.replace(ROOT_DIV, () => '<!-- prerendered:' + route + ' -->\n<div id="root">' + markup + '</div>\n' + block.trimEnd());
+    if (!page.includes(block.trim())) fail('Crawler text was not carried over for ' + route + '.');
+    fs.writeFileSync(file, page, 'utf-8');
+    done++;
+  }
+  console.log('[prerender-home] ✓ Pre-rendered ' + done + ' /services pages.');
+}
 
 async function prerenderIntl(shell) {
   const s = ssr || await import(pathToFileURL(ssrEntry).href);

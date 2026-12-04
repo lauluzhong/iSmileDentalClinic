@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { isFirstPaint } from '../lib/firstPaint';
 
 /**
  * The one scroll-reveal for the service pages (hubs and treatment pages):
@@ -117,6 +118,19 @@ export default function useReveal() {
     return rootRef;
 }
 
+/**
+ * Class for the page root that turns on the hero's load-in animation.
+ *
+ * First-paint rule: a page that arrived pre-rendered (scripts/prerender-home.js)
+ * has its hero on screen before any JS runs, so it must not be hidden and
+ * faded back in. Arriving by a link inside the site, the hero is a fresh
+ * client render and plays its entrance as before. Frozen per mount.
+ */
+export function useHeroEntrance() {
+    const [enter] = useState(() => !isFirstPaint());
+    return enter ? ' spx-enter' : '';
+}
+
 /** Styles for useReveal and the service-page hero load-in. */
 export const REVEAL_CSS = `
     .rv-on [data-rv] { opacity: 0; transform: translateY(20px); filter: blur(5px); }
@@ -125,13 +139,15 @@ export const REVEAL_CSS = `
         transition: opacity ${DURATION}ms cubic-bezier(0.16,1,0.3,1), transform ${DURATION}ms cubic-bezier(0.16,1,0.3,1), filter ${DURATION}ms cubic-bezier(0.16,1,0.3,1);
         transition-delay: var(--rv-d, 0ms);
     }
-    /* Hero on load: the homepage's stagger, in CSS only (no JS, no flash). */
+    /* Hero on arrival: the homepage's stagger, in CSS only (no JS, no flash).
+       Only under .spx-enter (see useHeroEntrance): a pre-rendered hero is
+       already on screen and must stay there. */
     @media (prefers-reduced-motion: no-preference) {
         @keyframes spx-hero-in {
             from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
             to { opacity: 1; transform: none; filter: none; }
         }
-        .spx-hero-copy > * {
+        .spx-enter .spx-hero-copy > * {
             /* backwards, not both: once landed, no filter is left on the text. */
             animation: spx-hero-in 1050ms cubic-bezier(0.16,1,0.3,1) backwards;
             animation-delay: calc(var(--hi, 0) * 160ms);
