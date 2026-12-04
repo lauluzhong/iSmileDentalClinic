@@ -335,6 +335,40 @@ const Home = () => {
                 <span className="ambient-wash" />
             </div>
 
+            {/* Hero load-in (owner, 4 Dec 2026): the hero pieces fade up one after
+                another on landing. Pure CSS on the server-rendered markup, placed
+                BEFORE the hero so it applies on first paint, with no JS and no
+                hydration dependency. This is the owner's exception to the
+                "server-rendered content never plays its entrance" rule, for the
+                homepage hero only. Reduced motion: no animation, all visible. */}
+            <Style>{`
+        @media (prefers-reduced-motion: no-preference) {
+            @keyframes hero-in {
+                from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+                to { opacity: 1; transform: none; filter: none; }
+            }
+            .hero-title, .hero-subtitle, .hero-content .tn-title, .hero-content .tn-proof,
+            .hero-row2-actions, .hero-visual {
+                animation: hero-in 650ms cubic-bezier(0.16,1,0.3,1) both;
+                animation-delay: calc(var(--hi, 0) * 120ms);
+            }
+            .hero-title { --hi: 0; }
+            .hero-subtitle { --hi: 1; }
+            .hero-content .tn-title { --hi: 2; }
+            .hero-content .tn-proof { --hi: 3; }
+            .hero-row2-actions { --hi: 4; }
+            .hero-visual { --hi: 5; }
+            @media (max-width: 1024px) {
+                /* Phone order: headline, photos, line, families, tags, buttons. */
+                .hero-visual { --hi: 1; }
+                .hero-subtitle { --hi: 2; }
+                .hero-content .tn-title { --hi: 3; }
+                .hero-content .tn-proof { --hi: 4; }
+                .hero-row2-actions { --hi: 5; }
+            }
+        }
+`}</Style>
+
             {/* ============ 1. HERO — the people who will actually treat you ============ */}
             <section className="hero-section">
                 <div className="container hero-container">
