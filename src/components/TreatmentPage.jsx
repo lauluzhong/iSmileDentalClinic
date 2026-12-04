@@ -24,7 +24,7 @@ export default function TreatmentPage({ id }) {
             reviews={c.reviews}
             image={c.image}
             heroImage={c.heroImage}
-            imagePosition={c.imagePosition || '50% 40%'}
+            imagePosition={c.imagePosition || '50% 30%'}
             title={c.title}
             titleAccent={c.titleAccent}
             lead={c.lead}

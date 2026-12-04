@@ -10,7 +10,7 @@ const COST = { icon: 'assessment', h: 'Cost', p: 'Decided at your assessment. We
 
 export const TREATMENT_PAGES = {
     ClearAligners: {
-        heroImage: '/images/services/aligners-hero-v1',
+        heroImage: '/images/services/aligners-hero-v2',
         image: '/images/invisalign_hand.png',
         title: 'Clear Aligners', titleAccent: 'Aligners',
         lead: 'Straighten your teeth with clear trays you can take out. No brackets, no wires, and most people will not notice you are wearing them.',
@@ -38,7 +38,7 @@ export const TREATMENT_PAGES = {
     },
 
     CosmeticDentistry: {
-        heroImage: '/images/services/cosmetic-hero-v1',
+        heroImage: '/images/services/cosmetic-hero-v2',
         image: '/images/veneers_hero_1765825257935.png',
         title: 'Cosmetic Dentistry', titleAccent: 'Dentistry',
         lead: 'A smile planned around your face. You see it and try it before anything is done to your teeth.',
@@ -65,7 +65,7 @@ export const TREATMENT_PAGES = {
     },
 
     MyofunctionalOrthodontics: {
-        heroImage: '/images/services/myofunctional-hero-v1',
+        heroImage: '/images/services/myofunctional-hero-v2',
         image: '/images/child_airway_hero_1765825276038.png',
         title: 'Myofunctional Orthodontics', titleAccent: 'Orthodontics',
         lead: 'Helping a child’s jaw grow well by fixing habits like mouth breathing. A soft brace, worn mostly at night.',
@@ -92,7 +92,7 @@ export const TREATMENT_PAGES = {
     },
 
     PediatricDentistry: {
-        heroImage: '/images/services/kids-hero-v1',
+        heroImage: '/images/services/kids-hero-v2',
         image: '/images/dentist-child.png',
         title: 'Pediatric Dentistry', titleAccent: 'Dentistry',
         lead: 'Gentle care for children from their very first tooth. We keep visits calm so they grow up unafraid of the dentist.',
@@ -119,7 +119,7 @@ export const TREATMENT_PAGES = {
     },
 
     RootCanalTreatment: {
-        heroImage: '/images/services/rootcanal-hero-v1',
+        heroImage: '/images/services/rootcanal-hero-v2',
         image: '/images/sensitivity_hero_1765825197668.png',
         title: 'Root Canal Treatment', titleAccent: 'Treatment',
         lead: 'Save a painful, infected tooth instead of losing it. Most people say it feels no worse than a filling.',
@@ -147,7 +147,7 @@ export const TREATMENT_PAGES = {
     },
 
     TeethWhitening: {
-        heroImage: '/images/services/whitening-hero-v1',
+        heroImage: '/images/services/whitening-hero-v2',
         image: '/images/service_enhance.png',
         title: 'Teeth Whitening', titleAccent: 'Whitening',
         lead: 'Whiter teeth at home, with trays made for your mouth. Slow and gentle, so the result lasts longer.',
@@ -175,7 +175,7 @@ export const TREATMENT_PAGES = {
     },
 
     WisdomToothSurgery: {
-        heroImage: '/images/services/wisdom-hero-v1',
+        heroImage: '/images/services/wisdom-hero-v2',
         image: '/images/service_protect.png',
         title: 'Wisdom Tooth Surgery', titleAccent: 'Surgery',
         lead: 'Careful removal of wisdom teeth that are stuck, painful or crowding your mouth.',
@@ -205,6 +205,7 @@ export const TREATMENT_PAGES = {
 
     CheckUpCleaning: {
         heroImage: '/images/services/checkup-hero-v1',
+        imagePosition: '50% 20%',
         image: '/images/service_protect.png',
         title: 'Check-up and Cleaning', titleAccent: 'Cleaning',
         lead: 'A full check of your teeth and gums, plus a gentle clean. The easiest way to stop small problems growing.',
@@ -231,7 +232,7 @@ export const TREATMENT_PAGES = {
     },
 
     Braces: {
-        heroImage: '/images/services/braces-hero-v1',
+        heroImage: '/images/services/braces-hero-v2',
         image: '/images/service_straighten.png',
         title: 'Braces', titleAccent: 'Braces',
         lead: 'Fixed braces, in metal or clear, to straighten teeth for teens and adults.',
@@ -258,7 +259,8 @@ export const TREATMENT_PAGES = {
     },
 
     CrownsBridges: {
-        heroImage: '/images/services/crowns-hero-v1',
+        heroImage: '/images/services/crowns-hero-v2',
+        imagePosition: '42% 30%',
         image: '/images/service_protect.png',
         title: 'Crowns and Bridges', titleAccent: 'Bridges',
         lead: 'A crown covers and protects a weak tooth. A bridge fills a gap using the teeth on either side.',
@@ -285,7 +287,7 @@ export const TREATMENT_PAGES = {
     },
 
     Fillings: {
-        heroImage: '/images/services/fillings-hero-v1',
+        heroImage: '/images/services/fillings-hero-v2',
         image: '/images/service_protect.png',
         title: 'Tooth Fillings', titleAccent: 'Fillings',
         lead: 'Fix a cavity with a tooth-coloured filling, usually in a single visit.',
@@ -312,7 +314,7 @@ export const TREATMENT_PAGES = {
     },
 
     ToothacheEmergency: {
-        heroImage: '/images/services/emergency-hero-v1',
+        heroImage: '/images/services/emergency-hero-v2',
         image: '/images/sensitivity_hero_1765825197668.png',
         title: 'Toothache and Emergencies', titleAccent: 'Emergencies',
         lead: 'In pain or broke a tooth? Call or WhatsApp us and we will find you the earliest slot we can.',
@@ -339,7 +341,8 @@ export const TREATMENT_PAGES = {
     },
 
     Veneers: {
-        heroImage: '/images/services/veneers-hero-v1',
+        heroImage: '/images/services/veneers-hero-v2',
+        imagePosition: '72% 30%',
         image: '/images/veneers_hero_1765825257935.png',
         title: 'Veneers', titleAccent: 'Veneers',
         lead: 'Thin covers on the front of your teeth to fix chips, gaps and stains. Natural-looking, planned around your smile.',
@@ -366,7 +369,7 @@ export const TREATMENT_PAGES = {
     },
 
     Dentures: {
-        heroImage: '/images/services/dentures-hero-v1',
+        heroImage: '/images/services/dentures-hero-v2',
         image: '/images/service_replace.png',
         title: 'Dentures', titleAccent: 'Dentures',
         lead: 'Removable teeth that let you eat, speak and smile with ease. For a few missing teeth or a full set.',
