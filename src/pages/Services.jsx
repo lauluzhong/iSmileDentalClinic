@@ -154,17 +154,15 @@ const ServiceHub = () => {
 
     if (!data) return <div className="container section-padding">Service not found</div>;
 
-    // Focal point for each category photo (was the hero background-position)
-    const getImgPosition = (cat) => {
-        const positions = {
-            protect: '60% 30%',
-            straighten: 'center 12%',
-            children: 'center 30%',
-            enhance: 'center 30%',
-            replace: '70% 30%'
-        };
-        return positions[cat] || 'center center';
+    // Focal point of each hub hero photo (v3, 1536x1024): [desktop, phone].
+    const HERO_POS = {
+        protect: ['50% 70%', '61% 50%'],
+        straighten: ['50% 85%', '59% 50%'],
+        replace: ['50% 70%', '53% 50%'],
+        enhance: ['50% 70%', '56% 50%'],
+        children: ['50% 75%', '55% 50%'],
     };
+    const [posDesktop, posPhone] = HERO_POS[category] || ['50% 50%', '50% 50%'];
 
     // SEO data for each service category
     const seoData = {
@@ -187,7 +185,7 @@ const ServiceHub = () => {
         .filter((f) => f.q && f.a);
     const hubFaqs = [...folded.slice(0, 1), ...guide.faqs, ...folded.slice(1)];
     const strip = hubNumbers(category);
-    const img = `/images/service_${category}`;
+    const img = `/images/services/hubs/${category}-hero-v3`;
 
     return (
         <div className="service-hub spx" ref={rootRef}>
@@ -201,12 +199,14 @@ const ServiceHub = () => {
             <section className="spx-hero">
                 <div className="spx-hero-media">
                     <picture>
-                        <source type="image/avif" srcSet={`${img}-768w.avif 768w, ${img}.avif 1024w`} sizes="100vw" />
-                        <source type="image/webp" srcSet={`${img}-768w.webp 768w, ${img}.webp 1024w`} sizes="100vw" />
+                        <source type="image/webp" srcSet={`${img}.webp`} />
                         <img
-                            src={`${img}-1024w.jpg`}
+                            className="hub-hero-img"
+                            src={`${img}.jpg`}
                             alt={data.displayTitle}
-                            style={{ objectPosition: getImgPosition(category) }}
+                            width="1536"
+                            height="1024"
+                            style={{ '--pos': posDesktop, '--pos-m': posPhone }}
                             loading="eager"
                             fetchpriority="high"
                         />
@@ -334,6 +334,8 @@ const ServiceHub = () => {
             <SpxStyle />
             <Style>{`
                 .hub-numbers-band { padding-top: 8px; }
+                .hub-hero-img { object-position: var(--pos); }
+                @media (max-width: 768px) { .hub-hero-img { object-position: var(--pos-m); } }
 
                 /* ---------- Key Services + Tier 1 ---------- */
                 .hub-services-section { padding: var(--space-section-lg) 0; }
