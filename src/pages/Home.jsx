@@ -926,8 +926,9 @@ const Home = () => {
         .hero-container { align-items: stretch !important; }
         .hero-content .tn-proof { margin-top: 20px; }
         /* Round 13: the families line is told apart from the near-black h1 by
-           colour, not glow: the whole line in the brand deep teal (#006E8C). */
-        .hero-content .tn-title { color: var(--color-primary-deep); }
+           colour, not glow: the whole line, figure included, in one slate grey
+           (owner's pick, round 14). */
+        .hero-content .tn-title, .hero-content .tn-title .tn-num { color: var(--color-text-slate); }
         .hero-row2-actions { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: auto; padding-top: 28px; }
         .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
         .hero-join:hover { color: var(--color-primary-teal); }
