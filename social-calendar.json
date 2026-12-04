@@ -343,9 +343,9 @@
   }
  },
  "attribution": {
-  "as_of": "2026-12-04T07:25:45+08:00",
-  "persons": 5541,
-  "booked_unique_patients": 630,
+  "as_of": "2026-12-05T07:25:27+08:00",
+  "persons": 5546,
+  "booked_unique_patients": 635,
   "by_source": {
    "FB-DM": {
     "touched": 363,
@@ -373,18 +373,18 @@
     "booked_last_touch": 0
    },
    "RECALL": {
-    "touched": 1614,
-    "first_touch": 1609,
-    "booked_last_touch": 462
+    "touched": 1619,
+    "first_touch": 1614,
+    "booked_last_touch": 465
    },
    "RECALL-CLICK": {
-    "touched": 164,
+    "touched": 167,
     "first_touch": 1,
-    "booked_last_touch": 98
+    "booked_last_touch": 100
    },
    "BLAST": {
-    "touched": 164,
-    "first_touch": 80,
+    "touched": 166,
+    "first_touch": 81,
     "booked_last_touch": 65
    }
   },
@@ -394,29 +394,17 @@
   "note": "booked = booked on/after a touch, credited to the last touch before booking; existing patients book anyway, so this is correlation, not lift"
  },
  "insights": {
-  "day": "2026-12-04",
+  "day": "2026-12-05",
   "channels": {
    "facebook": {
     "clicks": 18.0,
-    "comments": 91.0,
-    "fans": 1522.0,
+    "comments": 0.0,
     "followers": 1522.0,
-    "impressions": 419.0,
+    "impressions": 420.0,
     "likes": 6.0,
-    "post_clicks": 1057.0,
-    "post_media_view": 21981.0,
-    "post_total_media_view_unique": 0.0,
-    "reach": 234.0,
-    "reactions": 917.0,
-    "shares": 5.0,
+    "reach": 235.0,
+    "shares": 0.0,
     "views": 0.0
-   },
-   "instagram": {
-    "comments": 7.0,
-    "followers_count": 100.0,
-    "follows_count": 11.0,
-    "likes": 300.0,
-    "media_count": 17.0
    },
    "linkedin": {
     "clicks": 94.0,
