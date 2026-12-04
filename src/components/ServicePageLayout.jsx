@@ -49,7 +49,7 @@ function FitCards({ items }) {
             <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
                 {items.map((it, k) => (
                     <article className="spx-fit-card" key={it.h}>
-                        <ServiceIcon name={it.icon} size={52} className="spx-fit-icon" />
+                        <ServiceIcon name={it.icon} size={60} className="spx-fit-icon" />
                         <div className="spx-fit-body">
                             <h3>{it.h}</h3>
                             <p>{it.p}</p>
@@ -265,7 +265,7 @@ export default function ServicePageLayout({
                     <div className="spx-expect">
                         {expect.map((e) => (
                             <div className="spx-expect-col" key={e.h} data-reveal>
-                                <ServiceIcon name={e.icon} size={36} className="spx-expect-icon" />
+                                <ServiceIcon name={e.icon} size={52} className="spx-expect-icon" />
                                 <h3>{e.h}</h3>
                                 <p>{e.p}</p>
                             </div>
@@ -392,7 +392,7 @@ export default function ServicePageLayout({
                     margin: 0; border-radius: 20px; overflow: hidden; background: #FCFDFD;
                     border: 1px solid var(--hl); display: flex; flex-direction: column;
                 }
-                .spx-fit-icon { color: var(--color-primary-deep); margin: 28px 26px 0; }
+                .spx-fit-icon { flex: none; margin: 26px 26px 0; }
                 .spx-fit-card { background: #fff; box-shadow: 0 1px 2px rgba(16,42,51,0.04); }
                 .spx-fit-body { padding: 18px 26px 28px; }
                 .spx-fit-body h3 {
@@ -501,7 +501,7 @@ export default function ServicePageLayout({
                 .spx-expect { margin-top: 40px; border-top: 1px solid var(--hl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
                 .spx-expect-col { padding: 36px 36px 8px; border-left: 1px solid var(--hl); }
                 .spx-expect-col:first-child { padding-left: 0; border-left: 0; }
-                .spx-expect-icon { color: var(--color-primary-deep); margin-bottom: 14px; display: block; }
+                .spx-expect-icon { margin-bottom: 18px; display: block; }
                 .spx-expect-col h3 {
                     font-family: var(--font-accent); font-style: italic; font-weight: 500; font-size: 1.6rem;
                     letter-spacing: -0.01em; color: var(--color-text-charcoal); margin: 0 0 10px;
@@ -565,6 +565,7 @@ export default function ServicePageLayout({
                 @media (max-width: 768px) {
                     .spx-sec, .spx-mid, .sp-faq { padding: 56px 0; }
                     .spx-fit-rail { margin-top: 40px; gap: 14px; }
+                    .spx-fit-icon { margin: 22px 20px 0; }
                     .spx-fit-body { padding: 18px 20px 22px; }
                     .spx-fit-body h3 { font-size: 1.3rem; }
                     .spx-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
@@ -585,9 +586,9 @@ export default function ServicePageLayout({
                     .spx-hero-scrim { display: none; }
                     .spx-hero-copy { position: static; transform: none; padding-top: 28px; }
                     .spx-expect { display: block; border-top: 0; margin-top: 20px; }
-                    .spx-expect-col { display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; padding: 18px 0; border-left: 0; border-top: 1px solid var(--hl); }
+                    .spx-expect-col { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; padding: 18px 0; border-left: 0; border-top: 1px solid var(--hl); }
                     .spx-expect-col:first-child { padding-left: 0; }
-                    .spx-expect-icon { grid-row: span 2; margin: 2px 0 0; }
+                    .spx-expect-icon { grid-row: span 2; margin: 2px 0 0; width: 48px; height: 48px; }
                     .spx-expect-col h3 { margin-bottom: 4px; }
                     .spx-review-rail { gap: 14px; }
                     .spx-review { padding: 22px 22px 18px; gap: 16px; }
