@@ -10,7 +10,7 @@ import reviewData from '../data/google-reviews.json';
  */
 const norm = (s) => s.replace(/[’']/g, "'").replace(/\s+/g, ' ').trim();
 
-function resolve(item) {
+export function resolve(item) {
     const author = typeof item === 'string' ? item : item.author;
     const r = reviewData.reviews.find((x) => x.author === author);
     if (!r) return null;

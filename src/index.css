@@ -210,6 +210,8 @@ a {
   color: var(--color-primary-teal);
 }
 
+.header-book.btn-outline { background: transparent; }
+
 .btn-outline:hover {
   background: var(--color-primary-teal);
   color: white;

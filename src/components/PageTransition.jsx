@@ -1,15 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { isFirstPaint } from '../lib/firstPaint';
 
-const PageTransition = ({ children }) => {
+// True until the first routed page of this visit has mounted.
+let firstRoute = true;
+
+const PageTransition = ({ children, instantOnLoad = false }) => {
   // Check if we are going to a dark page
   // No dark pages remain after the 8 Sep 2026 design sweep — every route
   // opens light, so the transition ground is always the page ground.
   // A pre-rendered page is already on screen — fading it in from opacity:0
   // would be the browser un-painting the design it just showed. Route changes
   // after hydration still animate.
-  const [wasPrerendered] = useState(() => isFirstPaint());
+  // Service pages (instantOnLoad): on the page the visitor lands on there is
+  // nothing to transition from, and the 0.5s fade only delayed the hero photo.
+  // Moving between pages afterwards still animates.
+  const [wasPrerendered] = useState(() => isFirstPaint() || (instantOnLoad && firstRoute));
+  useEffect(() => { firstRoute = false; }, []);
 
   return (
     <motion.div

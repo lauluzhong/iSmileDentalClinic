@@ -1,0 +1,461 @@
+{
+  "asOf": "2026-12-03",
+  "source": "OpenDental, completed procedures since 2006; aggregates only",
+  "homepage": {
+    "families": 9716,
+    "strip": [
+      {
+        "value": 17889,
+        "label": "people looked after",
+        "counts": "Distinct patients with any completed procedure since 2006"
+      },
+      {
+        "value": 119823,
+        "label": "visits welcomed",
+        "counts": "Distinct patient-days with completed work (repeat visits counted)"
+      },
+      {
+        "value": 48949,
+        "label": "cleanings, year after year",
+        "counts": "Every completed cleaning since 2006 (repeat cleanings counted)"
+      }
+    ]
+  },
+  "pages": {
+    "check-up-cleaning": {
+      "families": 8493,
+      "strip": [
+        {
+          "value": 8493,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 48949,
+          "label": "cleanings, year after year",
+          "counts": "Every completed cleaning since 2006 (repeat cleanings counted)"
+        },
+        {
+          "value": 16214,
+          "label": "check-ups given",
+          "counts": "Every completed exam: routine, full, problem-focused and consultation"
+        }
+      ]
+    },
+    "fillings": {
+      "families": 5565,
+      "strip": [
+        {
+          "value": 5565,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 43667,
+          "label": "fillings placed",
+          "counts": "Every completed filling (repeat fillings counted)"
+        },
+        {
+          "value": 33339,
+          "label": "teeth mended",
+          "counts": "Distinct teeth that received a filling, each patient's tooth once"
+        }
+      ]
+    },
+    "toothache-emergency": {
+      "families": 5215,
+      "strip": [
+        {
+          "value": 5215,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 9312,
+          "label": "worries looked into",
+          "counts": "Problem-focused exams: a visit made because something was wrong"
+        },
+        {
+          "value": 2085,
+          "label": "root canals done here",
+          "counts": "Distinct teeth given root canal treatment at the clinic, any reason"
+        }
+      ]
+    },
+    "pediatric-dentistry": {
+      "families": 2532,
+      "strip": [
+        {
+          "value": 2532,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 4680,
+          "label": "cleanings for little teeth",
+          "counts": "Every completed child cleaning (repeat cleanings counted)"
+        },
+        {
+          "value": 3937,
+          "label": "children looked after",
+          "counts": "Distinct patients whose first completed visit was before age 18"
+        },
+        {
+          "value": 2401,
+          "label": "teeth sealed",
+          "counts": "Distinct teeth given a sealant, each patient's tooth once"
+        }
+      ]
+    },
+    "crowns-bridges": {
+      "families": 1488,
+      "strip": [
+        {
+          "value": 1488,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 3150,
+          "label": "teeth given a crown",
+          "counts": "Distinct teeth crowned, each patient's tooth once"
+        },
+        {
+          "value": 300,
+          "label": "smiles with gaps closed",
+          "counts": "Distinct patients who had a bridge"
+        }
+      ]
+    },
+    "root-canal": {
+      "families": 1315,
+      "strip": [
+        {
+          "value": 1315,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 2085,
+          "label": "teeth given another chance",
+          "counts": "Distinct teeth given root canal treatment, each patient's tooth once"
+        },
+        {
+          "value": 1495,
+          "label": "people looked after",
+          "counts": "Distinct patients who had root canal treatment"
+        }
+      ]
+    },
+    "wisdom-tooth": {
+      "families": 1282,
+      "strip": [
+        {
+          "value": 1282,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 1928,
+          "label": "wisdom teeth taken out",
+          "counts": "Every extraction of a wisdom tooth"
+        },
+        {
+          "value": 427,
+          "label": "careful surgical removals",
+          "counts": "Wisdom teeth removed under the surgical or impacted extraction codes"
+        }
+      ]
+    },
+    "cosmetic-dentistry": {
+      "families": 1074,
+      "strip": [
+        {
+          "value": 1074,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 1285,
+          "label": "veneers shaped for each smile",
+          "counts": "Every veneer made"
+        },
+        {
+          "value": 992,
+          "label": "smiles brightened",
+          "counts": "Distinct patients who had whitening"
+        }
+      ]
+    },
+    "dentures": {
+      "families": 998,
+      "strip": [
+        {
+          "value": 998,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 2015,
+          "label": "dentures made to measure",
+          "counts": "Every denture made"
+        },
+        {
+          "value": 1174,
+          "label": "people given new teeth",
+          "counts": "Distinct patients who received a denture"
+        }
+      ]
+    },
+    "teeth-whitening": {
+      "families": 892,
+      "strip": [
+        {
+          "value": 892,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 1060,
+          "label": "custom take-home trays",
+          "counts": "Take-home whitening trays made, one per arch"
+        },
+        {
+          "value": 992,
+          "label": "smiles brightened",
+          "counts": "Distinct patients who had whitening"
+        },
+        {
+          "value": 504,
+          "label": "in-clinic sessions",
+          "counts": "Every in-clinic whitening session"
+        }
+      ]
+    },
+    "braces": {
+      "families": 530,
+      "strip": [
+        {
+          "value": 530,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 15859,
+          "label": "visits along the way",
+          "counts": "Distinct patient-days with any orthodontic or retainer work"
+        },
+        {
+          "value": 668,
+          "label": "journeys to straighter teeth",
+          "counts": "Distinct patients who started orthodontic treatment"
+        }
+      ]
+    },
+    "clear-aligners": {
+      "families": 530,
+      "strip": [
+        {
+          "value": 530,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 15859,
+          "label": "visits along the way",
+          "counts": "Distinct patient-days with any orthodontic or retainer work"
+        },
+        {
+          "value": 668,
+          "label": "journeys to straighter teeth",
+          "counts": "Distinct patients who started orthodontic treatment"
+        }
+      ]
+    },
+    "veneers": {
+      "families": 327,
+      "strip": [
+        {
+          "value": 327,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 1285,
+          "label": "veneers shaped for each smile",
+          "counts": "Every veneer made"
+        },
+        {
+          "value": 342,
+          "label": "people who chose veneers",
+          "counts": "Distinct patients who had veneers"
+        }
+      ]
+    },
+    "myofunctional": {
+      "families": 182,
+      "strip": [
+        {
+          "value": 182,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 415,
+          "label": "visits along the way",
+          "counts": "Distinct patient-days with myofunctional treatment"
+        },
+        {
+          "value": 214,
+          "label": "children looked after",
+          "counts": "Distinct children who had myofunctional treatment"
+        }
+      ]
+    },
+    "dental-implants": {
+      "families": 134,
+      "strip": [
+        {
+          "value": 134,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment"
+        },
+        {
+          "value": 218,
+          "label": "missing teeth replaced",
+          "counts": "Distinct implant teeth, each patient's tooth once"
+        },
+        {
+          "value": 139,
+          "label": "smiles restored with implants",
+          "counts": "Distinct patients who had implant treatment"
+        }
+      ]
+    }
+  },
+  "hubs": {
+    "protect": {
+      "strip": [
+        {
+          "value": 48949,
+          "label": "cleanings, year after year",
+          "counts": "Every completed cleaning since 2006 (repeat cleanings counted)",
+          "from": "check-up-cleaning"
+        },
+        {
+          "value": 43667,
+          "label": "fillings placed",
+          "counts": "Every completed filling (repeat fillings counted)",
+          "from": "fillings"
+        },
+        {
+          "value": 2085,
+          "label": "teeth given another chance",
+          "counts": "Distinct teeth given root canal treatment, each patient's tooth once",
+          "from": "root-canal"
+        },
+        {
+          "value": 1928,
+          "label": "wisdom teeth taken out",
+          "counts": "Every extraction of a wisdom tooth",
+          "from": "wisdom-tooth"
+        }
+      ]
+    },
+    "straighten": {
+      "strip": [
+        {
+          "value": 530,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "braces"
+        },
+        {
+          "value": 15859,
+          "label": "visits along the way",
+          "counts": "Distinct patient-days with any orthodontic or retainer work",
+          "from": "braces"
+        },
+        {
+          "value": 668,
+          "label": "journeys to straighter teeth",
+          "counts": "Distinct patients who started orthodontic treatment",
+          "from": "braces"
+        }
+      ]
+    },
+    "replace": {
+      "strip": [
+        {
+          "value": 2015,
+          "label": "dentures made to measure",
+          "counts": "Every denture made",
+          "from": "dentures"
+        },
+        {
+          "value": 300,
+          "label": "smiles with gaps closed",
+          "counts": "Distinct patients who had a bridge",
+          "from": "crowns-bridges"
+        },
+        {
+          "value": 218,
+          "label": "teeth replaced with implants",
+          "counts": "Distinct implant teeth, each patient's tooth once",
+          "from": "dental-implants"
+        }
+      ]
+    },
+    "enhance": {
+      "strip": [
+        {
+          "value": 1074,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "cosmetic-dentistry"
+        },
+        {
+          "value": 1285,
+          "label": "veneers shaped for each smile",
+          "counts": "Every veneer made",
+          "from": "cosmetic-dentistry"
+        },
+        {
+          "value": 992,
+          "label": "smiles brightened",
+          "counts": "Distinct patients who had whitening",
+          "from": "cosmetic-dentistry"
+        }
+      ]
+    },
+    "children": {
+      "strip": [
+        {
+          "value": 2532,
+          "label": "families cared for",
+          "counts": "OpenDental households with at least one member who had this treatment",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 4680,
+          "label": "cleanings for little teeth",
+          "counts": "Every completed child cleaning (repeat cleanings counted)",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 3937,
+          "label": "children looked after",
+          "counts": "Distinct patients whose first completed visit was before age 18",
+          "from": "pediatric-dentistry"
+        },
+        {
+          "value": 2401,
+          "label": "teeth sealed",
+          "counts": "Distinct teeth given a sealant, each patient's tooth once",
+          "from": "pediatric-dentistry"
+        }
+      ]
+    }
+  },
+  "note": "Pages: strip[0] = families cared for (that treatment), rest biggest to smallest. Homepage: families headline + strip. 'counts' says what each figure literally counts; a label must stay true to it (see Website-audit-2026-12-03/number-labels.md). asOf is not shown on the site. Hubs: every figure is copied from the treatment page named in 'from'; no hub-level totals are computed (families cannot be added across treatments)."
+}

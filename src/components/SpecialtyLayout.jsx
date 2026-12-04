@@ -55,7 +55,6 @@ export default function SpecialtyLayout({
     helmet,
     title,
     titleAccent,
-    subline,
     lead,
     image,
     imageAlt,
@@ -99,12 +98,11 @@ export default function SpecialtyLayout({
                 </div>
             </section>
 
-            {(leadRest || (numbers && numbers.length) || subline) && (
+            {(leadRest || (numbers && numbers.length)) && (
                 <section className="svc-body sp-lead-rest">
                     <div className="container">
                         {leadRest && <p>{leadRest}</p>}
                         <ServiceNumbers lines={numbers} />
-                        {subline && <p className="sp-meta">{subline}</p>}
                     </div>
                 </section>
             )}
@@ -164,16 +162,6 @@ export default function SpecialtyLayout({
 
             <Style>{`
                 .specialty-page { padding-top: 0; }
-
-                /* ---------- moved-out lead + meta ---------- */
-                .sp-meta {
-                    margin: 18px 0 0 !important;
-                    font-family: var(--font-heading);
-                    font-weight: 600;
-                    font-size: var(--fs-small) !important;
-                    letter-spacing: 0.04em;
-                    color: var(--color-text-grey) !important;
-                }
 
                 /* ---------- features: hairline rows, no icons ---------- */
                 .sp-science { padding: var(--space-section-lg) 0 0; }

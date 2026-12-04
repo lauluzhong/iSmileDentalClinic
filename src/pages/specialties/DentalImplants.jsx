@@ -1,6 +1,9 @@
 import { Helmet } from 'react-helmet-async';
 import React, { useEffect } from 'react';
-import SpecialtyLayout from '../../components/SpecialtyLayout';
+import ServicePageLayout from '../../components/ServicePageLayout';
+
+// Stable object so the layout's video probe effect does not re-run each render.
+const VIDEO = { src: '/videos/implant-loop.mp4', poster: '/videos/implant-poster.png', label: 'An implant is placed in the jaw, then a crown is fitted on top' };
 import { specialtyFor, fillStats } from '../../data/serviceSeo';
 import reviewStats from '../../data/review-stats.json';
 
@@ -14,8 +17,8 @@ const DentalImplants = () => {
     const faqs = seo.faqs.map(f => ({ q: fillStats(f.q, reviewStats), a: fillStats(f.a, reviewStats) }));
 
     return (
-        <SpecialtyLayout
-            reviews={[{"author": "Christina Phang", "excerpt": "3 implants done in a jiffy and very well done too"}, {"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}]}
+        <ServicePageLayout
+            reviews={['Christina Phang', 'mike ngui', 'Adeline Chia']}
             helmet={(
                 <Helmet>
                     <title>{fillStats(seo.title, reviewStats)}</title>
@@ -24,36 +27,46 @@ const DentalImplants = () => {
                 </Helmet>
             )}
             image="/images/service_replace.png"
-            imagePosition="70% 30%"
+            heroImage="/images/services/implants-hero-v4"
+            imagePosition="58% 20%"
             title="Dental Implants"
             titleAccent="Implants"
-            subline="Dental Implants in Petaling Jaya"
-            lead="A dental implant is a titanium screw placed surgically into your jawbone, where it functions as an artificial tooth root. After a healing period called osseointegration, a crown is attached to give you a replacement tooth that looks, feels, and functions like a natural one."
-            scienceTitle="The Science & Tech"
-            scienceIntro="We use Grade 5 Titanium for implants, a highly biocompatible material that the body readily accepts."
-            features={[
-                {
-                    h4: 'Bio-compatibility',
-                    p: 'Grade 5 Titanium promotes healthy bone growth and integration, minimizing the risk of rejection.',
-                },
-                {
-                    h4: 'Osseointegration',
-                    p: 'The biological process where bone cells grow directly onto the surface of the implant, creating a structural bond that mimics the strength of natural tooth roots.',
-                },
+            lead="Missing a tooth? An implant gives you a new tooth that looks, feels and works like a natural one."
+            ctaButtonLabel="I'd like an assessment"
+            fitTitle="Is this for you?"
+            fitAccent="for you?"
+            fit={[
+                { icon: 'tooth-gap', h: 'A missing tooth', p: 'An implant fills the gap. Nothing is attached to the teeth next to it, so they are left untouched.' },
+                { icon: 'loose-denture', h: 'A loose denture', p: 'Implants can hold a denture so it stays put, instead of relying on fit alone.' },
+                { icon: 'extraction', h: 'A tooth that must come out', p: 'We plan what replaces it from the start, so you know the next steps.' },
             ]}
-            workflowTitle="Clinical Workflow"
-            workflow={[
-                { text: 'CBCT 3D Bone Density Analysis' },
-                { text: 'Surgical Implant Placement (Fixtures)' },
-                { text: 'Osseointegration Healing Phase (typically several months)' },
-                { text: 'Abutment Attachment & Soft Tissue Shaping' },
-                { text: 'Final Porcelain Crown / Prosthesis Placement' },
+            howTitle="How it works"
+            howAccent="works"
+            howIntro="What happens, step by step."
+            video={VIDEO}
+            explainer="/videos/implant-explainer"
+            steps={[
+                { short: '3D scan' },
+                { short: 'Prep work' },
+                { short: 'Post placed' },
+                { short: 'Bonds over months' },
+                { short: 'Crown fitted' },
             ]}
+            expectTitle="What to expect"
+            expectAccent="expect"
+            compareText="Still deciding between an implant, a bridge or a denture?"
+            compareLink="Compare your options"
+            compareHref="/services/replace"
+            expect={[
+                { icon: 'time', h: 'Time', p: 'A staged treatment over a period of months, because the bone needs time to heal around the implant.' },
+                { icon: 'comfort', h: 'Comfort', p: 'Placement is normally carried out under local anaesthetic. Some soreness afterwards is common and is usually managed with ordinary pain relief.' },
+                { icon: 'assessment', h: 'Cost', p: 'Decided at your assessment. We explain it before anything begins.' },
+            ]}
+            midText="Not sure if an implant suits you? Come in and we will look together."
             faqs={faqs}
             faqIdPrefix="dental-implants"
             faqAnalyticsLabel="specialty-dental-implants"
             ctaTitle="Consult with our specialists today"
-            ctaAccent="today"
             ctaText="Get a professional assessment based on your unique dental structure."
             bookingLabel="Interested in Dental Implants"
             bookingSource="specialty-dental-implants"

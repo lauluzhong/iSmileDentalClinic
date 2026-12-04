@@ -4,10 +4,13 @@ import { Routes, Route, Link, useParams, useLocation } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
-import HeroPhoto from '../components/HeroPhoto';
-import ReviewQuotes from '../components/ReviewQuotes';
-import ServiceNumbers from '../components/ServiceNumbers';
-import { Reveal, FadeIn } from '../components/Reveal';
+import FaqAccordion from '../components/FaqAccordion';
+import { ReviewCards, SpxStyle, BrandStrip, heroPlaceholderStyle } from '../components/ServicePageLayout';
+import { brandsFor } from '../data/brands';
+import { HERO_SIZES, heroSrcSet, heroFallback, hubHero } from '../data/heroImages';
+import useReveal from '../components/useReveal';
+import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
+import { serviceContentFor } from '../data/serviceContent/index.js';
 import Style from '../components/Style';
 import { servicesData } from '../data/servicesData';
 import ServicesLanding from './ServicesLanding';
@@ -23,11 +26,17 @@ const RootCanalTreatment = lazy(() => import('./specialties/RootCanalTreatment')
 const MyofunctionalOrthodontics = lazy(() => import('./specialties/MyofunctionalOrthodontics'));
 const CosmeticDentistry = lazy(() => import('./specialties/CosmeticDentistry'));
 const PediatricDentistry = lazy(() => import('./specialties/PediatricDentistry'));
+const CheckUpCleaning = lazy(() => import('./specialties/CheckUpCleaning'));
+const Braces = lazy(() => import('./specialties/Braces'));
+const CrownsBridges = lazy(() => import('./specialties/CrownsBridges'));
+const Fillings = lazy(() => import('./specialties/Fillings'));
+const ToothacheEmergency = lazy(() => import('./specialties/ToothacheEmergency'));
+const Veneers = lazy(() => import('./specialties/Veneers'));
+const Dentures = lazy(() => import('./specialties/Dentures'));
 
 // Lazy-loaded Location Pages
 const DamansaraJaya = lazy(() => import('./locations/DamansaraJaya'));
 
-import ServiceGuide from '../components/ServiceGuide';
 
 // The one serif-italic accent phrase per headline (design contract). The data
 // strings stay untouched; the accent is a render-time split so the visible
@@ -39,29 +48,15 @@ const HERO_ACCENTS = {
     enhance: 'Dream Smile.',
     children: 'Smiles & Airways.'
 };
-// Owner-approved all-time figures (rounded up), one line per service a hub
-// covers. Rendered static under the hub lead by ServiceNumbers.
-const HUB_NUMBERS = {
-    protect: ['45,000+ fillings to stop decay before it turns into toothache'],
-    straighten: ['600+ people have straightened their teeth with us'],
-    replace: [
-        '3,000+ crowns to protect cracked and weak teeth, so patients can bite and chew with confidence',
-        '2,000+ dentures made so patients can eat, speak and smile comfortably again'
-    ],
-    enhance: [
-        '1,000+ patients have whitened their teeth with us',
-        '1,200+ veneers made to fix chips, gaps and stains'
-    ],
-    children: ['4,000+ children have had their check-ups with us, many since their first tooth']
-};
 // Verbatim Google review lines (src/data/google-reviews.json) that match the
-// hub and name no dentist. Only the children hub has one today; never invent.
+// hub. The cards show the whole review via wholeReview(), which swaps any
+// dentist name for "…". Children: the three that speak about children (round 14).
 const HUB_REVIEWS = {
     protect: ["Kah Mun Hew", {"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}],
     straighten: [{"author": "Angie Ng", "excerpt": "…detailed in explaining every procedure and solution to my dental (braces) problem."}, "YP Phang"],
     replace: [{"author": "Christina Phang", "excerpt": "3 implants done in a jiffy and very well done too"}, {"author": "Anson Chow", "excerpt": "…helped my wife with her denture, and the fit and function are perfect."}],
     enhance: [{"author": "Max Loh", "excerpt": "…having a brighter smile has definitely helped my confidence when meeting with clients."}, {"author": "Sue Lynn Tiong", "excerpt": "…creating natural-looking veneers, they consistently deliver. Treatment approach is holistic and focused on long-term oral health"}],
-    children: ["Lydia Ng"],
+    children: ["Lydia Ng", "Gayatri Raja Mohan", "Sian Huey Quah"],
 };
 const EXPERIENCE_ACCENTS = {
     protect: 'Long-Term Care',
@@ -82,6 +77,7 @@ const withAccent = (text, accent) => {
 const ServiceHub = () => {
     const { openBooking } = useBooking();
     const { category } = useParams();
+    const rootRef = useReveal();
     const location = useLocation();
 
     // Handle hash scrolling from footer link
@@ -107,85 +103,115 @@ const ServiceHub = () => {
 
     if (!data) return <div className="container section-padding">Service not found</div>;
 
-    // Focal point for each category photo (was the hero background-position)
-    const getImgPosition = (cat) => {
-        const positions = {
-            protect: '60% 30%',
-            straighten: 'center 25%',
-            children: 'center 30%',
-            enhance: 'center 30%',
-            replace: '70% 30%'
-        };
-        return positions[cat] || 'center center';
+    // Focal point of each hub hero photo (v4, served 1024 to 3072 wide): [desktop, phone].
+    const HERO_POS = {
+        protect: ['50% 70%', '61% 50%', 1.08, 1],
+        straighten: ['50% 85%', '59% 50%', 1, 1],
+        replace: ['50% 70%', '53% 50%', 1.22, 1],
+        enhance: ['50% 70%', '56% 50%', 1.1, 1],
+        children: ['50% 75%', '55% 50%', 1.15, 1.2],
     };
+    // Zoom (desktop from the top-left, phone from the top) nudges the people
+    // away from the words: right on desktop, down on phone.
+    const [posDesktop, posPhone, zoomDesktop, zoomPhone] = HERO_POS[category] || ['50% 50%', '50% 50%', 1, 1];
 
     // SEO data for each service category
     const seoData = {
-        protect: { title: "Root Canal & Wisdom Tooth Surgery, PJ | iSmile", desc: "Protect & repair your teeth at iSmile Damansara Jaya, Petaling Jaya — check-ups, root canal treatment & wisdom tooth surgery. WhatsApp us to book.", canonical: "https://ismile.com.my/services/protect" },
-        straighten: { title: "Braces & Clear Aligners in Petaling Jaya | iSmile", desc: "Straighten your teeth at our Damansara Jaya clinic — braces & clear aligners for adults and teens. Rated 4.8★ on Google. WhatsApp us to book.", canonical: "https://ismile.com.my/services/straighten" },
-        replace: { title: "Dental Implants & Dentures in Petaling Jaya | iSmile", desc: "Replace missing teeth at iSmile Damansara Jaya — implants, bridges & dentures from a family practice serving PJ since 2006. WhatsApp us to book.", canonical: "https://ismile.com.my/services/replace" },
-        enhance: { title: "Teeth Whitening & Veneers in Petaling Jaya | iSmile", desc: "Cosmetic dentistry at our Damansara Jaya clinic — teeth whitening, veneers & smile makeovers. Rated 4.8★ from 91 Google reviews. WhatsApp us to book.", canonical: "https://ismile.com.my/services/enhance" },
-        children: { title: "Children's Dentistry in Petaling Jaya | iSmile", desc: "Children's dental care in Damansara Jaya, PJ — first visits, check-ups & preventive care from a family practice since 2006. WhatsApp us to book.", canonical: "https://ismile.com.my/services/children" }
+        protect: { title: "Root Canal & Wisdom Tooth Surgery, PJ | iSmile", desc: "Protect & repair your teeth at iSmile Damansara Jaya, Petaling Jaya, check-ups, root canal treatment & wisdom tooth surgery. WhatsApp us to book.", canonical: "https://ismile.com.my/services/protect" },
+        straighten: { title: "Braces & Clear Aligners in Petaling Jaya | iSmile", desc: "Straighten your teeth at our Damansara Jaya clinic, braces & clear aligners for adults and teens. Rated 4.8★ on Google. WhatsApp us to book.", canonical: "https://ismile.com.my/services/straighten" },
+        replace: { title: "Dental Implants & Dentures in Petaling Jaya | iSmile", desc: "Replace missing teeth at iSmile Damansara Jaya, implants, bridges & dentures from a family practice serving PJ since 2006. WhatsApp us to book.", canonical: "https://ismile.com.my/services/replace" },
+        enhance: { title: "Teeth Whitening & Veneers in Petaling Jaya | iSmile", desc: "Cosmetic dentistry at our Damansara Jaya clinic, teeth whitening, veneers & smile makeovers. WhatsApp us to book.", canonical: "https://ismile.com.my/services/enhance" },
+        children: { title: "Children's Dentistry in Petaling Jaya | iSmile", desc: "Children's dental care in Damansara Jaya, PJ, first visits, check-ups & preventive care from a family practice since 2006. WhatsApp us to book.", canonical: "https://ismile.com.my/services/children" }
     };
-    const seo = seoData[category] || { title: "Dental Services in Petaling Jaya | iSmile Dental Clinic", desc: "Comprehensive family dental care in Damansara Jaya, Petaling Jaya — from check-ups to implants. WhatsApp us to book.", canonical: "https://ismile.com.my/services" };
+    const seo = seoData[category] || { title: "Dental Services in Petaling Jaya | iSmile Dental Clinic", desc: "Comprehensive family dental care in Damansara Jaya, Petaling Jaya, from check-ups to implants. WhatsApp us to book.", canonical: "https://ismile.com.my/services" };
 
     const benefitsList = data.experience.benefits || null;
     const comparisonList = data.experience.comparison || null;
 
+    // The hub FAQ (round 15): the consolidated questions in
+    // src/data/serviceContent/. The crawler block and FAQPage data are
+    // built from the same list.
+    const hubFaqs = serviceContentFor(`services/${category}`).faqs;
+    const strip = hubNumbers(category);
+    const img = hubHero(category);
+
     return (
-        <div className="service-hub">
+        <div className="service-hub spx" ref={rootRef}>
             <Helmet>
                 <title>{seo.title}</title>
                 <meta name="description" content={seo.desc} />
                 <link rel="canonical" href={seo.canonical} />
             </Helmet>
 
-            {/* Hero — the shared service-page hero: title, lead, one button, real photo */}
-            <section className="svc-hero hub-hero-light">
-                <div className="container svc-hero-grid">
-                    <div className="svc-hero-copy">
-                        <h1 className="svc-hero-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
-                        <p className="svc-hero-lead">{data.description}</p>
-                        <div className="svc-hero-action">
-                            <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
-                        </div>
+            {/* Hero: the treatment-page hero, words on the photo */}
+            <section className="spx-hero">
+                <div className="spx-hero-media" style={heroPlaceholderStyle(img, posDesktop)}>
+                    <picture>
+                        <source type="image/webp" srcSet={heroSrcSet(img, 'webp')} sizes={HERO_SIZES} />
+                        <img
+                            className="hub-hero-img"
+                            src={heroFallback(img)}
+                            srcSet={heroSrcSet(img, 'jpg')}
+                            sizes={HERO_SIZES}
+                            alt={data.displayTitle}
+                            width="3072"
+                            height="2048"
+                            style={{ '--pos': posDesktop, '--pos-m': posPhone, '--zoom': zoomDesktop, '--zoom-m': zoomPhone }}
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                    </picture>
+                    <div className="spx-hero-scrim" aria-hidden="true" />
+                </div>
+                <div className="container spx-hero-copy">
+                    <h1 className="svc-hero-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
+                    <p className="svc-hero-lead">{data.description}</p>
+                    <div className="svc-hero-action">
+                        <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
                     </div>
-                    <HeroPhoto
-                        src={`/images/service_${category}.png`}
-                        alt={data.displayTitle}
-                        position={getImgPosition(category)}
-                    />
                 </div>
             </section>
-            <div className="container hub-numbers-wrap">
-                <ServiceNumbers lines={HUB_NUMBERS[category]} className="hub-numbers" />
-            </div>
 
-            {/* Key Services — hairline rows — and the Tier 1 spotlight */}
-            <div className="container hub-services-section">
-                <FadeIn>
-                    <h2 className="system-title hub-services-title">Key Services</h2>
-                    <ul className="hub-service-list">
+            {/* Exact figures, full-bleed band (same component as the treatment pages) */}
+            {strip && (
+                <section className="tn-section hub-numbers-band" aria-label="iSmile in numbers">
+                    <StatsBand items={strip} />
+                    <TrustStyle />
+                </section>
+            )}
+
+            <BrandStrip brands={brandsFor(`services/${category}`)} />
+
+            <ReviewCards authors={HUB_REVIEWS[category]} />
+
+            {/* Key Services: hairline rows linking to the treatment pages, then the spotlight */}
+            <section className="hub-services-section spx-band-tint">
+                <div className="container">
+                    <h2 className="section-title hub-services-title" data-reveal>Key <em>Services</em></h2>
+                    <ul className="hub-service-list" data-reveal-group>
                         {data.services.map((item, i) => (
                             <li key={i} className="hub-service-row">
-                                <div className="hub-service-main">
-                                    {item.path ? (
-                                        <Link to={item.path} className="hub-service-name hub-service-name-link">
-                                            {item.name}
-                                            <ArrowUpRight size={16} className="hub-service-arrow" />
-                                        </Link>
-                                    ) : (
-                                        <span className="hub-service-name">{item.name}</span>
-                                    )}
-                                    <p className="hub-service-desc">{item.desc}</p>
-                                </div>
+                                {item.path ? (
+                                    <Link to={item.path} className="hub-service-main hub-service-link">
+                                        <span className="hub-service-text">
+                                            <span className="hub-service-name">{item.name}</span>
+                                            <span className="hub-service-desc">{item.desc}</span>
+                                        </span>
+                                        <ArrowUpRight size={20} className="hub-service-arrow" aria-hidden="true" />
+                                    </Link>
+                                ) : (
+                                    <div className="hub-service-main">
+                                        <span className="hub-service-text">
+                                            <span className="hub-service-name">{item.name}</span>
+                                            <span className="hub-service-desc">{item.desc}</span>
+                                        </span>
+                                    </div>
+                                )}
                             </li>
                         ))}
                     </ul>
-                </FadeIn>
 
-                <FadeIn delay={0.15}>
-                    <div className="hub-tier1">
+                    <div className="hub-tier1" data-reveal>
                         <Link to={data.tier1.path} className="hub-tier1-title-link">
                             <h3 className="hub-tier1-title">{data.tier1.title}</h3>
                         </Link>
@@ -194,23 +220,19 @@ const ServiceHub = () => {
                             Learn More <ArrowRight size={16} />
                         </Link>
                     </div>
-                </FadeIn>
-            </div>
+                </div>
+            </section>
 
-            {/* Experience — title + lead on the left, hairline list on the right */}
-            <div className="hub-experience">
+            {/* Experience: title + lead on the left, hairline list on the right */}
+            <section className="hub-experience spx-band-white">
                 <div className="container hub-experience-grid">
                     <div className="hub-experience-copy">
-                        <Reveal width="100%">
-                            <h2 className="system-title">{withAccent(data.experience.title, EXPERIENCE_ACCENTS[category])}</h2>
-                        </Reveal>
-                        <Reveal delay={0.15} width="100%">
-                            <p className="hub-experience-lead">{data.experience.desc}</p>
-                        </Reveal>
+                        <h2 className="section-title" data-reveal>{withAccent(data.experience.title, EXPERIENCE_ACCENTS[category])}</h2>
+                        <p className="hub-experience-lead" data-reveal>{data.experience.desc}</p>
                     </div>
                     <div className="hub-experience-list-wrap">
                         {benefitsList && (
-                            <ul className="hub-experience-list">
+                            <ul className="hub-experience-list" data-reveal-group>
                                 {benefitsList.map((feat, i) => (
                                     <li key={i} className="hub-experience-item">{feat}</li>
                                 ))}
@@ -218,8 +240,8 @@ const ServiceHub = () => {
                         )}
                         {comparisonList && (
                             <>
-                                <h3 className="hub-comparison-title">{data.experience.visualTitle}</h3>
-                                <ul className="hub-experience-list">
+                                <h3 className="hub-comparison-title" data-reveal>{data.experience.visualTitle}</h3>
+                                <ul className="hub-experience-list" data-reveal-group>
                                     {comparisonList.map((row, i) => (
                                         <li key={i} className="hub-experience-item">
                                             <strong>{row.label}:</strong> {row.text}
@@ -230,143 +252,130 @@ const ServiceHub = () => {
                         )}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <ReviewQuotes authors={HUB_REVIEWS[category]} />
-
-            <ServiceGuide category={category} />
+            {/* FAQ: heading on the left (sticky on desktop), accordion on the right */}
+            {hubFaqs.length > 0 && (
+                <section className="hub-faq spx-band-tint" aria-labelledby="hub-faq-heading">
+                    <div className="container hub-faq-grid">
+                        <div className="hub-faq-head">
+                            <h2 id="hub-faq-heading" className="section-title" data-reveal>Common <em>questions</em></h2>
+                            <p className="hub-faq-intro" data-reveal>What patients ask us most. Tap a question to open it.</p>
+                        </div>
+                        <FaqAccordion
+                            items={hubFaqs}
+                            idPrefix={`service-${category}`}
+                            analyticsLabel={`service-hub-${category}`}
+                            reveal
+                        />
+                    </div>
+                </section>
+            )}
 
             {/* CTA */}
-            <div className="container hub-cta">
-                <FadeIn>
+            <section className="sp-cta hub-cta spx-band-white">
+                <div className="container" data-reveal-group>
                     <h2 className="statement">Ready for a <em>healthier smile?</em></h2>
                     <div className="hub-cta-action">
                         <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-cta")}>Book Consultation</Button>
                     </div>
-                </FadeIn>
-            </div>
+                </div>
+            </section>
 
             <RelatedReading pathKey={`services/${category}`} />
 
+            <SpxStyle />
             <Style>{`
-                .hub-numbers-wrap .hub-numbers { max-width: var(--measure); }
+                .hub-hero-img { object-position: var(--pos); transform: scale(var(--zoom, 1)); transform-origin: 0% 0%; }
+                /* Keep the words in the empty left of the photo, off the people. */
+                @media (min-width: 769px) { .service-hub .svc-hero-lead { max-width: clamp(250px, 22vw, 340px); } }
+                @media (max-width: 768px) {
+                    /* Phone: the people sit low in these photos and the wall above
+                       them is empty, so the words go up there and the button stays
+                       at the bottom. */
+                    .hub-hero-img { object-position: var(--pos-m); transform: scale(var(--zoom-m, 1)); transform-origin: 50% 0%; }
+                    .service-hub .spx-hero-copy { top: 104px !important; bottom: 28px !important; display: flex; flex-direction: column; }
+                    .service-hub .spx-hero-copy .svc-hero-action { margin-top: auto; }
+                    .service-hub .spx-hero-scrim { background: linear-gradient(180deg, rgba(8,28,36,0.62) 0%, rgba(8,28,36,0.42) 26%, rgba(8,28,36,0) 46%, rgba(8,28,36,0) 78%, rgba(8,28,36,0.45) 100%) !important; }
+                }
 
                 /* ---------- Key Services + Tier 1 ---------- */
-                .hub-services-section { padding: var(--space-section-lg) 20px 0; }
-                .hub-services-title { margin-bottom: 8px; }
+                .hub-services-section { padding: var(--space-section-lg) 0; }
                 .hub-service-list {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
+                    list-style: none; padding: 0; margin: 40px 0 0;
                     border-top: 1px solid var(--hairline);
                 }
-                .hub-service-row {
-                    position: relative;
-                    border-bottom: 1px solid var(--hairline);
-                    overflow: hidden;
+                .hub-service-row { border-bottom: 1px solid var(--hairline); }
+                .hub-service-main {
+                    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+                    padding: 22px 4px; min-height: 44px; text-decoration: none;
                 }
-                .hub-service-main { position: relative; z-index: 1; padding: 22px 12px; }
+                .hub-service-text { display: block; min-width: 0; }
                 .hub-service-name {
-                    font-family: var(--font-heading);
-                    font-size: var(--fs-lead);
-                    font-weight: 600;
-                    color: var(--color-text-charcoal);
+                    display: block;
+                    font-family: var(--font-heading); font-size: var(--fs-lead); font-weight: 600;
+                    color: var(--color-text-charcoal); transition: color 200ms ease-out;
                 }
-                .hub-service-name-link {
-                    display: inline-flex;
-                    align-items: center;
-                    gap: 6px;
-                    color: var(--color-primary-deep);
-                    text-decoration: none;
-                }
-                .hub-service-name-link { transition: color 200ms ease-out; }
-                @media (hover: hover) { .hub-service-name-link:hover { color: var(--color-primary-teal); } }
-                .hub-service-arrow { flex-shrink: 0; opacity: 0.7; }
                 .hub-service-desc {
-                    margin: 4px 0 0;
-                    font-size: var(--fs-body);
-                    color: var(--color-text-slate);
-                    line-height: 1.5;
+                    display: block; margin-top: 4px; max-width: 64ch;
+                    font-size: var(--fs-body); color: var(--color-text-slate); line-height: 1.5;
+                }
+                .hub-service-arrow { flex: none; color: var(--color-primary-deep); transition: transform 250ms var(--ease); }
+                @media (hover: hover) {
+                    .hub-service-link:hover .hub-service-name { color: var(--color-primary-deep); }
+                    .hub-service-link:hover .hub-service-arrow { transform: translate(3px, -3px); }
                 }
 
-                .hub-tier1 { padding: 56px 12px 0; max-width: 640px; }
+                .hub-tier1 { padding: 56px 4px 0; max-width: 640px; }
                 .hub-tier1-title-link { text-decoration: none; }
                 .hub-tier1-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-h3);
-                    line-height: 1.2;
-                    letter-spacing: -0.01em;
-                    color: var(--color-text-charcoal);
-                    margin: 0 0 12px;
-                    transition: color 200ms ease-out;
+                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-h3);
+                    line-height: 1.2; letter-spacing: -0.01em; color: var(--color-text-charcoal);
+                    margin: 0 0 12px; transition: color 200ms ease-out;
                 }
                 .hub-tier1-title-link:hover .hub-tier1-title { color: var(--color-primary-deep); }
-                .hub-tier1-desc {
-                    font-size: var(--fs-body);
-                    color: var(--color-text-slate);
-                    line-height: 1.6;
-                    margin: 0 0 20px;
-                }
+                .hub-tier1-desc { font-size: var(--fs-body); color: var(--color-text-slate); line-height: 1.6; margin: 0 0 20px; }
 
                 /* ---------- Experience ---------- */
-                .hub-experience { padding: var(--space-section-lg) 0 0; }
+                .hub-experience { padding: var(--space-section-lg) 0; }
                 .hub-experience-grid {
-                    display: grid;
-                    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                    gap: 60px;
-                    align-items: start;
+                    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                    gap: 60px; align-items: start;
                 }
                 .hub-experience-lead {
-                    font-size: var(--fs-lead);
-                    line-height: 1.65;
-                    color: var(--color-text-slate);
-                    margin: 20px 0 0;
-                    max-width: 90%;
+                    font-size: var(--fs-lead); line-height: 1.65; color: var(--color-text-slate);
+                    margin: 20px 0 0; max-width: 90%;
                 }
                 .hub-comparison-title {
-                    font-family: var(--font-heading);
-                    font-weight: 700;
-                    font-size: var(--fs-body);
-                    letter-spacing: -0.01em;
-                    color: var(--color-text-charcoal);
-                    margin: 0 0 4px;
-                    padding: 0 12px 14px;
+                    font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-body);
+                    letter-spacing: -0.01em; color: var(--color-text-charcoal);
+                    margin: 0 0 4px; padding: 0 12px 14px;
                 }
-                .hub-experience-list {
-                    list-style: none;
-                    padding: 0;
-                    margin: 0;
-                    border-top: 1px solid var(--hairline);
-                }
+                .hub-experience-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--hairline); }
                 .hub-experience-item {
-                    padding: 18px 12px;
-                    border-bottom: 1px solid var(--hairline);
-                    font-size: var(--fs-body);
-                    line-height: 1.55;
-                    color: var(--color-text-charcoal);
+                    padding: 18px 12px; border-bottom: 1px solid var(--hairline);
+                    font-size: var(--fs-body); line-height: 1.55; color: var(--color-text-charcoal);
                 }
                 .hub-experience-item strong { font-weight: 600; }
 
+
                 /* ---------- CTA ---------- */
-                .hub-cta { text-align: center; padding: var(--space-section-lg) 20px; }
                 .hub-cta-action { margin-top: 32px; }
 
                 @media (max-width: 1024px) {
-
-                    .hub-services-section { padding: 48px 16px 0; }
-                    .hub-service-main { padding: 18px 6px; }
+                    .hub-services-section { padding: 56px 0; }
+                    .hub-service-list { margin-top: 24px; }
+                    .hub-service-main { padding: 18px 2px; gap: 14px; }
                     .hub-service-name { font-size: var(--fs-body); }
                     .hub-service-desc { font-size: var(--fs-small); }
-                    .hub-tier1 { padding: 40px 6px 0; }
+                    .hub-tier1 { padding: 40px 2px 0; }
 
-                    .hub-experience { padding: 48px 0 0; }
+                    .hub-experience { padding: 56px 0; }
                     .hub-experience-grid { grid-template-columns: 1fr; gap: 28px; }
                     .hub-experience-lead { max-width: 100%; font-size: var(--fs-body); line-height: 1.55; margin-top: 12px; }
                     .hub-comparison-title { padding: 0 6px 10px; }
                     .hub-experience-item { padding: 14px 6px; font-size: var(--fs-body); }
 
-                    .hub-cta { padding: 56px 16px; }
                 }
             `}</Style>
         </div>
@@ -427,6 +436,41 @@ const Services = () => {
             <Route path="children/pediatric-dentistry" element={(
                 <Suspense fallback={<Loader />}>
                     <PediatricDentistry />
+                </Suspense>
+            )} />
+            <Route path="protect/check-up-cleaning" element={(
+                <Suspense fallback={<Loader />}>
+                    <CheckUpCleaning />
+                </Suspense>
+            )} />
+            <Route path="straighten/braces" element={(
+                <Suspense fallback={<Loader />}>
+                    <Braces />
+                </Suspense>
+            )} />
+            <Route path="protect/crowns-bridges" element={(
+                <Suspense fallback={<Loader />}>
+                    <CrownsBridges />
+                </Suspense>
+            )} />
+            <Route path="protect/fillings" element={(
+                <Suspense fallback={<Loader />}>
+                    <Fillings />
+                </Suspense>
+            )} />
+            <Route path="protect/toothache-emergency" element={(
+                <Suspense fallback={<Loader />}>
+                    <ToothacheEmergency />
+                </Suspense>
+            )} />
+            <Route path="enhance/veneers" element={(
+                <Suspense fallback={<Loader />}>
+                    <Veneers />
+                </Suspense>
+            )} />
+            <Route path="replace/dentures" element={(
+                <Suspense fallback={<Loader />}>
+                    <Dentures />
                 </Suspense>
             )} />
         </Routes>

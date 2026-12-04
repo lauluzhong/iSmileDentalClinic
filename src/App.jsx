@@ -90,7 +90,7 @@ function App() {
               Thus <PageTransition> triggers.
           */}
           <Route path="/dentists/*" element={<PageTransition><Suspense fallback={<Loader />}><Dentists /></Suspense></PageTransition>} />
-          <Route path="/services/*" element={<PageTransition><Suspense fallback={<Loader />}><Services /></Suspense></PageTransition>} />
+          <Route path="/services/*" element={<PageTransition instantOnLoad><Suspense fallback={<Loader />}><Services /></Suspense></PageTransition>} />
           <Route path="/reviews" element={<PageTransition><Suspense fallback={<Loader />}><Reviews /></Suspense></PageTransition>} />
           <Route path="/blog" element={<PageTransition><Suspense fallback={<Loader />}><Blog /></Suspense></PageTransition>} />
           <Route path="/blog/:slug" element={<PageTransition><Suspense fallback={<Loader />}><BlogPost /></Suspense></PageTransition>} />

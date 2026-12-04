@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import Button from '../components/Button';
-import HomeNumbers from '../components/HomeNumbers';
+import { TrustHeadline, StatsBand, TrustStyle, homeNumbers } from '../components/TrustNumbers';
 import { Helmet } from 'react-helmet-async';
 import { Reveal } from '../components/Reveal';
 import reviewStats from '../data/review-stats.json';
@@ -335,6 +335,43 @@ const Home = () => {
                 <span className="ambient-wash" />
             </div>
 
+            {/* Hero load-in (owner, 4 Dec 2026): the hero pieces fade up one after
+                another on landing. Pure CSS on the server-rendered markup, placed
+                BEFORE the hero so it applies on first paint, with no JS and no
+                hydration dependency. This is the owner's exception to the
+                "server-rendered content never plays its entrance" rule, for the
+                homepage hero only. Reduced motion: no animation, all visible. */}
+            <Style>{`
+        @media (prefers-reduced-motion: no-preference) {
+            @keyframes hero-in {
+                from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
+                to { opacity: 1; transform: none; filter: none; }
+            }
+            .hero-title, .hero-content .tn-title, .hero-content .tn-proof, .hero-content .tn-since,
+            .hero-row2-actions, .hero-visual {
+                animation: hero-in 1050ms cubic-bezier(0.16,1,0.3,1) both;
+                animation-delay: calc(var(--hi, 0) * 160ms);
+            }
+            /* Round 15: strictly by height on screen, top first. Desktop:
+               headline, photos (level with it, right), families line,
+               faces and tags, buttons (level with the tags, right), place line. */
+            .hero-title { --hi: 0; }
+            .hero-visual { --hi: 1; }
+            .hero-content .tn-title { --hi: 2; }
+            .hero-content .tn-proof { --hi: 3; }
+            .hero-row2-actions { --hi: 4; }
+            .hero-content .tn-since { --hi: 5; }
+            @media (max-width: 1024px) {
+                /* Phone order: headline, photos, families, tags, place line, buttons. */
+                .hero-visual { --hi: 1; }
+                .hero-content .tn-title { --hi: 2; }
+                .hero-content .tn-proof { --hi: 3; }
+                .hero-content .tn-since { --hi: 4; }
+                .hero-row2-actions { --hi: 5; }
+            }
+        }
+`}</Style>
+
             {/* ============ 1. HERO — the people who will actually treat you ============ */}
             <section className="hero-section">
                 <div className="container hero-container">
@@ -343,47 +380,41 @@ const Home = () => {
                         <h1 className="hero-title">
                             Dental care for <em>every generation.</em>
                         </h1>
-                        <p className="hero-subtitle hero-subtitle-desktop">
-                            From a child's first visit to a grandparent's new smile, iSmile has been the Petaling Jaya dentist whole families stay with for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
-                        <p className="hero-subtitle hero-subtitle-mobile">
-                            The Petaling Jaya family dentist for <strong style={{ fontWeight: 600, color: "var(--color-text-charcoal)" }}>20 years</strong>.
-                        </p>
-                        <div className="hero-actions">
-                            <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
-                        </div>
-                        <div className="hero-trust">
-                            <span className="hero-trust-rule" aria-hidden="true" />
-                            <div className="hero-trust-item">
-                                <div className="hero-trust-stars">
-                                    {[...Array(5)].map((_, i) => <Star key={i} size={14} fill="#E0A500" color="#E0A500" />)}
-                                </div>
-                                <span><strong>{reviewStats.rating}</strong> on Google · {reviewStats.count} reviews</span>
-                            </div>
-                        </div>
+                        {/* Kommons block (owner, 5 Dec 2026; round 10: sits right
+                            under the copy, its last line is the floor of the hero). */}
+                        <TrustHeadline families={homeNumbers.families} />
                     </div>
 
-                    <div className="hero-visual">
-                        {/* The moving mosaic: every dentist plus the words, drifting in
-                            opposite directions. Pauses on hover, drags by hand (mouse or
-                            touch), and the small scrubber underneath jumps anywhere in
-                            the loop. Each portrait opens that dentist's profile. */}
-                        <div className="hero-mosaic" ref={mosaicRef}>
-                            <MosaicRow tiles={MOSAIC_ROW_A} className="mosaic-row-a" />
-                            <MosaicRow tiles={MOSAIC_ROW_B} className="mosaic-row-b" />
+                    <div className="hero-side">
+                        <div className="hero-visual">
+                            {/* The moving mosaic: every dentist plus the words, drifting in
+                                opposite directions. Pauses on hover, drags by hand (mouse or
+                                touch), and the small scrubber underneath jumps anywhere in
+                                the loop. Each portrait opens that dentist's profile. */}
+                            <div className="hero-mosaic" ref={mosaicRef}>
+                                <MosaicRow tiles={MOSAIC_ROW_A} className="mosaic-row-a" />
+                                <MosaicRow tiles={MOSAIC_ROW_B} className="mosaic-row-b" />
+                            </div>
+                            <div className="mosaic-scrub" ref={scrubRef} aria-hidden="true">
+                                <span className="mosaic-scrub-thumb" />
+                            </div>
                         </div>
-                        <div className="mosaic-scrub" ref={scrubRef} aria-hidden="true">
-                            <span className="mosaic-scrub-thumb" />
+                        {/* Book + join link: bottom edge sits on the same floor as
+                            the avatars and rating tags on the left. */}
+                        <div className="hero-row2-actions">
+                            <Button onClick={() => openBooking('', 'hero-cta')}>Book a Visit <ArrowRight size={18} /></Button>
+                            <Link to="/careers" className="hero-join">Learn how to join</Link>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* ============ 1b. NUMBERS — three all-time figures, three switchable designs ============ */}
-            {/* Owner-approved rounded figures (Marketing-numbers/ALL-TIME-NUMBERS.md).
-                One gradient card; the figures roll up once as the card enters
-                view (owner's ask, 3 Nov; this section only). */}
-            <HomeNumbers />
+
+            {/* ============ 1b. NUMBERS — exact all-time figures (site-numbers.json) ============ */}
+            <section className="home-trust" aria-label="iSmile in numbers">
+                <StatsBand items={homeNumbers.strip} />
+                <TrustStyle />
+            </section>
 
             {/* ============ 2. SERVICES — a wide, numbered index on an inset band ============ */}
             <section className="services-section">
@@ -887,7 +918,41 @@ const Home = () => {
 
             .closing-title { font-size: 1.9rem; }
         }
-      `}</Style>
+      
+        /* ---------- 1b. Kommons block + strip (round 10) ----------
+           Two columns of equal height. Left: headline, lead, then the
+           families block. Right: mosaic, then Book + join. The families block
+           and the actions are both pushed to the bottom of their column, so
+           the rating tags and the button share one floor. */
+        .hero-section { flex-direction: column; align-items: stretch !important; justify-content: center; }
+        .hero-section > .container { width: 100%; box-sizing: border-box; }
+        .hero-container { align-items: stretch !important; }
+        .hero-content .tn-proof { margin-top: 20px; }
+        /* Round 13: the families line is told apart from the near-black h1 by
+           colour, not glow: the whole line, figure included, in one slate grey
+           (owner's pick, round 14). */
+        .hero-content .tn-title, .hero-content .tn-title .tn-num { color: var(--color-text-slate); }
+        .hero-row2-actions { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; margin-top: auto; padding-top: 28px; }
+        .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
+        .hero-join:hover { color: var(--color-primary-teal); }
+        .home-trust { padding: 0 0 72px; }
+        .home-trust .tn-band { margin-top: 0; }
+        @media (min-width: 1025px) {
+            /* The hero fills the first screen, so the number strip starts
+               just below it and rolls in on the first scroll. */
+            .hero-section { min-height: 100vh; min-height: 100svh; padding-bottom: 72px !important; }
+            .hero-content, .hero-side { display: flex; flex-direction: column; min-width: 0; }
+            /* Round 13: the h1 starts level with the top of the photos; the
+               families block keeps the floor it shares with the buttons. */
+            .hero-content { justify-content: space-between; }
+        }
+        @media (max-width: 1024px) {
+            .hero-side { display: contents; }
+            .hero-content .tn-head { order: 5; margin-top: 4px; }
+            .hero-row2-actions { order: 6; margin-top: 24px; padding-top: 0; align-items: center; }
+            .home-trust { padding: 8px 0 48px; }
+        }
+`}</Style>
         </div>
     );
 };

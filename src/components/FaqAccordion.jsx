@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Style from './Style';
 
 /**
@@ -17,7 +18,7 @@ import Style from './Style';
  * max-height cap: a capped height silently clips any answer taller than the
  * guess, and some of these run long.
  */
-export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLabel = 'faq' }) {
+export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLabel = 'faq', reveal = false }) {
     const [open, setOpen] = useState(() => new Set());
 
     if (!items.length) return null;
@@ -32,7 +33,7 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
     };
 
     return (
-        <div className="faq-accordion">
+        <div className="faq-accordion" {...(reveal ? { 'data-reveal-group': '' } : {})}>
             {items.map((item, i) => {
                 const isOpen = open.has(i);
                 const answerId = `${idPrefix}-answer-${i}`;
@@ -61,7 +62,24 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
                             className="faq-accordion-panel"
                         >
                             <div className="faq-accordion-panel-inner">
-                                <p>{item.a}</p>
+                                {/* A text answer splits into paragraphs on blank lines;
+                                    an answer written as markup (a link inside) renders as it is. */}
+                                {typeof item.a === 'string'
+                                    ? item.a.split(/\n\s*\n/).map((para) => para.trim()).filter(Boolean).map((para, j) => (
+                                        <p key={j}>{para}</p>
+                                    ))
+                                    : <p>{item.a}</p>}
+                                {Array.isArray(item.links) && item.links.length > 0 && (
+                                    <p className="faq-accordion-more">
+                                        More on this:{' '}
+                                        {item.links.map((l, j) => (
+                                            <React.Fragment key={l.to + j}>
+                                                {j > 0 && ' · '}
+                                                <Link to={l.to}>{l.label}</Link>
+                                            </React.Fragment>
+                                        ))}
+                                    </p>
+                                )}
                             </div>
                         </div>
                     </div>
@@ -151,16 +169,22 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
 
                 .faq-accordion-panel-inner p {
                     margin: 0;
-                    padding: 0 4px 24px;
+                    padding: 0 4px 16px;
                     color: var(--color-text-slate);
                     line-height: 1.7;
                     font-size: 1rem;
                 }
 
+                .faq-accordion-panel-inner p:last-child { padding-bottom: 24px; }
+                .faq-accordion-more { font-size: 0.95rem !important; }
+                .faq-accordion-more a { color: var(--color-primary-deep); font-weight: 600; text-decoration: none; }
+                .faq-accordion-more a:hover { text-decoration: underline; }
+
                 @media (max-width: 1024px) {
                     .faq-accordion { margin-top: 28px; }
                     .faq-accordion-trigger { padding: 16px 2px; font-family: var(--font-body); font-weight: 600; font-size: 0.98rem; line-height: 1.45; }
-                    .faq-accordion-panel-inner p { padding: 0 2px 18px; font-size: 0.95rem; }
+                    .faq-accordion-panel-inner p { padding: 0 2px 14px; font-size: 0.95rem; }
+                    .faq-accordion-panel-inner p:last-child { padding-bottom: 18px; }
                 }
 
                 @media (prefers-reduced-motion: reduce) {
