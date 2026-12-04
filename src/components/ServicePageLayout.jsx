@@ -11,6 +11,7 @@ import reviewData from '../data/google-reviews.json';
 import LoopVideo from './LoopVideo';
 import ServiceIcon from './ServiceIcon';
 import { TrustSection } from './TrustNumbers';
+import useReveal, { REVEAL_CSS } from './useReveal';
 
 /**
  * PILOT treatment-page template (audit 3 Dec 2026, section 3), first used on
@@ -46,7 +47,7 @@ function FitCards({ items }) {
     };
     return (
         <>
-            <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
+            <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll} data-reveal-group>
                 {items.map((it, k) => (
                     <article className="spx-fit-card" key={it.h}>
                         <ServiceIcon name={it.icon} size={68} className="spx-fit-icon" />
@@ -104,7 +105,7 @@ export function ReviewCards({ authors }) {
         <section className="spx-reviews" aria-label="Google reviews">
             <div className="container">
                 <h2 className="section-title" data-reveal>What patients <em>say</em></h2>
-                <div className="spx-rail spx-review-rail">
+                <div className="spx-rail spx-review-rail" data-reveal-group>
                     {picks.map((q) => (
                         <figure key={q.author} className="spx-review">
                             <ReviewText text={q.text} />
@@ -117,33 +118,15 @@ export function ReviewCards({ authors }) {
                         </figure>
                     ))}
                 </div>
-                <Link to="/reviews" className="spx-compare-link spx-all-reviews">Read all reviews <ArrowRight size={16} /></Link>
+                <Link to="/reviews" className="spx-compare-link spx-all-reviews" data-reveal>Read all reviews <ArrowRight size={16} /></Link>
             </div>
         </section>
     );
 }
 
-/** Kommons-style fade-in for [data-reveal] children (shared with the hubs). */
-export function useSpxReveal() {
-    const rootRef = useRef(null);
-    useEffect(() => {
-        const root = rootRef.current;
-        if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
-        const els = [...root.querySelectorAll('[data-reveal]')];
-        els.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in'); });
-        root.classList.add('spx-motion');
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-        }, { threshold: 0.25, rootMargin: '0px 0px -40px 0px' });
-        els.filter((el) => !el.classList.contains('is-in')).forEach((el) => io.observe(el));
-        return () => io.disconnect();
-    }, []);
-    return rootRef;
-}
-
 /** The template's styles, shared with the hub pages (Services.jsx). */
 export function SpxStyle() {
-    return <Style>{SPX_CSS}</Style>;
+    return <Style>{SPX_CSS + REVEAL_CSS}</Style>;
 }
 
 const SPX_CSS = `
@@ -212,13 +195,6 @@ const SPX_CSS = `
                 .spx-hero-copy { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-38%); }
                 .spx-hero-copy .svc-hero-title { max-width: 14ch; }
                 .spx-hero-copy .svc-hero-lead { max-width: 40ch; }
-
-                /* ---------- scroll fade-in (only once JS has armed it) ---------- */
-                .spx-motion [data-reveal] {
-                    transition: opacity 400ms var(--ease), transform 400ms var(--ease), filter 400ms var(--ease);
-                    transition-delay: var(--d, 0ms);
-                }
-                .spx-motion [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(20px); filter: blur(6px); }
 
                 /* ---------- bands: alternate white and the homepage's faint tint ---------- */
                 .spx-reviews { background: #fff; padding-bottom: 32px; }
@@ -506,7 +482,7 @@ export default function ServicePageLayout({
     // blur clearing, 400ms ease-out, ≤80ms stagger, once. Content is visible
     // without JS (the hiding class is only added here) and under reduced
     // motion nothing is hidden. Anything already on screen is marked in first.
-    const rootRef = useSpxReveal();
+    const rootRef = useReveal();
     const book = (where) => openBooking(bookingLabel, `${bookingSource}-${where}`);
     const i = titleAccent ? title.indexOf(titleAccent) : -1;
     const h1 = i === -1 ? title : <>{title.slice(0, i)}<em>{titleAccent}</em>{title.slice(i + titleAccent.length)}</>;
@@ -527,9 +503,9 @@ export default function ServicePageLayout({
                     <div className="spx-hero-scrim" aria-hidden="true" />
                 </div>
                 <div className="container spx-hero-copy">
-                    <h1 className="svc-hero-title" data-reveal>{h1}</h1>
-                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{lead}</p>
-                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
+                    <h1 className="svc-hero-title">{h1}</h1>
+                    <p className="svc-hero-lead">{lead}</p>
+                    <div className="svc-hero-action">
                         <Button onClick={() => book('hero')}>{ctaButtonLabel}</Button>
                     </div>
                 </div>
@@ -549,7 +525,7 @@ export default function ServicePageLayout({
             <section className={`spx-sec spx-band-white spx-how${dark ? ' spx-how--dark' : ''}`}>
                 <div className="container">
                     <h2 className="section-title" data-reveal>{accent(howTitle, howAccent)}</h2>
-                    {howIntro && <p className="spx-intro">{howIntro}</p>}
+                    {howIntro && <p className="spx-intro" data-reveal>{howIntro}</p>}
                     {video ? (
                         <>
                             <div className="spx-how-grid" data-reveal>
@@ -561,16 +537,16 @@ export default function ServicePageLayout({
                                     explainer={clip.explainer}
                                 />
                             </div>
-                            <ol className="spx-stepline">
+                            <ol className="spx-stepline" data-reveal-group>
                                 {steps.map((st, k) => (
                                     <li key={st.short}><span className="spx-stepline-num">{pad(k + 1)}</span>{st.short}</li>
                                 ))}
                             </ol>
                         </>
                     ) : (
-                        <ol className="spx-steprows">
+                        <ol className="spx-steprows" data-reveal-group>
                             {steps.map((st, k) => (
-                                <li key={st.short} data-reveal>
+                                <li key={st.short}>
                                     <span className="spx-steprows-num">{pad(k + 1)}</span>
                                     <div>
                                         <h3>{st.short}</h3>
@@ -586,9 +562,9 @@ export default function ServicePageLayout({
             <section className="spx-sec spx-band-tint">
                 <div className="container">
                     <h2 className="section-title" data-reveal>{accent(expectTitle, expectAccent)}</h2>
-                    <div className="spx-expect">
+                    <div className="spx-expect" data-reveal-group>
                         {expect.map((e) => (
-                            <div className="spx-expect-col" key={e.h} data-reveal>
+                            <div className="spx-expect-col" key={e.h}>
                                 <ServiceIcon name={e.icon} size={52} className="spx-expect-icon" />
                                 <h3>{e.h}</h3>
                                 <p>{e.p}</p>
@@ -599,7 +575,7 @@ export default function ServicePageLayout({
             </section>
 
             {midText && <section className="spx-mid spx-band-white">
-                <div className="container">
+                <div className="container" data-reveal-group>
                     <p>{midText}</p>
                     <Button onClick={() => book('mid')}>{ctaButtonLabel}</Button>
                 </div>
@@ -608,12 +584,12 @@ export default function ServicePageLayout({
             <section className="sp-faq spx-band-tint">
                 <div className="container">
                     <h2 className="section-title" data-reveal>{accent(faqTitle, faqAccent)}</h2>
-                    <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} />
+                    <FaqAccordion items={faqs} idPrefix={faqIdPrefix} analyticsLabel={faqAnalyticsLabel} reveal />
                 </div>
             </section>
 
             <section className="sp-cta spx-band-white">
-                <div className="container">
+                <div className="container" data-reveal-group>
                     {compareText && (
                         <p className="spx-compare">
                             {compareText}{' '}

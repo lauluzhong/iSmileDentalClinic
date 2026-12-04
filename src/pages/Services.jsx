@@ -5,7 +5,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
 import FaqAccordion from '../components/FaqAccordion';
-import { ReviewCards, SpxStyle, useSpxReveal } from '../components/ServicePageLayout';
+import { ReviewCards, SpxStyle } from '../components/ServicePageLayout';
+import useReveal from '../components/useReveal';
 import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
 import { serviceContentFor } from '../data/serviceContent/index.js';
 import Style from '../components/Style';
@@ -128,7 +129,7 @@ const withAccent = (text, accent) => {
 const ServiceHub = () => {
     const { openBooking } = useBooking();
     const { category } = useParams();
-    const rootRef = useSpxReveal();
+    const rootRef = useReveal();
     const location = useLocation();
 
     // Handle hash scrolling from footer link
@@ -156,13 +157,15 @@ const ServiceHub = () => {
 
     // Focal point of each hub hero photo (v3, 1536x1024): [desktop, phone].
     const HERO_POS = {
-        protect: ['50% 70%', '61% 50%'],
-        straighten: ['50% 85%', '59% 50%'],
-        replace: ['50% 70%', '53% 50%'],
-        enhance: ['50% 70%', '56% 50%'],
-        children: ['50% 75%', '55% 50%'],
+        protect: ['50% 70%', '61% 50%', 1.08, 1],
+        straighten: ['50% 85%', '59% 50%', 1, 1],
+        replace: ['50% 70%', '53% 50%', 1.22, 1],
+        enhance: ['50% 70%', '56% 50%', 1.1, 1],
+        children: ['50% 75%', '55% 50%', 1.15, 1.2],
     };
-    const [posDesktop, posPhone] = HERO_POS[category] || ['50% 50%', '50% 50%'];
+    // Zoom (desktop from the top-left, phone from the top) nudges the people
+    // away from the words: right on desktop, down on phone.
+    const [posDesktop, posPhone, zoomDesktop, zoomPhone] = HERO_POS[category] || ['50% 50%', '50% 50%', 1, 1];
 
     // SEO data for each service category
     const seoData = {
@@ -206,7 +209,7 @@ const ServiceHub = () => {
                             alt={data.displayTitle}
                             width="1536"
                             height="1024"
-                            style={{ '--pos': posDesktop, '--pos-m': posPhone }}
+                            style={{ '--pos': posDesktop, '--pos-m': posPhone, '--zoom': zoomDesktop, '--zoom-m': zoomPhone }}
                             loading="eager"
                             fetchpriority="high"
                         />
@@ -214,9 +217,9 @@ const ServiceHub = () => {
                     <div className="spx-hero-scrim" aria-hidden="true" />
                 </div>
                 <div className="container spx-hero-copy">
-                    <h1 className="svc-hero-title" data-reveal>{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
-                    <p className="svc-hero-lead" data-reveal style={{ '--d': '80ms' }}>{data.description}</p>
-                    <div className="svc-hero-action" data-reveal style={{ '--d': '160ms' }}>
+                    <h1 className="svc-hero-title">{withAccent(data.hero, HERO_ACCENTS[category])}</h1>
+                    <p className="svc-hero-lead">{data.description}</p>
+                    <div className="svc-hero-action">
                         <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-hero")}>Book Consultation</Button>
                     </div>
                 </div>
@@ -236,7 +239,7 @@ const ServiceHub = () => {
             <section className="hub-services-section spx-band-tint">
                 <div className="container">
                     <h2 className="section-title hub-services-title" data-reveal>Key <em>Services</em></h2>
-                    <ul className="hub-service-list">
+                    <ul className="hub-service-list" data-reveal-group>
                         {data.services.map((item, i) => (
                             <li key={i} className="hub-service-row">
                                 {item.path ? (
@@ -276,11 +279,11 @@ const ServiceHub = () => {
                 <div className="container hub-experience-grid">
                     <div className="hub-experience-copy">
                         <h2 className="section-title" data-reveal>{withAccent(data.experience.title, EXPERIENCE_ACCENTS[category])}</h2>
-                        <p className="hub-experience-lead" data-reveal style={{ '--d': '80ms' }}>{data.experience.desc}</p>
+                        <p className="hub-experience-lead" data-reveal>{data.experience.desc}</p>
                     </div>
                     <div className="hub-experience-list-wrap">
                         {benefitsList && (
-                            <ul className="hub-experience-list">
+                            <ul className="hub-experience-list" data-reveal-group>
                                 {benefitsList.map((feat, i) => (
                                     <li key={i} className="hub-experience-item">{feat}</li>
                                 ))}
@@ -288,8 +291,8 @@ const ServiceHub = () => {
                         )}
                         {comparisonList && (
                             <>
-                                <h3 className="hub-comparison-title">{data.experience.visualTitle}</h3>
-                                <ul className="hub-experience-list">
+                                <h3 className="hub-comparison-title" data-reveal>{data.experience.visualTitle}</h3>
+                                <ul className="hub-experience-list" data-reveal-group>
                                     {comparisonList.map((row, i) => (
                                         <li key={i} className="hub-experience-item">
                                             <strong>{row.label}:</strong> {row.text}
@@ -308,12 +311,13 @@ const ServiceHub = () => {
                     <div className="container hub-faq-grid">
                         <div className="hub-faq-head">
                             <h2 id="hub-faq-heading" className="section-title" data-reveal>Common <em>questions</em></h2>
-                            <p className="hub-faq-intro">Short answers to what patients ask us most. Tap a question to open it.</p>
+                            <p className="hub-faq-intro" data-reveal>Short answers to what patients ask us most. Tap a question to open it.</p>
                         </div>
                         <FaqAccordion
                             items={hubFaqs}
                             idPrefix={`service-${category}`}
                             analyticsLabel={`service-hub-${category}`}
+                            reveal
                         />
                     </div>
                 </section>
@@ -321,7 +325,7 @@ const ServiceHub = () => {
 
             {/* CTA */}
             <section className="sp-cta hub-cta spx-band-white">
-                <div className="container">
+                <div className="container" data-reveal-group>
                     <h2 className="statement">Ready for a <em>healthier smile?</em></h2>
                     <div className="hub-cta-action">
                         <Button onClick={() => openBooking(`Interested in ${data.title.split("\n")[0]}`, "services-hub-cta")}>Book Consultation</Button>
@@ -334,8 +338,18 @@ const ServiceHub = () => {
             <SpxStyle />
             <Style>{`
                 .hub-numbers-band { padding-top: 8px; }
-                .hub-hero-img { object-position: var(--pos); }
-                @media (max-width: 768px) { .hub-hero-img { object-position: var(--pos-m); } }
+                .hub-hero-img { object-position: var(--pos); transform: scale(var(--zoom, 1)); transform-origin: 0% 0%; }
+                /* Keep the words in the empty left of the photo, off the people. */
+                @media (min-width: 769px) { .service-hub .svc-hero-lead { max-width: clamp(250px, 22vw, 340px); } }
+                @media (max-width: 768px) {
+                    /* Phone: the people sit low in these photos and the wall above
+                       them is empty, so the words go up there and the button stays
+                       at the bottom. */
+                    .hub-hero-img { object-position: var(--pos-m); transform: scale(var(--zoom-m, 1)); transform-origin: 50% 0%; }
+                    .service-hub .spx-hero-copy { top: 104px !important; bottom: 28px !important; display: flex; flex-direction: column; }
+                    .service-hub .spx-hero-copy .svc-hero-action { margin-top: auto; }
+                    .service-hub .spx-hero-scrim { background: linear-gradient(180deg, rgba(8,28,36,0.62) 0%, rgba(8,28,36,0.42) 26%, rgba(8,28,36,0) 46%, rgba(8,28,36,0) 78%, rgba(8,28,36,0.45) 100%) !important; }
+                }
 
                 /* ---------- Key Services + Tier 1 ---------- */
                 .hub-services-section { padding: var(--space-section-lg) 0; }

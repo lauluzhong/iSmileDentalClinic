@@ -17,7 +17,7 @@ import Style from './Style';
  * max-height cap: a capped height silently clips any answer taller than the
  * guess, and some of these run long.
  */
-export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLabel = 'faq' }) {
+export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLabel = 'faq', reveal = false }) {
     const [open, setOpen] = useState(() => new Set());
 
     if (!items.length) return null;
@@ -32,7 +32,7 @@ export default function FaqAccordion({ items = [], idPrefix = 'faq', analyticsLa
     };
 
     return (
-        <div className="faq-accordion">
+        <div className="faq-accordion" {...(reveal ? { 'data-reveal-group': '' } : {})}>
             {items.map((item, i) => {
                 const isOpen = open.has(i);
                 const answerId = `${idPrefix}-answer-${i}`;
