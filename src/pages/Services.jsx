@@ -100,13 +100,14 @@ const HUB_SECTION_QUESTIONS = {
     'Looking after your teeth between visits': 'How do I look after my teeth between visits?',
 };
 // Verbatim Google review lines (src/data/google-reviews.json) that match the
-// hub and name no dentist. Only the children hub has one today; never invent.
+// hub. The cards show the whole review via wholeReview(), which swaps any
+// dentist name for "…". Children: the three that speak about children (round 14).
 const HUB_REVIEWS = {
     protect: ["Kah Mun Hew", {"author": "mike ngui", "excerpt": "My fear of being in the dentist chair has been completely removed by the gentle care I received."}],
     straighten: [{"author": "Angie Ng", "excerpt": "…detailed in explaining every procedure and solution to my dental (braces) problem."}, "YP Phang"],
     replace: [{"author": "Christina Phang", "excerpt": "3 implants done in a jiffy and very well done too"}, {"author": "Anson Chow", "excerpt": "…helped my wife with her denture, and the fit and function are perfect."}],
     enhance: [{"author": "Max Loh", "excerpt": "…having a brighter smile has definitely helped my confidence when meeting with clients."}, {"author": "Sue Lynn Tiong", "excerpt": "…creating natural-looking veneers, they consistently deliver. Treatment approach is holistic and focused on long-term oral health"}],
-    children: ["Lydia Ng"],
+    children: ["Lydia Ng", "Gayatri Raja Mohan", "Sian Huey Quah"],
 };
 const EXPERIENCE_ACCENTS = {
     protect: 'Long-Term Care',
