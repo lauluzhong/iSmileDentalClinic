@@ -1,8 +1,9 @@
 import { useBooking } from '../context/BookingContext';
 import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { ChevronDown, ChevronRight, ChevronLeft, Menu, X } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Button from './Button';
 import Style from './Style';
 const logo = '/logo.png';
@@ -15,12 +16,18 @@ const Header = () => {
     const { openBooking } = useBooking();
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [submenuTop, setSubmenuTop] = useState(0);
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [activeSubmenu, setActiveSubmenu] = useState(null);
     const dropdownOpenTimer = useRef(null);
     const dropdownCloseTimer = useRef(null);
     const dropdownTriggerRefs = useRef({});
     const mobileToggleRef = useRef(null);
+    const mobileSheetRef = useRef(null);
+    const mobileCloseRef = useRef(null);
+    const [portalReady, setPortalReady] = useState(false);
+    const [visitedSubmenu, setVisitedSubmenu] = useState(false);
+    const reduceMotion = useReducedMotion();
     const suppressDropdownFocusOpen = useRef(false);
     const navigate = useNavigate();
     const location = useLocation();
@@ -70,6 +77,64 @@ const Header = () => {
         document.addEventListener('keydown', handleEscape);
         return () => document.removeEventListener('keydown', handleEscape);
     }, [activeDropdown, mobileMenuOpen]);
+
+    // The mobile sheet is portalled to <body>: the scrolled header carries a
+    // backdrop-filter, which would otherwise trap a fixed child inside it.
+    useEffect(() => { setPortalReady(true); }, []);
+
+    // While the sheet is open: lock the page behind it, hide the sticky action
+    // bar, keep Tab inside the sheet, and close if the viewport grows to desktop.
+    useEffect(() => {
+        if (!mobileMenuOpen) return undefined;
+        const root = document.documentElement;
+        const body = document.body;
+        const prev = { root: root.style.overflow, body: body.style.overflow };
+        root.style.overflow = 'hidden';
+        body.style.overflow = 'hidden';
+        root.classList.add('mobile-menu-open');
+
+        const focusTimer = window.setTimeout(() => mobileCloseRef.current?.focus({ preventScroll: true }), 0);
+
+        const trapTab = (event) => {
+            if (event.key !== 'Tab') return;
+            const sheet = mobileSheetRef.current;
+            if (!sheet) return;
+            const items = Array.from(sheet.querySelectorAll('a[href], button:not([disabled])'))
+                .filter((el) => el.getClientRects().length > 0);
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (!sheet.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
+            } else if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        };
+        document.addEventListener('keydown', trapTab);
+
+        const desktop = window.matchMedia('(min-width: 1025px)');
+        const onDesktop = (event) => { if (event.matches) setMobileMenuOpen(false); };
+        desktop.addEventListener?.('change', onDesktop);
+
+        return () => {
+            window.clearTimeout(focusTimer);
+            document.removeEventListener('keydown', trapTab);
+            desktop.removeEventListener?.('change', onDesktop);
+            root.style.overflow = prev.root;
+            body.style.overflow = prev.body;
+            root.classList.remove('mobile-menu-open');
+        };
+    }, [mobileMenuOpen]);
+
+    // Any route change closes the sheet (the page then lands on top via Layout).
+    useEffect(() => {
+        setMobileMenuOpen(false);
+    }, [location.pathname]);
 
     // Mobile header state (CSS scopes it to <=1024px; desktop unaffected):
     // once scrolled, the logo fades out and only a small floating frosted
@@ -154,6 +219,19 @@ const Header = () => {
     const handleMobileMenuClose = () => {
         setMobileMenuOpen(false);
     };
+
+    // Closing from inside the sheet (the X) hands focus back to the burger.
+    const closeMobileMenuToToggle = () => {
+        setMobileMenuOpen(false);
+        window.requestAnimationFrame(() => mobileToggleRef.current?.focus({ preventScroll: true }));
+    };
+
+    const isCurrent = (path) => location.pathname === path || location.pathname.startsWith(`${path}/`);
+
+    // Sheet motion: the sheet fades in (Framer) and, on first showing only,
+    // the rows rise into place one after another (CSS, see .is-stagger).
+    // Under reduced motion both collapse to a plain cross-fade.
+    const sheetEase = [0.16, 1, 0.3, 1];
 
     const openDropdownWithIntent = (name) => {
         window.clearTimeout(dropdownCloseTimer.current);
@@ -306,162 +384,193 @@ const Header = () => {
                 </button>
             </div>
 
-            {/* Mobile Navigation Overlay — transform-origin sits top-right so the
-                panel grows out of the burger chip that summoned it. */}
-            <AnimatePresence onExitComplete={() => setActiveSubmenu(null)}>
-                {mobileMenuOpen && (
-                    <motion.nav
-                        id="mobile-navigation"
-                        aria-label="Mobile navigation"
-                        className="mobile-nav-overlay"
-                        initial={{ opacity: 0, y: -20, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                        transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
-                        style={{ transformOrigin: 'top right' }}
-                    >
-                        <div className="mobile-nav-viewport">
-                            <AnimatePresence mode="popLayout" initial={false}>
-                                {!activeSubmenu ? (
-                                    <motion.div
-                                        key="main-menu"
-                                        initial={{ x: '-110%', opacity: 0 }}
-                                        animate={{ x: 0, opacity: 1 }}
-                                        exit={{ x: '-110%', opacity: 0 }}
-                                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        className="mobile-menu-slide"
-                                    >
-                                        <ul className="mobile-nav-list">
-                                            {navLinks.map((link) => (
-                                                <li key={link.name} className="mobile-nav-item">
-                                                    {link.dropdown ? (
-                                                        <button
-                                                            type="button"
-                                                            className="mobile-nav-link-header"
-                                                            aria-expanded={activeSubmenu === link.name}
-                                                            onClick={() => setActiveSubmenu(link.name)}
-                                                            style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}
-                                                        >
-                                                            <span style={{ fontWeight: '600', fontSize: '1.05rem', color: '#1e293b' }}>{link.name}</span>
-                                                            <ChevronRight size={18} color="#94a3b8" />
-                                                        </button>
-                                                    ) : (
-                                                        <Link
-                                                            to={link.path}
-                                                            className="mobile-nav-link-header"
-                                                            onClick={(e) => {
-                                                                if (location.pathname === link.path) {
-                                                                    e.preventDefault();
-                                                                    scrollToTop();
-                                                                }
-                                                                handleMobileMenuClose();
-                                                            }}
-                                                            style={{ display: 'block', fontWeight: '600', fontSize: '1.05rem', color: '#1e293b' }}
-                                                        >
-                                                            {link.name}
-                                                        </Link>
-                                                    )}
-                                                </li>
-                                            ))}
-                                            {/* No Book a Visit here — the sticky action bar carries
-                                                one at all times on mobile, so this was a duplicate. */}
-                                        </ul>
-                                        {/* Way home (owner, 9 Sep 2026): once scrolled, the collapsed
-                                            header is just a burger — the menu itself now carries the
-                                            logo as a route back to the homepage. */}
-                                        <Link
-                                            to="/"
-                                            className="mobile-menu-home"
-                                            aria-label="Back to the homepage"
-                                            onClick={(e) => {
-                                                if (location.pathname === '/') {
-                                                    e.preventDefault();
-                                                    scrollToTop();
-                                                }
-                                                handleMobileMenuClose();
-                                            }}
-                                        >
-                                            <img src="/logo.webp" alt="iSmile — home" height="32" loading="lazy" />
-                                        </Link>
-                                    </motion.div>
-                                ) : (
-                                    <motion.div
-                                        key="submenu"
-                                        initial={{ x: '100%', opacity: 0 }}
-                                        animate={{ x: 0, opacity: 1 }}
-                                        exit={{ x: '100%', opacity: 0 }}
-                                        transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                                        className="mobile-menu-slide"
-                                    >
-                                        {/* Back sits on the title's own line as an arrow, so it
-                                            reads as "go back" without pushing every item down a row. */}
-                                        <div className="mobile-submenu-head">
-                                            {activeSubmenuData?.path ? (
-                                                <Link
-                                                    to={activeSubmenuData.path}
-                                                    className="mobile-submenu-title"
-                                                    onClick={() => {
-                                                        handleMobileMenuClose();
-                                                        scrollToTop();
-                                                    }}
-                                                    style={{ display: 'block', textDecoration: 'none' }}
-                                                >
-                                                    {activeSubmenu}
-                                                </Link>
-                                            ) : (
-                                                <div className="mobile-submenu-title">
-                                                    {activeSubmenu}
-                                                </div>
-                                            )}
-                                            <button
-                                                type="button"
-                                                className="mobile-submenu-back"
-                                                aria-label="Back to main menu"
-                                                onClick={() => setActiveSubmenu(null)}
-                                            >
-                                                <ChevronLeft size={20} />
-                                            </button>
-                                        </div>
+            {/* Mobile navigation sheet (<=1024px). It covers the whole screen in
+                one soft surface: links sit low, in thumb reach, with the booking
+                button and the logo on the bottom row. Portalled to <body>. */}
+            {portalReady && createPortal(
+                <AnimatePresence onExitComplete={() => { setActiveSubmenu(null); setVisitedSubmenu(false); }}>
+                    {mobileMenuOpen && (
+                        <motion.div
+                            id="mobile-navigation"
+                            ref={mobileSheetRef}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-label="Mobile navigation"
+                            className="mobile-sheet"
+                            data-lenis-prevent
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.22, ease: sheetEase }}
+                        >
+                            <button
+                                type="button"
+                                className="mobile-sheet-close"
+                                ref={mobileCloseRef}
+                                aria-label="Close navigation menu"
+                                onClick={closeMobileMenuToToggle}
+                            >
+                                <X size={24} strokeWidth={2.25} />
+                            </button>
 
-                                        <ul className="mobile-nav-list">
-                                            {activeSubmenuData?.dropdown?.map((subItem, subIndex) => (
-                                                subItem.divider ? (
-                                                    <li key={`divider-${subIndex}`} className="mobile-submenu-divider" aria-hidden="true" />
-                                                ) : subItem.label ? (
-                                                    <li key={subItem.label} className="mobile-nav-item" style={{ paddingTop: '10px' }}>
-                                                        <span style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#94a3b8' }}>
-                                                            {subItem.label}
-                                                        </span>
+                            <div className={`mobile-sheet-scroll${activeSubmenu ? ' is-sub' : ''}`}>
+                                <AnimatePresence mode="wait" initial={false}>
+                                    {!activeSubmenu ? (
+                                        <motion.nav
+                                            key="main-menu"
+                                            aria-label="Mobile navigation"
+                                            className="mobile-sheet-view"
+                                            initial={{ opacity: 0, x: reduceMotion ? 0 : -16 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            exit={{ opacity: 0, x: reduceMotion ? 0 : -16 }}
+                                            transition={{ duration: 0.18, ease: sheetEase }}
+                                        >
+                                            <ul className={`mobile-sheet-list${visitedSubmenu ? '' : ' is-stagger'}`}>
+                                                {navLinks.map((link, i) => (
+                                                    <li key={link.name} style={{ '--i': i }}>
+                                                        {link.dropdown ? (
+                                                            <button
+                                                                type="button"
+                                                                className={`mobile-sheet-link${isCurrent(link.path) ? ' is-current' : ''}`}
+                                                                aria-haspopup="true"
+                                                                aria-expanded={activeSubmenu === link.name}
+                                                                onClick={(e) => {
+                                                                    // Submenus start at the top of the sheet (owner, 4 Dec).
+                                                                    setSubmenuTop(8);
+                                                                    setVisitedSubmenu(true);
+                                                                    setActiveSubmenu(link.name);
+                                                                }}
+                                                            >
+                                                                <span>{link.name}</span>
+                                                                <ChevronRight size={18} className="mobile-sheet-chevron" aria-hidden="true" />
+                                                            </button>
+                                                        ) : (
+                                                            <Link
+                                                                to={link.path}
+                                                                className={`mobile-sheet-link${isCurrent(link.path) ? ' is-current' : ''}`}
+                                                                aria-current={location.pathname === link.path ? 'page' : undefined}
+                                                                data-analytics-click="nav-link"
+                                                                data-analytics-label={link.name}
+                                                                onClick={(e) => {
+                                                                    if (location.pathname === link.path) {
+                                                                        e.preventDefault();
+                                                                        scrollToTop();
+                                                                    }
+                                                                    handleMobileMenuClose();
+                                                                }}
+                                                            >
+                                                                {link.name}
+                                                            </Link>
+                                                        )}
                                                     </li>
-                                                ) : (
-                                                    <li
-                                                        key={subItem.name}
-                                                        className={`mobile-nav-item ${activeSubmenuData?.dropdown?.[subIndex + 1]?.divider ? 'mobile-nav-item-before-divider' : ''}`}
+                                                ))}
+                                            </ul>
+                                        </motion.nav>
+                                    ) : (
+                                        <motion.nav
+                                            key="submenu"
+                                            aria-label={activeSubmenu}
+                                            className="mobile-sheet-view is-submenu"
+                                            
+                                            initial={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            exit={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
+                                            transition={{ duration: 0.18, ease: sheetEase }}
+                                        >
+                                            {/* Back arrow and the section title share one line. */}
+                                            <div className="mobile-sheet-subhead">
+                                                <button
+                                                    type="button"
+                                                    className="mobile-sheet-back"
+                                                    aria-label="Back to main menu"
+                                                    onClick={() => setActiveSubmenu(null)}
+                                                >
+                                                    <ChevronLeft size={22} />
+                                                </button>
+                                                {activeSubmenuData?.path ? (
+                                                    <Link
+                                                        to={activeSubmenuData.path}
+                                                        className="mobile-sheet-subtitle"
+                                                        onClick={() => {
+                                                            handleMobileMenuClose();
+                                                            scrollToTop();
+                                                        }}
                                                     >
-                                                        <Link
-                                                            to={subItem.hash ? `${activeSubmenuData.path}${subItem.hash}` : subItem.path}
-                                                            onClick={(event) => {
-                                                                event.preventDefault();
-                                                                handleDropdownClick(activeSubmenuData.path, subItem.hash || subItem.path);
-                                                            }}
-                                                            className="mobile-nav-link-header"
-                                                            data-analytics-click="nav-dropdown-link"
-                                                            data-analytics-label={subItem.name}
-                                                            style={{ fontWeight: '500', color: '#475569', fontSize: '1rem' }}
-                                                        >
-                                                            {subItem.name}
-                                                        </Link>
-                                                    </li>
-                                                )
-                                            ))}
-                                        </ul>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    </motion.nav>
-                )}
-            </AnimatePresence>
+                                                        {activeSubmenu}
+                                                    </Link>
+                                                ) : (
+                                                    <div className="mobile-sheet-subtitle">{activeSubmenu}</div>
+                                                )}
+                                            </div>
+
+                                            <ul className="mobile-sheet-list mobile-sheet-sublist">
+                                                {activeSubmenuData?.dropdown?.map((subItem, subIndex) => (
+                                                    subItem.divider ? (
+                                                        <li key={`divider-${subIndex}`} className="mobile-sheet-gap" aria-hidden="true" />
+                                                    ) : subItem.label ? (
+                                                        <li key={subItem.label} className="mobile-sheet-label">{subItem.label}</li>
+                                                    ) : (
+                                                        <li key={subItem.name}>
+                                                            <Link
+                                                                to={subItem.hash ? `${activeSubmenuData.path}${subItem.hash}` : subItem.path}
+                                                                onClick={(event) => {
+                                                                    event.preventDefault();
+                                                                    handleDropdownClick(activeSubmenuData.path, subItem.hash || subItem.path);
+                                                                }}
+                                                                className={`mobile-sheet-sublink${subItem.path && location.pathname === subItem.path ? ' is-current' : ''}`}
+                                                                data-analytics-click="nav-dropdown-link"
+                                                                data-analytics-label={subItem.name}
+                                                            >
+                                                                {subItem.name}
+                                                            </Link>
+                                                        </li>
+                                                    )
+                                                ))}
+                                            </ul>
+                                        </motion.nav>
+                                    )}
+                                </AnimatePresence>
+                            </div>
+
+                            {/* Bottom row: the booking button on the left, the logo
+                                (the way home) on the right. The sticky action bar is
+                                hidden while the sheet is open, so this is the only
+                                primary button on screen. */}
+                            <div className="mobile-sheet-foot is-stagger" style={{ '--i': navLinks.length }}>
+                                <Button
+                                    variant="primary"
+                                    className="mobile-sheet-book"
+                                    data-analytics-click="mobile-menu-booking"
+                                    onClick={() => {
+                                        handleMobileMenuClose();
+                                        openBooking('', 'mobile-menu');
+                                    }}
+                                >
+                                    Book a Visit
+                                </Button>
+                                <Link
+                                    to="/"
+                                    className="mobile-sheet-home"
+                                    aria-label="Back to the homepage"
+                                    onClick={(e) => {
+                                        if (location.pathname === '/') {
+                                            e.preventDefault();
+                                            scrollToTop();
+                                        }
+                                        handleMobileMenuClose();
+                                    }}
+                                >
+                                    <picture>
+                                        <source type="image/webp" srcSet={logoTightWebP} />
+                                        <img src={logoTight} alt="iSmile — home" width="462" height="310" />
+                                    </picture>
+                                </Link>
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>,
+                document.body
+            )}
 
             <Style>{`
         .header {
@@ -634,148 +743,226 @@ const Header = () => {
             display: block;
         }
         
-        /* Mobile Overlay & Slide Styles */
-        .mobile-menu-home {
-            display: inline-flex;
-            align-items: center;
-            margin-top: 14px;
-            padding-top: 14px;
-            border-top: 1px solid var(--hairline);
-            width: 100%;
-        }
-        .mobile-menu-home img { height: 32px; width: auto; display: block; }
+        /* Mobile navigation sheet. Hidden above 1024px; desktop nav untouched. */
+        .mobile-sheet { display: none; }
 
-        .mobile-nav-overlay {
-            position: fixed;
-            top: 80px;
-            left: 20px;
-            right: 20px;
-            /* Fixed height for every menu: from under the burger down to just
-               above the sticky action bar. Short menus leave the lower part of
-               the panel blank; long ones (Our Services) scroll inside it. */
-            bottom: calc(84px + env(safe-area-inset-bottom));
-            background: rgba(248, 250, 252, 0.95);
-            padding: 20px;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden; /* Hide sliding content */
-        }
-        
-        .mobile-nav-viewport {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            min-height: 0;
-            overflow-y: auto; /* Scrollable if needed */
-            overflow-x: hidden;
-            /* Both slides share one grid cell so they can overlap during the
-               transition without being absolutely positioned. The row grows to
-               the taller of the two, so a long submenu scrolls inside this box
-               rather than spilling under the sticky action bar. */
-            display: grid;
-            align-content: start;
-        }
+        @media (max-width: 1024px) {
+            .mobile-sheet {
+                position: fixed;
+                inset: 0;
+                height: 100dvh;
+                z-index: 2000;
+                display: flex;
+                flex-direction: column;
+                background: var(--color-bg-cream);
+                color: var(--color-text-charcoal);
+                padding: 0 30px calc(clamp(30px, 6vh, 56px) + env(safe-area-inset-bottom));
+                overscroll-behavior: contain;
+            }
 
-        .mobile-menu-slide {
-            width: 100%;
-            grid-area: 1 / 1;
-            display: flex;
-            flex-direction: column;
-            background: rgba(248, 250, 252, 0); /* Transparent */
-        }
-        
-        .mobile-nav-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
+            /* The X sits exactly where the burger chip was, so the burger
+               reads as turning into the X. Bare glyph, 44px target. */
+            .mobile-sheet-close {
+                position: absolute;
+                top: 18px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                padding: 0;
+                border-radius: 50%;
+                background: transparent;
+                color: var(--color-text-charcoal);
+                cursor: pointer;
+                z-index: 2;
+                -webkit-tap-highlight-color: transparent;
+                transition: transform 0.1s ease, background 0.18s ease;
+            }
+            .mobile-sheet-close:active { transform: scale(0.94); background: rgba(16, 42, 51, 0.06); }
 
-        .mobile-nav-item {
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-            padding-bottom: 4px;
-        }
-        .mobile-nav-item:last-child { border-bottom: none; }
-        .mobile-nav-item-before-divider { border-bottom: none; }
+            /* The main list sits at the bottom of the sheet (thumb reach). A
+               submenu is not bottom-anchored: its title starts where the first
+               main item sat (inline margin-top, measured on drill-in) and its
+               items flow down; a long one (Our Services) scrolls inside. */
+            .mobile-sheet-scroll {
+                flex: 1 1 auto;
+                min-height: 0;
+                margin-top: 62px;
+                display: flex;
+                flex-direction: column;
+                overflow-y: auto;
+                overflow-x: hidden;
+                overscroll-behavior: contain;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            .mobile-sheet-scroll::-webkit-scrollbar { display: none; }
+            /* A long submenu fades out at the bottom edge, so it is plain
+               that there is more to scroll to, and at the top edge, so a
+               scrolled title is not cut off hard under the X. */
+            .mobile-sheet-scroll.is-sub {
+                -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
+                mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
+            }
+            .mobile-sheet-view { margin-top: 0; padding-top: 48px; width: 100%; }
+            .mobile-sheet-view.is-submenu { padding-top: 48px; }
 
-        .mobile-submenu-divider {
-            height: 2px;
-            margin: 10px 0;
-            border-radius: 999px;
-            background: rgba(148, 163, 184, 0.48);
-        }
+            @keyframes mobileSheetRise {
+                from { opacity: 0; transform: translateY(14px); }
+                to { opacity: 1; transform: none; }
+            }
+            .mobile-sheet-list.is-stagger > li,
+            .mobile-sheet-foot.is-stagger {
+                animation: mobileSheetRise 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+                animation-delay: calc(50ms + var(--i, 0) * 35ms);
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .mobile-sheet-list.is-stagger > li,
+                .mobile-sheet-foot.is-stagger { animation: none; }
+            }
 
-        .mobile-nav-link-header {
-            padding: 7px 0;
-            cursor: pointer;
-            width: 100%;
-            /* 44px minimum tap target (rows were ~38px). Some rows override
-               display inline (block/flex); min-height covers both. */
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            border-radius: 10px;
-            -webkit-tap-highlight-color: transparent;
-            border: 0;
-            background: transparent;
-            font: inherit;
-            text-align: left;
+            .mobile-sheet-list {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            /* Room under the last submenu item so it clears the bottom fade
+               when the list is scrolled to its end. (Must come after the
+               padding reset above, or the reset wins.) */
+            .mobile-sheet-sublist { padding-bottom: 32px; }
+
+            .mobile-sheet-link {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                width: 100%;
+                min-height: 48px;
+                padding: clamp(9px, 2.3vh, 20px) 4px;
+                border: 0;
+                background: transparent;
+                cursor: pointer;
+                text-align: left;
+                text-decoration: none;
+                font-family: var(--font-heading);
+                font-size: 24px;
+                font-weight: 500;
+                line-height: 1.2;
+                letter-spacing: 0;
+                color: var(--color-text-grey);
+                -webkit-tap-highlight-color: transparent;
+                transition: color 0.18s ease;
+            }
+            .mobile-sheet-link.is-current,
+            .mobile-sheet-link:active,
+            .mobile-sheet-link:focus-visible { color: var(--color-text-charcoal); }
+            @media (hover: hover) {
+                .mobile-sheet-link:hover { color: var(--color-text-charcoal); }
+                .mobile-sheet-sublink:hover { color: var(--color-text-charcoal); }
+            }
+            .mobile-sheet-chevron { flex: 0 0 auto; opacity: 0.6; margin-top: 2px; }
+
+            .mobile-sheet-subhead {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin: 0 0 6px -10px;
+            }
+            .mobile-sheet-back {
+                flex: 0 0 auto;
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border: 0;
+                padding: 0;
+                border-radius: 50%;
+                background: transparent;
+                color: var(--color-text-charcoal);
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mobile-sheet-back:active { background: rgba(16, 42, 51, 0.06); }
+            .mobile-sheet-subtitle {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                font-family: var(--font-heading);
+                font-size: 24px;
+                font-weight: 500;
+                line-height: 1.2;
+                color: var(--color-text-charcoal);
+                text-decoration: none;
+            }
+            .mobile-sheet-sublink {
+                display: flex;
+                align-items: center;
+                min-height: 44px;
+                padding: 8px 4px;
+                font-family: var(--font-heading);
+                font-size: 19px;
+                font-weight: 500;
+                line-height: 1.2;
+                color: var(--color-text-grey);
+                text-decoration: none;
+                -webkit-tap-highlight-color: transparent;
+                transition: color 0.18s ease;
+            }
+            .mobile-sheet-sublink.is-current,
+            .mobile-sheet-sublink:active,
+            .mobile-sheet-sublink:focus-visible { color: var(--color-text-charcoal); }
+            .mobile-sheet-label {
+                padding: 6px 4px 2px;
+                font-size: 0.7rem;
+                font-weight: 700;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--color-text-grey);
+            }
+            .mobile-sheet-gap { height: 10px; }
+
+            .mobile-sheet-foot {
+                flex: 0 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                margin-top: clamp(20px, 4.5vh, 40px);
+            }
+            .mobile-sheet-book { min-height: 48px; }
+            .mobile-sheet-home {
+                display: inline-flex;
+                align-items: center;
+                min-height: 44px;
+                -webkit-tap-highlight-color: transparent;
+            }
+            .mobile-sheet-home picture { display: block; line-height: 0; }
+            .mobile-sheet-home img { height: 40px; width: auto; display: block; }
+
+            .mobile-sheet-close:focus-visible,
+            .mobile-sheet-link:focus-visible,
+            .mobile-sheet-sublink:focus-visible,
+            .mobile-sheet-subtitle:focus-visible,
+            .mobile-sheet-back:focus-visible,
+            .mobile-sheet-home:focus-visible {
+                outline: 2px solid var(--color-primary);
+                outline-offset: 3px;
+                border-radius: 8px;
+            }
+
+            /* The sticky Call / WhatsApp / Book bar steps aside while the sheet is open. */
+            .mobile-menu-open .sticky-action-bar { visibility: hidden; }
         }
 
         .nav-link:focus-visible,
         .dropdown-item:focus-visible,
-        .mobile-toggle:focus-visible,
-        .mobile-nav-link-header:focus-visible,
-        .mobile-submenu-back:focus-visible,
-        .mobile-menu-home:focus-visible {
+        .mobile-toggle:focus-visible {
             outline: 2px solid var(--color-primary);
             outline-offset: 3px;
         }
-
-        /* Instant press highlight on menu rows */
-        .mobile-nav-link-header:active {
-            background: rgba(0, 141, 176, 0.08);
-        }
-
-        /* Title row: page title on the left, back arrow on the right. The rule
-           lives on the row so the arrow sits inside it rather than adding a row. */
-        .mobile-submenu-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 14px;
-            padding-bottom: 12px;
-            border-bottom: 1px solid rgba(0,0,0,0.08);
-        }
-
-        .mobile-submenu-title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--color-primary);
-            line-height: 1.1;
-        }
-
-        .mobile-submenu-back {
-            flex: 0 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: 1px solid rgba(16, 42, 51, 0.10);
-            background: #f1f5f9;
-            color: #64748b;
-            cursor: pointer;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .mobile-submenu-back:active { background: #e2e8f0; }
 
         @media (max-width: 1024px) {
             .desktop-nav, .header-actions {
@@ -831,7 +1018,6 @@ const Header = () => {
                ignores pointer events except for the chip and the open menu. */
             .logo-link { transition: opacity 0.3s ease; }
             .header.header-collapsed { pointer-events: none; }
-            .header.header-collapsed .mobile-nav-overlay { pointer-events: auto; }
             .header.header-collapsed .logo-link {
                 opacity: 0;
                 pointer-events: none;
@@ -885,17 +1071,6 @@ const Header = () => {
                 height: 44px;
                 padding: 0;
                 transition: background 0.35s ease, color 0.35s ease, width 0.3s ease, height 0.3s ease, border-radius 0.3s ease, box-shadow 0.35s ease;
-            }
-            .mobile-nav-overlay {
-                background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(30px);
-                -webkit-backdrop-filter: blur(30px);
-                border-radius: 32px;
-                border: 1px solid rgba(255,255,255,1);
-                top: 80px;
-                bottom: calc(84px + env(safe-area-inset-bottom));
-                box-shadow: 0 20px 60px -10px rgba(0,0,0,0.15);
-                padding: 20px;
             }
         }
       `}</Style>

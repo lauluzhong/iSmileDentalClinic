@@ -67,7 +67,7 @@ Most styling is inline in components, not in separate CSS files.
 
 - **Google Tag Manager** (GTM-NR9PQ2H7) in `index.html`
 - **N8N webhook** for booking form submissions (in BookingModal.jsx)
-- **WhatsApp** CTA links (phone: +60163638135)
+- **WhatsApp** CTA links (phone: +60163222135)
 - **Google Fonts**: Inter, Outfit loaded in `index.html`
 
 ### SEO

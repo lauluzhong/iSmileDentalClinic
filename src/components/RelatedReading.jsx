@@ -107,6 +107,7 @@ export default function RelatedReading({ pathKey, title = 'Dental Education', li
                     display: inline-flex;
                     align-items: center;
                     gap: 8px;
+                    min-height: 44px;
                     color: var(--color-primary);
                     font-weight: 600;
                     font-size: 0.95rem;

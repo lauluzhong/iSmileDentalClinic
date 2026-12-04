@@ -367,7 +367,7 @@ const Footer = () => {
         /* The address never wraps (owner, 28 Oct 2026). The desktop column is
            too narrow for it, so desktop shows "Email us" (full address on
            hover); phones have the width and show the full address. */
-        .email-link { font-size: 0.95rem; white-space: nowrap; line-height: 1.35; }
+        .email-link { font-size: 0.95rem; white-space: nowrap; line-height: 1.35; padding: 12px 0; margin: -12px 0; /* 44px hit area */ }
         .email-full { display: none; }
         @media (max-width: 1024px) {
             .email-full { display: inline; }
@@ -383,6 +383,7 @@ const Footer = () => {
             border: 1px solid var(--hairline) !important;
             color: var(--color-text-slate) !important;
             padding: 10px 20px !important;
+            min-height: 44px !important;
             border-radius: 12px !important;
             font-size: 0.9rem !important;
             font-weight: 500 !important;
