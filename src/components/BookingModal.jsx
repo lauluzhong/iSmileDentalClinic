@@ -291,10 +291,10 @@ ${formData.experience}${familySection}${notesSection}`;
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
         >
-            <motion.div className="modal-content" onClick={e => e.stopPropagation()} {...cardMotion}>
-                <button className="close-btn" onClick={closeBooking} aria-label="Close booking modal"><X size={24} /></button>
+            <motion.div className="modal-content" role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" onClick={e => e.stopPropagation()} {...cardMotion}>
+                <button type="button" className="close-btn" onClick={closeBooking} aria-label="Close booking modal"><X size={24} /></button>
 
-                <h2 className="modal-title">Schedule a visit with us today</h2>
+                <h2 className="modal-title" id="booking-modal-title">Schedule a visit with us today</h2>
 
                 <form data-analytics-form="booking-submission" onSubmit={handleSubmit} className="booking-form">
                     <div className="form-group">
@@ -304,6 +304,7 @@ ${formData.experience}${familySection}${notesSection}`;
                                 id="booking-name"
                                 type="text"
                                 name="name"
+                                autoComplete="name"
                                 value={formData.name}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
@@ -325,6 +326,7 @@ ${formData.experience}${familySection}${notesSection}`;
                                 id="booking-contact"
                                 type="tel"
                                 name="contact"
+                                autoComplete="tel"
                                 value={formData.contact}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
@@ -346,6 +348,7 @@ ${formData.experience}${familySection}${notesSection}`;
                                 id="booking-email"
                                 type="email"
                                 name="email"
+                                autoComplete="email"
                                 value={formData.email}
                                 onChange={handleChange}
                                 onBlur={handleBlur}
@@ -462,14 +465,20 @@ ${formData.experience}${familySection}${notesSection}`;
                 }
                 .close-btn {
                     position: absolute;
-                    top: 14px;
-                    right: 14px;
+                    /* 44px tap target; the glyph sits where it always did. */
+                    top: 9px;
+                    right: 9px;
+                    width: 44px;
+                    height: 44px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                     background: none;
                     border: none;
                     cursor: pointer;
                     color: var(--color-text-grey);
                     transition: color 0.3s;
-                    padding: 5px;
+                    padding: 0;
                     border-radius: 50%;
                 }
                 .close-btn:hover {
@@ -678,7 +687,7 @@ ${formData.experience}${familySection}${notesSection}`;
                         border-radius: 22px;
                     }
                     .modal-title { font-size: 1.2rem; margin: 0 28px 12px; }
-                    .close-btn { top: 8px; right: 8px; }
+                    .close-btn { top: 3px; right: 3px; }
                     .booking-form { gap: 10px; }
                     .form-group { gap: 4px; }
                     .form-group legend { margin-bottom: 4px; }

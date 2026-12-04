@@ -42,7 +42,7 @@ const Contact = () => {
                     <div className="contact-detail-row"><dt>FAQ</dt><dd><p>Find answers to common questions about our services and policies.</p><Link to="/faq" className="quiet-link">View FAQ</Link></dd></div>
                 </dl>
                 <section className="contact-social" aria-labelledby="follow-us"><h2 id="follow-us" className="system-title">Follow Us</h2><p>Stay updated with our latest news and dental tips</p><div className="contact-social-links"><a href="https://www.instagram.com/ismiledentalclinicmy" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram"><InstagramIcon /></a><a href="https://www.facebook.com/share/18RSFR4Zww/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook"><FacebookIcon /></a></div></section>
-                <div className="contact-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.584482197798!2d101.606!3d3.1258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4936fefe2c33%3A0x381bee2fa94d3505!2siSmile%20Dental%20Clinic%2C%2075%20%26%2075A%20Jalan%20SS%2022%2F23%2C%20Damansara%20Jaya!5e0!3m2!1sen!2smy!4v1700000000000!5m2!1sen!2smy" width="100%" height="400" style={{ border: 0 }} allowFullScreen="" loading="lazy" /></div>
+                <div className="contact-map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.584482197798!2d101.606!3d3.1258!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4936fefe2c33%3A0x381bee2fa94d3505!2siSmile%20Dental%20Clinic%2C%2075%20%26%2075A%20Jalan%20SS%2022%2F23%2C%20Damansara%20Jaya!5e0!3m2!1sen!2smy!4v1700000000000!5m2!1sen!2smy" width="100%" height="400" style={{ border: 0 }} allowFullScreen="" loading="lazy" title="Map showing iSmile Dental Clinic in Damansara Jaya" /></div>
             </main>
             <Style>{`
                 .contact-page .contact-container { padding-top: 180px; }
@@ -61,8 +61,8 @@ const Contact = () => {
                 .contact-page .contact-hours p + p { margin-top: 4px; }
                 .contact-page .contact-social { margin: 72px auto; text-align: center; }
                 .contact-page .contact-social p { margin: 12px 0 20px; color: var(--color-text-slate); }
-                .contact-page .contact-social-links { display: flex; justify-content: center; gap: 18px; }
-                .contact-page .contact-social-links a { color: var(--color-primary-deep); line-height: 0; transition: color .5s var(--ease-slow), transform .5s var(--ease-slow); }
+                .contact-page .contact-social-links { display: flex; justify-content: center; gap: 0; }
+                .contact-page .contact-social-links a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -10px -1px; color: var(--color-primary-deep); line-height: 0; transition: color .5s var(--ease-slow), transform .5s var(--ease-slow); }
                 .contact-page .contact-social-links a:hover { color: var(--color-primary-teal); transform: translateY(-2px); }
                 .contact-page .contact-map { overflow: hidden; border-radius: 26px; }
                 .contact-page .contact-map iframe { display: block; }

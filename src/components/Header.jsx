@@ -16,6 +16,7 @@ const Header = () => {
     const { openBooking } = useBooking();
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [submenuTop, setSubmenuTop] = useState(0);
     const [activeDropdown, setActiveDropdown] = useState(null);
     const [activeSubmenu, setActiveSubmenu] = useState(null);
     const dropdownOpenTimer = useRef(null);
@@ -433,7 +434,21 @@ const Header = () => {
                                                                 className={`mobile-sheet-link${isCurrent(link.path) ? ' is-current' : ''}`}
                                                                 aria-haspopup="true"
                                                                 aria-expanded={activeSubmenu === link.name}
-                                                                onClick={() => { setVisitedSubmenu(true); setActiveSubmenu(link.name); }}
+                                                                onClick={(e) => {
+                                                                    // The submenu title takes the place of the first
+                                                                    // main-menu item: measure where that item sits
+                                                                    // (the main list is bottom-anchored, so it depends
+                                                                    // on the screen height) and start the submenu there.
+                                                                    const scroller = e.currentTarget.closest('.mobile-sheet-scroll');
+                                                                    const list = e.currentTarget.closest('.mobile-sheet-list');
+                                                                    const firstRow = list?.firstElementChild;
+                                                                    if (scroller && list && firstRow) {
+                                                                        const listTop = Math.max(0, scroller.clientHeight - list.offsetHeight);
+                                                                        setSubmenuTop(Math.round(listTop + Math.max(0, (firstRow.offsetHeight - 44) / 2)));
+                                                                    }
+                                                                    setVisitedSubmenu(true);
+                                                                    setActiveSubmenu(link.name);
+                                                                }}
                                                             >
                                                                 <span>{link.name}</span>
                                                                 <ChevronRight size={18} className="mobile-sheet-chevron" aria-hidden="true" />
@@ -464,7 +479,8 @@ const Header = () => {
                                         <motion.nav
                                             key="submenu"
                                             aria-label={activeSubmenu}
-                                            className="mobile-sheet-view"
+                                            className="mobile-sheet-view is-submenu"
+                                            style={{ marginTop: submenuTop }}
                                             initial={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             exit={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
@@ -776,8 +792,10 @@ const Header = () => {
             }
             .mobile-sheet-close:active { transform: scale(0.94); background: rgba(16, 42, 51, 0.06); }
 
-            /* Short lists sit at the bottom of the sheet (thumb reach); a long
-               one (Our Services) starts under the X and scrolls inside. */
+            /* The main list sits at the bottom of the sheet (thumb reach). A
+               submenu is not bottom-anchored: its title starts where the first
+               main item sat (inline margin-top, measured on drill-in) and its
+               items flow down; a long one (Our Services) scrolls inside. */
             .mobile-sheet-scroll {
                 flex: 1 1 auto;
                 min-height: 0;
@@ -792,12 +810,12 @@ const Header = () => {
             }
             .mobile-sheet-scroll::-webkit-scrollbar { display: none; }
             /* A long submenu fades out at the bottom edge, so it is plain
-               that there is more to scroll to. */
+               that there is more to scroll to, and at the top edge, so a
+               scrolled title is not cut off hard under the X. */
             .mobile-sheet-scroll.is-sub {
-                -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
-                mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+                -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
+                mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
             }
-            .mobile-sheet-sublist { padding-bottom: 24px; }
             .mobile-sheet-view { margin-top: auto; width: 100%; }
 
             @keyframes mobileSheetRise {
@@ -819,6 +837,10 @@ const Header = () => {
                 margin: 0;
                 padding: 0;
             }
+            /* Room under the last submenu item so it clears the bottom fade
+               when the list is scrolled to its end. (Must come after the
+               padding reset above, or the reset wins.) */
+            .mobile-sheet-sublist { padding-bottom: 32px; }
 
             .mobile-sheet-link {
                 display: flex;

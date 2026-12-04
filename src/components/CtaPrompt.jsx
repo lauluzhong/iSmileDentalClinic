@@ -429,13 +429,14 @@ const CtaPrompt = () => {
 
                 .cta-prompt-close {
                     position: absolute;
-                    top: 10px;
-                    right: 10px;
+                    /* 44px tap target; the glyph sits where it always did. */
+                    top: 5px;
+                    right: 5px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    width: 34px;
-                    height: 34px;
+                    width: 44px;
+                    height: 44px;
                     border: none;
                     border-radius: 50%;
                     background: transparent;
@@ -506,8 +507,9 @@ const CtaPrompt = () => {
                 .cta-prompt-secondary {
                     display: block;
                     width: 100%;
-                    margin-top: 12px;
-                    padding: 4px 0;
+                    /* 44px tap target; the text sits where it always did. */
+                    margin: 2px 0 -10px;
+                    padding: 14px 0;
                     border: none;
                     background: none;
                     font-family: var(--font-body);
