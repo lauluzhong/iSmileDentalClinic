@@ -344,20 +344,23 @@ const Home = () => {
             <Style>{`
         @media (prefers-reduced-motion: no-preference) {
             @keyframes hero-in {
-                from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+                from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
                 to { opacity: 1; transform: none; filter: none; }
             }
             .hero-title, .hero-content .tn-title, .hero-content .tn-proof, .hero-content .tn-since,
             .hero-row2-actions, .hero-visual {
-                animation: hero-in 650ms cubic-bezier(0.16,1,0.3,1) both;
-                animation-delay: calc(var(--hi, 0) * 120ms);
+                animation: hero-in 1050ms cubic-bezier(0.16,1,0.3,1) both;
+                animation-delay: calc(var(--hi, 0) * 160ms);
             }
+            /* Round 15: strictly by height on screen, top first. Desktop:
+               headline, photos (level with it, right), families line,
+               faces and tags, buttons (level with the tags, right), place line. */
             .hero-title { --hi: 0; }
-            .hero-content .tn-title { --hi: 1; }
-            .hero-content .tn-proof { --hi: 2; }
-            .hero-content .tn-since { --hi: 3; }
+            .hero-visual { --hi: 1; }
+            .hero-content .tn-title { --hi: 2; }
+            .hero-content .tn-proof { --hi: 3; }
             .hero-row2-actions { --hi: 4; }
-            .hero-visual { --hi: 5; }
+            .hero-content .tn-since { --hi: 5; }
             @media (max-width: 1024px) {
                 /* Phone order: headline, photos, families, tags, place line, buttons. */
                 .hero-visual { --hi: 1; }
