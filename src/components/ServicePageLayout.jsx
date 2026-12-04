@@ -49,7 +49,7 @@ function FitCards({ items }) {
             <div className="spx-rail spx-fit-rail" ref={rail} onScroll={onScroll}>
                 {items.map((it, k) => (
                     <article className="spx-fit-card" key={it.h}>
-                        <ServiceIcon name={it.icon} size={60} className="spx-fit-icon" />
+                        <ServiceIcon name={it.icon} size={68} className="spx-fit-icon" />
                         <div className="spx-fit-body">
                             <h3>{it.h}</h3>
                             <p>{it.p}</p>
@@ -565,7 +565,7 @@ export default function ServicePageLayout({
                 @media (max-width: 768px) {
                     .spx-sec, .spx-mid, .sp-faq { padding: 56px 0; }
                     .spx-fit-rail { margin-top: 40px; gap: 14px; }
-                    .spx-fit-icon { margin: 22px 20px 0; }
+                    .spx-fit-icon { margin: 22px 20px 0; width: 60px; height: 60px; }
                     .spx-fit-body { padding: 18px 20px 22px; }
                     .spx-fit-body h3 { font-size: 1.3rem; }
                     .spx-dots { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
