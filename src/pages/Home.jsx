@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star } from 'lucide-react';
 import Button from '../components/Button';
-import { TrustHeadline, StatsStrip, TrustStyle, homeNumbers } from '../components/TrustNumbers';
+import { TrustHeadline, StatsBand, TrustStyle, homeNumbers } from '../components/TrustNumbers';
 import { Helmet } from 'react-helmet-async';
 import { Reveal } from '../components/Reveal';
 import reviewStats from '../data/review-stats.json';
@@ -381,7 +381,7 @@ const Home = () => {
 
             {/* ============ 1b. NUMBERS — exact all-time figures (site-numbers.json) ============ */}
             <section className="home-trust" aria-label="iSmile in numbers">
-                <div className="container"><StatsStrip items={homeNumbers.strip} /></div>
+                <StatsBand items={homeNumbers.strip} />
                 <TrustStyle />
             </section>
 
@@ -902,7 +902,7 @@ const Home = () => {
         .hero-join { font-family: var(--font-heading); font-weight: 600; color: var(--color-text-charcoal); min-height: 48px; display: inline-flex; align-items: center; transition: color 180ms cubic-bezier(0.16,1,0.3,1); }
         .hero-join:hover { color: var(--color-primary-teal); }
         .home-trust { padding: 0 0 72px; }
-        .home-trust .tn-strip-wrap { margin-top: 0; }
+        .home-trust .tn-band { margin-top: 0; }
         @media (min-width: 1025px) {
             /* The hero fills the first screen, so the number strip starts
                just below it and rolls in on the first scroll. */

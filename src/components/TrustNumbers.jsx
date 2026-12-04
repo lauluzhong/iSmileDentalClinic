@@ -121,13 +121,20 @@ export function StatsStrip({ items }) {
     );
 }
 
+/** Full-bleed band (fade + hairline edge to edge); figures stay in the container. */
+export function StatsBand({ items }) {
+    return (
+        <div className="tn-band"><div className="container"><StatsStrip items={items} /></div></div>
+    );
+}
+
 /** Treatment-page strip: families cared for first, then outcomes. */
 export function TrustSection({ slug }) {
     const n = pageNumbers(slug);
     if (!n) return null;
     return (
         <section className="tn-section" aria-label="iSmile in numbers">
-            <div className="container"><StatsStrip items={n.strip} /></div>
+            <StatsBand items={n.strip} />
             <TrustStyle />
         </section>
     );
@@ -137,8 +144,7 @@ export function TrustStyle() {
     return (
         <Style>{`
             .tn-section { padding: 8px 0 56px; background: #fff; }
-            .tn-section .tn-strip-wrap { margin-top: 0; }
-            .tn-title {
+                        .tn-title {
                 margin: 0; font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.03em;
                 font-size: clamp(28px, 1.6vw + 18px, 44px); line-height: 1.08; color: var(--color-text-charcoal);
             }
@@ -159,33 +165,41 @@ export function TrustStyle() {
             }
             .tn-pill svg { color: #E0A500; }
             .tn-proof:hover .tn-pill { background: rgba(16,42,51,0.1); }
-            .tn-strip-wrap {
-                margin-top: 56px; padding: 52px 0 48px; position: relative; container-type: inline-size;
+            /* The band runs edge to edge: fade and hairline are on .tn-band,
+               the figures sit in the container inside it. */
+            .tn-band {
+                margin-top: 56px;
                 background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(16,42,51,0.035) 100%);
                 box-shadow: 0 1px 0 rgba(16,42,51,0.10);
             }
+            .tn-section .tn-band { margin-top: 0; }
+            .tn-strip-wrap { padding: 48px 0 44px; position: relative; container-type: inline-size; }
             .tn-strip { --cols: var(--n); margin: 0; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
             .tn-item { text-align: center; padding: 0 12px; }
-            /* Big figures. The second declaration also fits the longest figure
-               of the strip to its column (cqw), so 119,823 never wraps or
-               spills; browsers without container units keep the first. */
+            /* The second declaration also fits the longest figure of the strip
+               to its column (cqw), so 119,823 never wraps or spills; browsers
+               without container units keep the first. */
             .tn-item dt {
-                font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.045em; line-height: 1;
+                font-family: var(--font-heading); font-weight: 600; letter-spacing: -0.04em; line-height: 1;
                 white-space: nowrap; color: var(--color-primary-deep);
-                font-size: clamp(40px, 6vw, 88px);
-                font-size: clamp(36px, min(7vw, (100cqw / var(--cols) - 28px) / (var(--ch) * 0.6)), 104px);
+                font-size: clamp(36px, 5vw, 72px);
+                font-size: clamp(36px, min(5.4vw, (100cqw / var(--cols) - 28px) / (var(--ch) * 0.6)), 80px);
             }
-            .tn-item dd { margin: 14px 0 0; font-size: 1.0625rem; line-height: 1.35; color: var(--color-text-grey); }
+            .tn-item dd { margin: 12px 0 0; font-size: 1rem; line-height: 1.35; color: var(--color-text-grey); }
             @media (max-width: 768px) {
-                .tn-strip-wrap { margin-top: 32px; padding: 36px 0 34px; }
+                /* Phones (Kommons): one small row, three across; a 4th or 5th
+                   figure sits centred on a second row. Hairline above, fade
+                   behind the lower part. */
+                .tn-band { margin-top: 32px; box-shadow: 0 -1px 0 rgba(16,42,51,0.10), 0 1px 0 rgba(16,42,51,0.10); }
+                .tn-strip-wrap { padding: 26px 0 24px; }
                 .tn-section { padding-bottom: 40px; }
-                .tn-item { padding: 0 4px; }
-                /* Phones: three figures stack so each can be large; four sit 2 x 2. */
-                .tn-strip { --cols: 1; row-gap: 26px; }
-                .tn-strip[data-n="4"] { --cols: 2; row-gap: 28px; }
-                .tn-item dt { font-size: clamp(44px, 13.4vw, 56px); font-size: clamp(36px, min(13.4vw, (100cqw / var(--cols) - 12px) / (var(--ch) * 0.6)), 56px); }
-                .tn-item dd { margin-top: 8px; font-size: 0.95rem; }
-                .tn-strip[data-n="4"] .tn-item dd { font-size: 0.875rem; }
+                .tn-strip { --cols: 3; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 22px; }
+                .tn-item { flex: 0 0 33.333%; box-sizing: border-box; padding: 0 4px; }
+                .tn-item dt {
+                    font-size: clamp(24px, 7.4vw, 30px);
+                    font-size: clamp(20px, min(7.6vw, (100cqw / 3 - 8px) / (var(--ch) * 0.6)), 30px);
+                }
+                .tn-item dd { margin-top: 6px; font-size: 0.72rem; line-height: 1.3; }
             }
             /* Roll-in: fade up out of a light blur while the figure counts. */
             @keyframes tn-rise {
