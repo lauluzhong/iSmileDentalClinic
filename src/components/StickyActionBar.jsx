@@ -23,9 +23,8 @@ const StickyActionBar = () => {
     // in view, the bar steps aside (P0 service pages, 3 Dec 2026).
     const [overButton, setOverButton] = useState(false);
     useEffect(() => {
-        // Scoped to the service pages for now; the homepage/About behaviour is
-        // the approved reference and is left exactly as it was.
-        if (!pathname.startsWith('/services') || typeof IntersectionObserver === 'undefined') return undefined;
+        // Service pages and the homepage (owner, 4 Dec 2026).
+        if (!(pathname.startsWith('/services') || pathname === '/') || typeof IntersectionObserver === 'undefined') return undefined;
         const visible = new Set();
         const io = new IntersectionObserver((entries) => {
             entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));

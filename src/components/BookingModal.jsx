@@ -103,13 +103,13 @@ const BookingModal = () => {
 
     useEffect(() => {
         if (isBookingOpen) {
+            // Keep what the visitor typed if they closed and reopened (owner, 4 Dec).
             setFormData(prev => ({
-                ...initialFormState,
+                ...prev,
                 experience: prefillData?.experience || prev.experience || ''
             }));
         }
         if (!isBookingOpen) {
-            setFormData(initialFormState);
             setTouched({});
             setSubmitError('');
             setIsSubmitting(false);
@@ -269,6 +269,7 @@ ${formData.experience}${familySection}${notesSection}`;
         const phoneNumber = '60163222135';
         window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
         pushBookingEvent('whatsapp_conversation_started', safeEventPayload, ctaLocation);
+        setFormData(initialFormState); // sent: start fresh next time
         closeBooking();
     };
 

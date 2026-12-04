@@ -471,7 +471,7 @@ const Header = () => {
                                             key="submenu"
                                             aria-label={activeSubmenu}
                                             className="mobile-sheet-view is-submenu"
-                                            style={{ marginTop: submenuTop }}
+                                            
                                             initial={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             exit={{ opacity: 0, x: reduceMotion ? 0 : 16 }}
@@ -807,7 +807,8 @@ const Header = () => {
                 -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
                 mask-image: linear-gradient(to bottom, transparent, #000 18px, #000 calc(100% - 28px), transparent);
             }
-            .mobile-sheet-view { margin-top: auto; width: 100%; }
+            .mobile-sheet-view { margin-top: 0; padding-top: 48px; width: 100%; }
+            .mobile-sheet-view.is-submenu { padding-top: 48px; }
 
             @keyframes mobileSheetRise {
                 from { opacity: 0; transform: translateY(14px); }
