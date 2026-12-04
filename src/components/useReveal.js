@@ -131,7 +131,6 @@ export const REVEAL_CSS = `
             from { opacity: 0; transform: translateY(20px); filter: blur(5px); }
             to { opacity: 1; transform: none; filter: none; }
         }
-        @keyframes spx-photo-in { from { opacity: 0; } to { opacity: 1; } }
         .spx-hero-copy > * {
             /* backwards, not both: once landed, no filter is left on the text. */
             animation: spx-hero-in 1050ms cubic-bezier(0.16,1,0.3,1) backwards;
@@ -139,6 +138,7 @@ export const REVEAL_CSS = `
         }
         .spx-hero-copy > :nth-child(2) { --hi: 1; }
         .spx-hero-copy > :nth-child(3) { --hi: 2; }
-        .spx-hero-media img { animation: spx-photo-in 1200ms ease-out backwards; }
+        /* The photo does not animate (round 16): it shows as soon as it
+           arrives, over its blurred placeholder. */
     }
 `;

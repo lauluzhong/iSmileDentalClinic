@@ -5,6 +5,8 @@ import { useBooking } from '../context/BookingContext';
 import Button from './Button';
 import FaqAccordion from './FaqAccordion';
 import { HERO_SIZES, heroSrcSet, heroFallback } from '../data/heroImages';
+import heroPlaceholders from '../data/hero-placeholders.json';
+import { brandsFor } from '../data/brands';
 import RelatedReading from './RelatedReading';
 import Style from './Style';
 import { wholeReview } from './reviewText';
@@ -120,6 +122,34 @@ export function ReviewCards({ authors }) {
                     ))}
                 </div>
                 <Link to="/reviews" className="spx-compare-link spx-all-reviews" data-reveal>Read all reviews <ArrowRight size={16} /></Link>
+            </div>
+        </section>
+    );
+}
+
+/** A tiny blurred copy of the hero photo (32px, inline) painted behind it, so
+ *  the hero is never an empty box while the photo arrives. */
+export function heroPlaceholderStyle(base, position) {
+    const data = base && heroPlaceholders[base];
+    if (!data) return undefined;
+    return { backgroundImage: `url(${data})`, backgroundSize: 'cover', backgroundPosition: position || '50% 50%' };
+}
+
+/** Quiet row of the brands we use on this page: grey marks, colour on hover
+ *  (desktop only). Renders nothing when the page has no brands. */
+export function BrandStrip({ brands }) {
+    if (!brands || !brands.length) return null;
+    return (
+        <section className="spx-brands" aria-label="Brands we use">
+            <div className="container">
+                <p className="spx-brands-label">Brands we use</p>
+                <ul className="spx-brands-row">
+                    {brands.map((b) => (
+                        <li key={b.name}>
+                            <img src={b.src} alt={b.name} width={Math.round(b.w * b.h / b.h0)} height={b.h} style={{ '--bh': `${b.h}px` }} loading="eager" decoding="async" />
+                        </li>
+                    ))}
+                </ul>
             </div>
         </section>
     );
@@ -453,6 +483,45 @@ const SPX_CSS = `
                     .spx-review-rail { margin-top: 40px; }
                     .spx-rail > * { flex-basis: 86%; }
                 }
+
+                /* ---------- Round 16: numbers in the first screen, brand strip, tighter rhythm ---------- */
+                @media (min-width: 1025px) {
+                    /* The hero leaves room for the number strip on the same
+                       screen (1440x900: hero 664px, numbers end near 850px). */
+                    .spx .spx-hero-media { height: clamp(460px, calc(100svh - 236px), 760px) !important; min-height: 0 !important; }
+                    .spx .tn-strip-wrap { padding: 36px 0 32px; }
+                }
+                .spx .tn-section { padding: 0 !important; }
+                .spx-brands { padding: 36px 0 0; background: #fff; text-align: center; }
+                .spx-brands-label {
+                    margin: 0 0 18px; font-size: 0.8125rem; letter-spacing: 0.02em; color: var(--color-text-grey);
+                }
+                .spx-brands-row {
+                    list-style: none; margin: 0; padding: 0;
+                    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 56px;
+                }
+                .spx-brands-row li { display: flex; align-items: center; }
+                .spx-brands-row img {
+                    display: block; height: var(--bh, 32px); width: auto; max-width: 100%;
+                    filter: grayscale(1); opacity: 0.55;
+                    transition: filter 250ms var(--ease), opacity 250ms var(--ease);
+                }
+                @media (hover: hover) {
+                    .spx-brands-row li:hover img { filter: none; opacity: 1; }
+                }
+                /* One section gap above the reviews, a smaller one below, and the
+                   next section does not add a second full gap on top of it. */
+                .spx .spx-reviews { padding: 72px 0 56px !important; }
+                .spx .spx-brands + .spx-reviews { padding-top: 56px !important; }
+                .spx .spx-reviews + section { padding-top: var(--space-section) !important; }
+                @media (max-width: 768px) {
+                    .spx-brands { padding-top: 28px; }
+                    .spx-brands-row { gap: 20px 32px; }
+                    .spx-brands-row img { height: calc(var(--bh, 32px) * 0.8); }
+                    .spx .spx-reviews { padding: 48px 0 40px !important; }
+                    .spx .spx-brands + .spx-reviews { padding-top: 40px !important; }
+                    .spx .spx-reviews + section { padding-top: 56px !important; }
+                }
 `;
 
 export default function ServicePageLayout({
@@ -509,7 +578,7 @@ export default function ServicePageLayout({
         <div className="specialty-page spx" ref={rootRef}>
             {helmet}
             <section className="spx-hero">
-                <div className="spx-hero-media">
+                <div className="spx-hero-media" style={heroPlaceholderStyle(heroImage, imagePosition)}>
                     {heroImage ? (
                         <picture>
                             <source type="image/webp" srcSet={heroSrcSet(heroImage, 'webp')} sizes={HERO_SIZES} />
@@ -545,9 +614,13 @@ export default function ServicePageLayout({
                 </div>
             </section>
 
-            <ReviewCards authors={reviews} />
-
+            {/* Round 16 order: hero, numbers (same first screen on desktop),
+                brands where there are any, then what patients say. */}
             {relatedKey && <TrustSection slug={relatedKey.split('/').pop()} />}
+
+            <BrandStrip brands={brandsFor(relatedKey)} />
+
+            <ReviewCards authors={reviews} />
 
             <section className="spx-sec spx-band-tint">
                 <div className="container">

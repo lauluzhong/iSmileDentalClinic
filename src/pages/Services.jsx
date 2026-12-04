@@ -5,7 +5,8 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
 import FaqAccordion from '../components/FaqAccordion';
-import { ReviewCards, SpxStyle } from '../components/ServicePageLayout';
+import { ReviewCards, SpxStyle, BrandStrip, heroPlaceholderStyle } from '../components/ServicePageLayout';
+import { brandsFor } from '../data/brands';
 import { HERO_SIZES, heroSrcSet, heroFallback, hubHero } from '../data/heroImages';
 import useReveal from '../components/useReveal';
 import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
@@ -144,7 +145,7 @@ const ServiceHub = () => {
 
             {/* Hero: the treatment-page hero, words on the photo */}
             <section className="spx-hero">
-                <div className="spx-hero-media">
+                <div className="spx-hero-media" style={heroPlaceholderStyle(img, posDesktop)}>
                     <picture>
                         <source type="image/webp" srcSet={heroSrcSet(img, 'webp')} sizes={HERO_SIZES} />
                         <img
@@ -178,6 +179,8 @@ const ServiceHub = () => {
                     <TrustStyle />
                 </section>
             )}
+
+            <BrandStrip brands={brandsFor(`services/${category}`)} />
 
             <ReviewCards authors={HUB_REVIEWS[category]} />
 
@@ -283,7 +286,6 @@ const ServiceHub = () => {
 
             <SpxStyle />
             <Style>{`
-                .hub-numbers-band { padding-top: 8px; }
                 .hub-hero-img { object-position: var(--pos); transform: scale(var(--zoom, 1)); transform-origin: 0% 0%; }
                 /* Keep the words in the empty left of the photo, off the people. */
                 @media (min-width: 769px) { .service-hub .svc-hero-lead { max-width: clamp(250px, 22vw, 340px); } }
