@@ -6,6 +6,7 @@ import Button from '../components/Button';
 import RelatedReading from '../components/RelatedReading';
 import FaqAccordion from '../components/FaqAccordion';
 import { ReviewCards, SpxStyle } from '../components/ServicePageLayout';
+import { HERO_SIZES, heroSrcSet, heroFallback, hubHero } from '../data/heroImages';
 import useReveal from '../components/useReveal';
 import { StatsBand, TrustStyle, hubNumbers } from '../components/TrustNumbers';
 import { serviceContentFor } from '../data/serviceContent/index.js';
@@ -101,7 +102,7 @@ const ServiceHub = () => {
 
     if (!data) return <div className="container section-padding">Service not found</div>;
 
-    // Focal point of each hub hero photo (v3, 1536x1024): [desktop, phone].
+    // Focal point of each hub hero photo (v4, served 1024 to 3072 wide): [desktop, phone].
     const HERO_POS = {
         protect: ['50% 70%', '61% 50%', 1.08, 1],
         straighten: ['50% 85%', '59% 50%', 1, 1],
@@ -131,7 +132,7 @@ const ServiceHub = () => {
     // built from the same list.
     const hubFaqs = serviceContentFor(`services/${category}`).faqs;
     const strip = hubNumbers(category);
-    const img = `/images/services/hubs/${category}-hero-v3`;
+    const img = hubHero(category);
 
     return (
         <div className="service-hub spx" ref={rootRef}>
@@ -145,13 +146,15 @@ const ServiceHub = () => {
             <section className="spx-hero">
                 <div className="spx-hero-media">
                     <picture>
-                        <source type="image/webp" srcSet={`${img}.webp`} />
+                        <source type="image/webp" srcSet={heroSrcSet(img, 'webp')} sizes={HERO_SIZES} />
                         <img
                             className="hub-hero-img"
-                            src={`${img}.jpg`}
+                            src={heroFallback(img)}
+                            srcSet={heroSrcSet(img, 'jpg')}
+                            sizes={HERO_SIZES}
                             alt={data.displayTitle}
-                            width="1536"
-                            height="1024"
+                            width="3072"
+                            height="2048"
                             style={{ '--pos': posDesktop, '--pos-m': posPhone, '--zoom': zoomDesktop, '--zoom-m': zoomPhone }}
                             loading="eager"
                             fetchpriority="high"

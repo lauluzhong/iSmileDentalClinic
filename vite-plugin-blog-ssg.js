@@ -6,6 +6,8 @@ import dentists, { dentistSeo } from './src/data/dentists.js';
 import { relatedServices } from './src/data/blogServiceLinks.js';
 import { pickRelatedPosts } from './src/data/serviceBlogLinks.js';
 import { SERVICE_CONTENT } from './src/data/serviceContent/index.js';
+import { TREATMENT_PAGES } from './src/data/treatmentPages.js';
+import { HERO_SIZES, heroSrcSet, hubHero, IMPLANTS_HERO } from './src/data/heroImages.js';
 import { servicesData } from './src/data/servicesData.jsx';
 import imageVariants from './src/data/image-variants.json' with { type: 'json' };
 
@@ -152,7 +154,7 @@ function hreflangTags(canonicalUrl) {
  */
 function buildPage({ title, ogTitle, description, canonicalUrl, ogType, ogImage,
                      extraMeta = [], jsonLd = [], body, cssLink, scriptTag,
-                     currentPath = '' }) {
+                     currentPath = '', headExtra = '' }) {
   // Social cards use the bare headline; only <title> carries the site suffix.
   const social = ogTitle || title;
   return [
@@ -166,6 +168,7 @@ function buildPage({ title, ogTitle, description, canonicalUrl, ogType, ogImage,
     '  <title>' + title + '</title>',
     '  <meta name="description" content="' + description + '" />',
     '  <link rel="canonical" href="' + canonicalUrl + '" />',
+    ...(headExtra ? [headExtra] : []),
     ...hreflangTags(canonicalUrl),
     '',
     '  <!-- Open Graph / Facebook -->',
@@ -619,6 +622,17 @@ export default function blogSSG() {
             : '',
         ].filter(Boolean).join('\n');
 
+        // The hero photo is the largest thing on screen and the page is
+        // drawn by JS, so tell the browser about it up front. imagesrcset
+        // lets it pick the same file the <picture> will ask for.
+        const heroBase = categoryKey
+          ? hubHero(categoryKey)
+          : (page.component === 'DentalImplants' ? IMPLANTS_HERO : (TREATMENT_PAGES[page.component] || {}).heroImage);
+        const heroPreload = heroBase
+          ? '  <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="' +
+            escapeHtml(heroSrcSet(heroBase, 'webp')) + '" imagesizes="' + escapeHtml(HERO_SIZES) + '" />'
+          : '';
+
         const html = buildPage({
           title: safeTitle,
           description: safeDescription,
@@ -627,6 +641,7 @@ export default function blogSSG() {
           ogType: 'website',
           ogImage: SITE_URL + '/logo.png',
           jsonLd,
+          headExtra: heroPreload,
           body,
           cssLink: entryCss ? '  <link rel="stylesheet" href="' + entryCss + '" />' : '',
           scriptTag: entryScript ? '  <script type="module" src="' + entryScript + '"><\/script>' : '',

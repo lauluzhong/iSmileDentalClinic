@@ -27,7 +27,7 @@ const DentalImplants = () => {
                 </Helmet>
             )}
             image="/images/service_replace.png"
-            heroImage="/images/services/implants-hero-v2"
+            heroImage="/images/services/implants-hero-v4"
             imagePosition="58% 20%"
             title="Dental Implants"
             titleAccent="Implants"

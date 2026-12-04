@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { useBooking } from '../context/BookingContext';
 import Button from './Button';
 import FaqAccordion from './FaqAccordion';
+import { HERO_SIZES, heroSrcSet, heroFallback } from '../data/heroImages';
 import RelatedReading from './RelatedReading';
 import Style from './Style';
 import { wholeReview } from './reviewText';
@@ -491,11 +492,9 @@ export default function ServicePageLayout({
         })();
         return () => { live = false; };
     }, [dark, video && video.src]);
-    // Hero photo: the dedicated implants photo if present, else the page image.
+    // Hero photo: the page's own hero (four widths, see data/heroImages.js),
+    // else the page image.
     const fallback = image ? `${image.replace(/\.(png|jpe?g)$/i, '')}-1024w.jpg` : '';
-    const heroChain = [...(heroImage ? [`${heroImage}.webp`, `${heroImage}.jpg`] : []), fallback];
-    const [heroIdx, setHeroIdx] = useState(0);
-    const heroSrc = heroChain[heroIdx];
 
     // Kommons-style fade-in, inside the /ui-ux limits: 20px rise + slight
     // blur clearing, 400ms ease-out, ≤80ms stagger, once. Content is visible
@@ -511,14 +510,30 @@ export default function ServicePageLayout({
             {helmet}
             <section className="spx-hero">
                 <div className="spx-hero-media">
-                    <img
-                        src={heroSrc}
-                        onError={() => setHeroIdx((n) => Math.min(n + 1, heroChain.length - 1))}
-                        alt={imageAlt || title}
-                        style={{ objectPosition: imagePosition }}
-                        loading="eager"
-                        fetchpriority="high"
-                    />
+                    {heroImage ? (
+                        <picture>
+                            <source type="image/webp" srcSet={heroSrcSet(heroImage, 'webp')} sizes={HERO_SIZES} />
+                            <img
+                                src={heroFallback(heroImage)}
+                                srcSet={heroSrcSet(heroImage, 'jpg')}
+                                sizes={HERO_SIZES}
+                                alt={imageAlt || title}
+                                width="3072"
+                                height="2048"
+                                style={{ objectPosition: imagePosition }}
+                                loading="eager"
+                                fetchpriority="high"
+                            />
+                        </picture>
+                    ) : (
+                        <img
+                            src={fallback}
+                            alt={imageAlt || title}
+                            style={{ objectPosition: imagePosition }}
+                            loading="eager"
+                            fetchpriority="high"
+                        />
+                    )}
                     <div className="spx-hero-scrim" aria-hidden="true" />
                 </div>
                 <div className="container spx-hero-copy">
