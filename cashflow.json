@@ -1,78 +1,63 @@
 {
-  "as_of": "2026-12-04",
-  "mode": "eod",
+  "as_of": "2026-12-05",
+  "mode": "midday",
   "fresh": true,
-  "generated_myt": "2026-12-04 19:50",
-  "source_max_paydate": "2026-12-04",
-  "source_max_procdate": "2026-12-04",
+  "generated_myt": "2026-12-05 12:05",
+  "source_max_paydate": "2026-12-05",
+  "source_max_procdate": "2026-12-05",
   "today": {
-    "collected": 49025.0,
-    "produced": 18620.0,
-    "patients_seen": 28,
-    "new_patients": 2,
+    "collected": 1810.0,
+    "produced": 1390.0,
+    "patients_seen": 12,
+    "new_patients": 0,
     "by_paytype": {
-      "Credit Card": 48605.0,
-      "Cash": 250.0,
-      "PBB QR": 170.0
+      "Credit Card": 1200.0,
+      "Internet Banking": 400.0,
+      "PBB QR": 210.0
     }
   },
   "mtd": {
-    "collected": 76240.0,
-    "produced": 57840.0,
-    "trading_days": 4,
-    "avg_per_trading_day": 19060.0,
-    "run_rate_26d": 495560.0,
+    "collected": 78050.0,
+    "produced": 59230.0,
+    "trading_days": 5,
+    "avg_per_trading_day": 15610.0,
+    "run_rate_26d": 405860.0,
     "by_paytype": {
-      "Credit Card": 70810.0,
-      "PBB QR": 4200.0,
-      "Cash": 790.0,
-      "Internet Banking": 440.0
+      "Credit Card": 72010.0,
+      "PBB QR": 4410.0,
+      "Internet Banking": 840.0,
+      "Cash": 790.0
     }
   },
-  "booked_next_14d": 263,
+  "booked_next_14d": 294,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 119,
-      "booked_min": 6120,
+      "appts": 101,
+      "booked_min": 5370,
       "capacity_min": 11120,
-      "pct": 55.03597122302158
+      "pct": 48.29136690647482
     },
     "next_14d": {
       "days": 14,
-      "appts": 248,
-      "booked_min": 12730,
+      "appts": 243,
+      "booked_min": 12640,
       "capacity_min": 22240,
-      "pct": 57.23920863309353
+      "pct": 56.83453237410072
     }
   },
   "doctors_worked": {
-    "count": 5,
+    "count": 4,
     "abbrs": [
       "Amy",
-      "Ling",
+      "Azeli",
       "Mah",
-      "Pris",
-      "Yeoh"
+      "Pris"
     ]
   },
-  "utilization": {
-    "chair_minutes": 1130,
-    "operatories": 4,
-    "open_minutes": 480,
-    "capacity_minutes": 1920,
-    "pct": 58.9
-  },
+  "utilization": null,
   "pnl": {
-    "locum_est": 21876,
-    "lab_est": 3421,
-    "gp": -6677.0,
-    "overhead_day": 3385.08,
-    "ebitda_day": -10062.08,
-    "depreciation_day": 1146.54,
-    "net_day": -11208.62,
-    "visits_matched": 27,
-    "available": true,
-    "produced": 18620.0
+    "available": false,
+    "reason": "n/a (midday)"
   }
 }
