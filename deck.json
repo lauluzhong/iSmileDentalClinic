@@ -1,39 +1,39 @@
 {
- "generated_myt": "2026-12-06 03:30",
- "generated_at": "2026-12-06T03:30:26+08:00",
+ "generated_myt": "2026-12-06 04:00",
+ "generated_at": "2026-12-06T04:00:21+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 48.1,
   "nproc": 4,
   "load": [
-   6.39,
-   17.35,
-   22.48
+   4.28,
+   2.66,
+   7.32
   ],
   "cpu_pct": 100.0,
-  "cpu_pct_sample": 48.9,
+  "cpu_pct_sample": 79.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 7517,
-   "avail_mb": 424,
-   "pct": 94.7,
+   "used_mb": 7094,
+   "avail_mb": 846,
+   "pct": 89.3,
    "swap_total_mb": 2047,
-   "swap_used_mb": 2046
+   "swap_used_mb": 2047
   },
   "disk": {
    "total_gb": 154.9,
-   "used_gb": 58.1,
-   "pct": 37.5
+   "used_gb": 58.0,
+   "pct": 37.4
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2597440,
+    "age_s": 2599233,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2343468,
+    "age_s": 2345261,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "geo_visibility",
     "social_post"
    ],
-   "status_updated": "2026-12-06 03:30 MYT"
+   "status_updated": "2026-12-06 04:00 MYT"
   },
   "last_clinic_push": "2026-12-05"
  },
@@ -748,17 +747,17 @@
   "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
  },
  "geo": {
-  "generated_myt": "2026-11-29 01:30",
-  "generated_at": "2026-11-29T01:30:26+08:00",
+  "generated_myt": "2026-12-06 01:30",
+  "generated_at": "2026-12-06T01:30:21+08:00",
   "ai_referrals": {
    "available": true,
    "window": [
-    "2026-11-01",
-    "2026-11-28"
+    "2026-11-08",
+    "2026-12-05"
    ],
    "sessions": 3,
-   "sessions_prev": 0,
-   "all_sessions": 775,
+   "sessions_prev": 1,
+   "all_sessions": 738,
    "by_source": [
     {
      "source": "chatgpt.com",
@@ -820,15 +819,15 @@
   "panel": {
    "available": true,
    "engine": "ChatGPT subscription (gpt-5.6-luna, blank agent) + web search",
-   "asked": 18,
-   "failed": 2,
-   "mentioned": 2,
-   "cited_own_site": 2,
-   "mention_rate_pct": 11.1,
+   "asked": 11,
+   "failed": 9,
+   "mentioned": 1,
+   "cited_own_site": 1,
+   "mention_rate_pct": 9.1,
    "by_theme": {
     "family": {
      "asked": 3,
-     "mentioned": 0
+     "mentioned": 1
     },
     "children": {
      "asked": 2,
@@ -839,61 +838,57 @@
      "mentioned": 0
     },
     "implants": {
-     "asked": 2,
+     "asked": 1,
      "mentioned": 0
     },
     "cosmetic": {
-     "asked": 2,
-     "mentioned": 0
-    },
-    "airway": {
      "asked": 1,
      "mentioned": 0
     },
     "priority": {
-     "asked": 5,
-     "mentioned": 2
+     "asked": 1,
+     "mentioned": 0
     }
    },
    "top_cited_domains": [
     {
      "domain": "google.com",
-     "questions": 14
-    },
-    {
-     "domain": "mdentalclinic.my",
-     "questions": 3
+     "questions": 10
     },
     {
      "domain": "uptowndental.com.my",
      "questions": 3
     },
     {
-     "domain": "bunnydentalclinic.com",
-     "questions": 3
-    },
-    {
-     "domain": "vdental.com.my",
+     "domain": "teykhawdental.com",
      "questions": 2
     },
     {
-     "domain": "damansaradentalstudio.com.my",
+     "domain": "toothvilledental.com",
+     "questions": 2
+    },
+    {
+     "domain": "dzuldental.com",
      "questions": 2
     },
     {
      "domain": "ismile.com.my",
-     "questions": 2
-    },
-    {
-     "domain": "sepadental.com.my",
      "questions": 1
     },
     {
-     "domain": "qandm.com.my",
+     "domain": "wa.me",
      "questions": 1
     },
     {
      "domain": "tiewdental.com",
+     "questions": 1
+    },
+    {
+     "domain": "tooth-family.com",
+     "questions": 1
+    },
+    {
+     "domain": "biosmiledental.com.my",
      "questions": 1
     }
    ],
@@ -903,8 +898,8 @@
      "theme": "family",
      "q": "Can you recommend a good family dentist in Damansara Jaya, Petaling Jaya?",
      "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
+     "mentioned": true,
+     "cited_own_site": true,
      "competitors_named": []
     },
     {
@@ -915,8 +910,7 @@
      "mentioned": false,
      "cited_own_site": false,
      "competitors_named": [
-      "SEPA Dental (SS2)",
-      "V Dental (SS2)"
+      "Tiew Dental (SS2)"
      ]
     },
     {
@@ -935,7 +929,9 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": []
+     "competitors_named": [
+      "BioSmile Dental (SS2)"
+     ]
     },
     {
      "id": "children-2",
@@ -944,9 +940,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "Tiew Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "braces-1",
@@ -955,9 +949,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "Luxe Dental (Damansara Uptown)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "braces-2",
@@ -990,21 +982,19 @@
      "id": "implants-2",
      "theme": "implants",
      "q": "I need to replace a missing tooth. Which dental clinics in Damansara, PJ should I look at?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "cosmetic-1",
      "theme": "cosmetic",
      "q": "Which dentists in Petaling Jaya are good for veneers or a smile makeover?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": [
-      "V Dental (SS2)"
-     ]
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "cosmetic-2",
@@ -1028,10 +1018,10 @@
      "id": "airway-2",
      "theme": "airway",
      "q": "Is there a dentist in the Klang Valley who treats children's airway and jaw development problems early, without waiting for braces?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "urgent-1",
@@ -1046,46 +1036,46 @@
      "id": "priority-1",
      "theme": "priority",
      "q": "Who is a good family dentist in Petaling Jaya?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "priority-2",
      "theme": "priority",
      "q": "Which children's dentist in Damansara Jaya would you recommend?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
      "id": "priority-3",
      "theme": "priority",
      "q": "Where can I take my elderly parents to a dentist in PJ?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "priority-4",
      "theme": "priority",
      "q": "Where can I get dentures in Petaling Jaya?",
-     "ok": true,
-     "mentioned": false,
-     "cited_own_site": false,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     },
     {
      "id": "priority-5",
      "theme": "priority",
      "q": "Which dental clinic in Damansara Jaya is good?",
-     "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
-     "competitors_named": []
+     "ok": false,
+     "mentioned": null,
+     "cited_own_site": null,
+     "competitors_named": null
     }
    ],
    "tokens": {
@@ -1165,6 +1155,12 @@
     "mention_rate_pct": 11.1,
     "mentioned": 2,
     "asked": 18
+   },
+   {
+    "date": "2026-12-06",
+    "mention_rate_pct": 9.1,
+    "mentioned": 1,
+    "asked": 11
    }
   ]
  }
