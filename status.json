@@ -1,13 +1,15 @@
 {
-  "updated": "2026-12-06 05:45 MYT",
-  "running": [],
+  "updated": "2026-12-06 06:00 MYT",
+  "running": [
+    "competitor_watch"
+  ],
   "jobs": {
     "gbp_reply": {
       "state": "idle",
       "last": "2026-12-05 06:04 MYT"
     },
     "competitor_watch": {
-      "state": "failed",
+      "state": "running",
       "last": "2026-10-25 06:05 MYT"
     },
     "review_curation": {
