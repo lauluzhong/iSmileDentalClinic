@@ -1,24 +1,24 @@
 {
- "generated_myt": "2026-12-06 06:30",
- "generated_at": "2026-12-06T06:30:20+08:00",
+ "generated_myt": "2026-12-06 07:00",
+ "generated_at": "2026-12-06T07:00:26+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 48.2,
   "nproc": 4,
   "load": [
-   2.26,
-   0.98,
-   0.82
+   1.31,
+   0.75,
+   0.87
   ],
-  "cpu_pct": 56.5,
-  "cpu_pct_sample": 36.1,
+  "cpu_pct": 32.8,
+  "cpu_pct_sample": 1.4,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 3998,
-   "avail_mb": 3942,
-   "pct": 50.3,
+   "used_mb": 4595,
+   "avail_mb": 3346,
+   "pct": 57.9,
    "swap_total_mb": 2047,
-   "swap_used_mb": 133
+   "swap_used_mb": 132
   },
   "disk": {
    "total_gb": 154.9,
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2608232,
+    "age_s": 2610037,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2354260,
+    "age_s": 2356065,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "review_curation",
     "social_post"
    ],
-   "status_updated": "2026-12-06 06:30 MYT"
+   "status_updated": "2026-12-06 07:00 MYT"
   },
   "last_clinic_push": "2026-12-06"
  },
@@ -717,7 +716,7 @@
  "social": {
   "available": true,
   "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "window_days": 30,
   "accounts": [
    {
