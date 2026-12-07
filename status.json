@@ -2,8 +2,7 @@
   "updated": "2026-12-07 09:30 MYT",
   "running": [
     "deck_stats",
-    "geo_page",
-    "social_post"
+    "geo_page"
   ],
   "jobs": {
     "gbp_reply": {
@@ -103,8 +102,8 @@
       "last": "2026-12-06 08:21 MYT"
     },
     "social_post": {
-      "state": "running",
-      "last": "2026-12-07 09:15 MYT"
+      "state": "idle",
+      "last": "2026-12-07 09:30 MYT"
     },
     "social_comments": {
       "state": "idle",
