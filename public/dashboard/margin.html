@@ -647,7 +647,7 @@
         <table class="tx" id="day-table" style="min-width:940px">
           <thead><tr>
             <th>Date</th><th class="num">Visits</th><th class="num">Production</th>
-            <th class="num">Locum (est.)</th><th class="num">Lab (est.)</th>
+            <th class="num">Locum (est.)</th><th class="num">Lab &amp; materials (est.)</th>
             <th class="num">Gross profit</th>
             <th class="num">EBITDA-day</th>
             <th class="num col-final">NET-day</th><th>Verdict</th>
@@ -1263,7 +1263,7 @@ function renderDay(){
     document.getElementById('day-note').innerHTML='';
     return;
   }
-  const OH=P.overhead_day, DEP=P.depreciation_day;
+  const OH=P.overhead_day, DEP=P.depreciation_day, MAT=P.materials_pct||0;
   const srm = v => (v<0?'−':'')+rm0(Math.abs(v));            // signed RM, minus-sign glyph
   const byDay = groupBy(r=>r.date, windowed());
   /* a day with no production is not a trading day (11 May 2025, a Sunday, holds one RM0 ortho line) */
@@ -1271,8 +1271,9 @@ function renderDay(){
   const T={n:0,visits:0,production:0,locum:0,lab:0,gp:0,eb:0,net:0,green:0}, list=[];
   document.getElementById('day-body').innerHTML = days.map(d=>{
     const t=totals(byDay[d]);
-    const gp=t.production-t.locum-t.lab, eb=gp-OH, net=eb-DEP;
-    T.n++; T.visits+=t.shows; T.production+=t.production; T.locum+=t.locum; T.lab+=t.lab;
+    const lm=t.lab+t.production*MAT;                         // lab + materials driver (meta.pnl.materials_pct)
+    const gp=t.production-t.locum-lm, eb=gp-OH, net=eb-DEP;
+    T.n++; T.visits+=t.shows; T.production+=t.production; T.locum+=t.locum; T.lab+=lm;
     T.gp+=gp; T.eb+=eb; T.net+=net; if(eb>=0) T.green++;
     list.push({d,production:t.production,eb,net});
     return `<tr data-day="${d}">
@@ -1280,7 +1281,7 @@ function renderDay(){
       <td class="num mono">${t.shows}</td>
       <td class="num mono">${rm0(t.production)}</td>
       <td class="num mono">${rm0(t.locum)}</td>
-      <td class="num mono">${rm0(t.lab)}</td>
+      <td class="num mono">${rm0(lm)}</td>
       <td class="num mono">${srm(gp)}</td>
       <td class="num mono ${eb<0?'neg':'pos'}">${srm(eb)}</td>
       <td class="num mono col-final ${net<0?'neg':''}">${srm(net)}</td>
@@ -1300,7 +1301,7 @@ function renderDay(){
     <td>${T.green}/${T.n} EBITDA-positive</td>
   </tr>` : '';
   document.getElementById('day-note').innerHTML =
-    `<b>Assumptions:</b> EBITDA-day = gross profit − overhead RM ${rm0(OH)}/day; NET-day = EBITDA-day − depreciation RM ${rm0(DEP)}/day. Both are the monthly figure ÷ ${P.trading_days_month||26} trading days, charged to every trading day in full regardless of utilization — same formula as the nightly Telegram digest. Estimates, not accounts. `+
+    `<b>Assumptions:</b> Locum is each doctor's share of the work done that day (not of what was collected). Materials at ${(MAT*100).toFixed(1)}% of production. EBITDA-day = gross profit − overhead RM ${rm0(OH)}/day; NET-day = EBITDA-day − depreciation RM ${rm0(DEP)}/day. Both are the monthly figure ÷ ${P.trading_days_month||26} trading days, charged to every trading day in full regardless of utilization — same formula as the nightly Telegram digest. Estimates, not accounts. `+
     (burnBasis.alloc==='fullday'
       ? `The per-visit <b>true-margin</b> views are currently on the same <b>Full day (÷26)</b> burn basis, so their window totals tie out to this table (${burnBasis.dep==='net'?'NET':'EBITDA'} column).`
       : `<b>Note:</b> this tab <b>always</b> shows full-day P&amp;L regardless of the Burn basis control — the per-visit <b>true-margin</b> views are currently on <b>Chair-hours used</b>, which charges fixed cost only for hours actually occupied and so flatters quiet days.`);
