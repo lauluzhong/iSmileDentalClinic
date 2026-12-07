@@ -1,5 +1,5 @@
 {
- "generated_myt": "2026-12-07T18:37:07+08:00",
+ "generated_myt": "2026-12-07T19:37:07+08:00",
  "as_of": "2026-12-07",
  "dedupe": "one person counts once per month per stage. Lead = social/web lead, or a recall/blast recipient who CLICKED (replies not tracked yet). Front desk = carded social/web leads + BTL clickers (on the follow-up list). Booked = a lead who booked within 90 days, credited to that lead's source AND to the month of the lead (cohort), one patient once; btl sent = messages, clicked = unique people who clicked = BTL leads; booked after, not because of. btl.*.booked_after_send = booked after a send with no click (outside the funnel). btl sent/clicked = e10 messages (same source as recall.json). recall.json value.mtd differs on purpose: it counts only matured cohorts (90 days) with production, so a fresh booking shows here first and there later",
  "months": {
@@ -16,9 +16,9 @@
      "replied": null,
      "leads": 12,
      "booked_after_send": 7,
-     "booked_household": 96,
+     "booked_household": 100,
      "booked_household_30d": 6,
-     "came_in": 56
+     "came_in": 57
     },
     "blast": {
      "sent": 0,
@@ -94,9 +94,9 @@
      "replied": null,
      "leads": 3,
      "booked_after_send": 17,
-     "booked_household": 47,
+     "booked_household": 48,
      "booked_household_30d": 3,
-     "came_in": 26
+     "came_in": 25
     },
     "blast": {
      "sent": 0,
@@ -172,9 +172,9 @@
      "replied": null,
      "leads": 40,
      "booked_after_send": 68,
-     "booked_household": 305,
+     "booked_household": 311,
      "booked_household_30d": 27,
-     "came_in": 161
+     "came_in": 167
     },
     "blast": {
      "sent": 0,
@@ -250,9 +250,9 @@
      "replied": null,
      "leads": 19,
      "booked_after_send": 78,
-     "booked_household": 176,
-     "booked_household_30d": 29,
-     "came_in": 100
+     "booked_household": 182,
+     "booked_household_30d": 28,
+     "came_in": 99
     },
     "blast": {
      "sent": 0,
@@ -328,9 +328,9 @@
      "replied": null,
      "leads": 32,
      "booked_after_send": 74,
-     "booked_household": 141,
+     "booked_household": 143,
      "booked_household_30d": 20,
-     "came_in": 76
+     "came_in": 77
     },
     "blast": {
      "sent": 0,
@@ -406,9 +406,9 @@
      "replied": null,
      "leads": 22,
      "booked_after_send": 60,
-     "booked_household": 138,
+     "booked_household": 143,
      "booked_household_30d": 40,
-     "came_in": 92
+     "came_in": 94
     },
     "blast": {
      "sent": 1,
@@ -484,8 +484,8 @@
      "replied": null,
      "leads": 24,
      "booked_after_send": 69,
-     "booked_household": 103,
-     "booked_household_30d": 66,
+     "booked_household": 105,
+     "booked_household_30d": 67,
      "came_in": 65
     },
     "blast": {
@@ -494,7 +494,7 @@
      "replied": null,
      "leads": 21,
      "booked_after_send": 0,
-     "booked_household": 100,
+     "booked_household": 104,
      "booked_household_30d": 85,
      "came_in": 67
     },
@@ -574,8 +574,8 @@
      "replied": null,
      "leads": 18,
      "booked_after_send": 78,
-     "booked_household": 62,
-     "booked_household_30d": 62,
+     "booked_household": 65,
+     "booked_household_30d": 65,
      "came_in": 33
     },
     "blast": {
@@ -584,7 +584,7 @@
      "replied": null,
      "leads": 62,
      "booked_after_send": 0,
-     "booked_household": 117,
+     "booked_household": 122,
      "booked_household_30d": 111,
      "came_in": 57
     },
@@ -655,9 +655,9 @@
      "replied": null,
      "leads": 7,
      "booked_after_send": 15,
-     "booked_household": 1,
-     "booked_household_30d": 1,
-     "came_in": 0
+     "booked_household": 4,
+     "booked_household_30d": 4,
+     "came_in": 1
     },
     "blast": {
      "sent": 0,
@@ -728,7 +728,7 @@
     "2026-10-29"
    ],
    "sent": 676,
-   "booked": 100,
+   "booked": 104,
    "booked_30d": 85,
    "came_in": 67
   },
@@ -738,7 +738,7 @@
     "2026-11-02"
    ],
    "sent": 951,
-   "booked": 63,
+   "booked": 66,
    "booked_30d": 57,
    "came_in": 34
   },
@@ -748,7 +748,7 @@
     "2026-11-06"
    ],
    "sent": 1989,
-   "booked": 54,
+   "booked": 56,
    "booked_30d": 54,
    "came_in": 23
   }
