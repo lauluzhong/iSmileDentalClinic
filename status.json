@@ -2,6 +2,7 @@
   "updated": "2026-12-07 09:30 MYT",
   "running": [
     "deck_stats",
+    "geo_page",
     "social_post"
   ],
   "jobs": {
@@ -90,7 +91,7 @@
       "last": "2026-12-07 09:15 MYT"
     },
     "geo_page": {
-      "state": "idle",
+      "state": "running",
       "last": "2026-11-02 09:37 MYT"
     },
     "blast_tracker": {
