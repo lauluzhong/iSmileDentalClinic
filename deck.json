@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-09 19:30",
- "generated_at": "2026-12-09T19:30:22+08:00",
+ "generated_myt": "2026-12-09 20:00",
+ "generated_at": "2026-12-09T20:00:20+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 51.8,
   "nproc": 4,
   "load": [
-   0.86,
-   0.35,
-   0.36
+   1.05,
+   0.92,
+   0.79
   ],
-  "cpu_pct": 21.5,
-  "cpu_pct_sample": 4.9,
+  "cpu_pct": 26.2,
+  "cpu_pct_sample": 1.7,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5323,
-   "avail_mb": 2617,
-   "pct": 67.0,
+   "used_mb": 5151,
+   "avail_mb": 2789,
+   "pct": 64.9,
    "swap_total_mb": 2047,
    "swap_used_mb": 138
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2914233,
+    "age_s": 2916031,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2660261,
+    "age_s": 2662059,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,35 +49,35 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-09 19:30 MYT"
+   "status_updated": "2026-12-09 20:00 MYT"
   },
   "last_clinic_push": "2026-12-09"
  },
  "agents": [],
  "finance": {
-  "as_of": "2026-12-08",
-  "generated_myt": "2026-12-08 19:40",
+  "as_of": "2026-12-09",
+  "generated_myt": "2026-12-09 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
   "mtd": {
-   "production": 110150,
-   "visits": 203,
-   "chair_hours": 134.0,
-   "lab_est": 11794,
-   "locum_est": 35265,
-   "burn_loaded": 21440,
-   "true_margin": 41651,
+   "production": 119990,
+   "visits": 220,
+   "chair_hours": 148.6,
+   "lab_est": 12402,
+   "locum_est": 36111,
+   "burn_loaded": 23773,
+   "true_margin": 47704,
    "months": [
     "2026-12"
    ]
   },
   "ytd": {
-   "production": 2695353,
-   "visits": 6179,
-   "chair_hours": 4450.1,
-   "lab_est": 255401,
-   "locum_est": 872286,
-   "burn_loaded": 712013,
-   "true_margin": 855653,
+   "production": 2705193,
+   "visits": 6196,
+   "chair_hours": 4464.7,
+   "lab_est": 256009,
+   "locum_est": 873132,
+   "burn_loaded": 714346,
+   "true_margin": 861706,
    "months": [
     "2026-01",
     "2026-02",
@@ -157,25 +157,25 @@
    },
    {
     "month": "2026-12",
-    "production": 110150,
-    "true_margin": 41651
+    "production": 119990,
+    "true_margin": 47704
    }
   ],
   "pnl": {
    "basis": "Hybrid: months closed by the accountant are their actual income statement (every line, incl. revenue; locum reclassified to direct cost). Later months are estimates on a PRODUCTION basis: revenue = OpenDent production; locum + lab as in the margin dashboard; materials at the FY2026 model driver; fixed cost and depreciation from the FY2026 model v6 (27 Aug 2026). Dr Ong is salaried (inside Director remuneration).",
    "year": "2026",
-   "as_of": "2026-12-08",
+   "as_of": "2026-12-09",
    "ytd": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2631942,
+    "revenue": 2641782,
     "direct": {
-     "locum": 849279,
-     "lab": 257792,
-     "materials": 274119,
-     "total": 1381191
+     "locum": 850125,
+     "lab": 258400,
+     "materials": 275142,
+     "total": 1383668
     },
-    "gross_profit": 1250751,
+    "gross_profit": 1258114,
     "fixed": {
      "staff": 490655,
      "director": 339792,
@@ -184,13 +184,13 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 7182,
+    "ebitda": 14545,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -350234,
+    "net_profit": -342871,
     "one_off": {
      "total": 104211,
      "bonus": 39000,
@@ -239,14 +239,14 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2826265,
+    "revenue": 2836105,
     "direct": {
-     "locum": 915500,
-     "lab": 277408,
-     "materials": 294328,
-     "total": 1487237
+     "locum": 916346,
+     "lab": 278016,
+     "materials": 295352,
+     "total": 1489714
     },
-    "gross_profit": 1339028,
+    "gross_profit": 1346391,
     "fixed": {
      "staff": 490655,
      "director": 339792,
@@ -255,13 +255,13 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 95459,
+    "ebitda": 102822,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -261957,
+    "net_profit": -254594,
     "one_off": {
      "total": 104211,
      "bonus": 39000,
@@ -356,9 +356,9 @@
      {
       "month": "2026-12",
       "basis": "projection",
-      "revenue": 304473,
-      "ebitda": 13311,
-      "net_profit": -16461
+      "revenue": 314313,
+      "ebitda": 20674,
+      "net_profit": -9098
      }
     ],
     "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
@@ -711,14 +711,14 @@
     {
      "month": "2026-12",
      "basis": "estimate",
-     "revenue": 110150,
+     "revenue": 119990,
      "direct": {
-      "locum": 35265,
-      "lab": 11794,
-      "materials": 11456,
-      "total": 58515
+      "locum": 36111,
+      "lab": 12402,
+      "materials": 12479,
+      "total": 60992
      },
-     "gross_profit": 51635,
+     "gross_profit": 58998,
      "fixed": {
       "staff": 41674,
       "director": 28316,
@@ -733,13 +733,13 @@
       "kids_area": 20000,
       "total": 23500
      },
-     "ebitda": -74966,
+     "ebitda": -67603,
      "below": {
       "depreciation": 27397,
       "hp_interest": 2375,
       "total": 29772
      },
-     "net_profit": -104738
+     "net_profit": -97375
     }
    ],
    "config_source": "FY2026 Projection Refresh 2026-08-27.md (model v6, Financials/00_Models & Analysis): staff 41,674 (Apr-26 actual run-rate) \u00b7 director remuneration 28,316 \u00b7 owner salary 12,500 from Aug-26 \u00b7 premises & utilities 14,394 \u00b7 other operating 6,217 \u00b7 depreciation 27,397 (FY2026 328,760/12) \u00b7 HP interest 2,375 (TTM).",
