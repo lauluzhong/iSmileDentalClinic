@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-09 09:56",
- "generated_at": "2026-12-09T09:56:57+08:00",
+ "generated_myt": "2026-12-09 09:57",
+ "generated_at": "2026-12-09T09:57:34+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 51.4,
   "nproc": 4,
   "load": [
    0.14,
-   0.48,
-   0.38
+   0.44,
+   0.37
   ],
   "cpu_pct": 3.5,
-  "cpu_pct_sample": 1.1,
+  "cpu_pct_sample": 1.5,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4839,
-   "avail_mb": 3101,
-   "pct": 60.9,
+   "used_mb": 4820,
+   "avail_mb": 3120,
+   "pct": 60.7,
    "swap_total_mb": 2047,
    "swap_used_mb": 156
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2879828,
+    "age_s": 2879865,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2625856,
+    "age_s": 2625893,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,7 +47,7 @@
     "snippet_batch"
    ],
    "running": [],
-   "status_updated": "2026-12-09 09:56 MYT"
+   "status_updated": "2026-12-09 09:57 MYT"
   },
   "last_clinic_push": "2026-12-08"
  },
@@ -359,7 +359,7 @@
       "net_profit": -16461
      }
     ],
-    "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
+    "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
     "runrate_revenue_month": 273818,
     "remaining_months": 0.71
    },
