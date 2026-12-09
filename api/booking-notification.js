@@ -15,7 +15,9 @@ export default async function handler(req, res) {
 
   // Telegram is optional now: once the owner retires it (delete its env vars),
   // the WhatsApp group carries the notification on its own.
-  const telegramOn = !!(BOT_TOKEN && CHAT_ID);
+  // Telegram RETIRED 9 Dec 2026 (LZ): the bot's key leaked via the public repo
+  // history and the bot was hijacked. WhatsApp (below) carries every booking.
+  const telegramOn = false && !!(BOT_TOKEN && CHAT_ID);
 
   const { name, contact, email, experience, sourcePage, timestamp } = req.body || {};
 
