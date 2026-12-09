@@ -1,21 +1,21 @@
 {
- "generated_myt": "2026-12-09 23:30",
- "generated_at": "2026-12-09T23:30:20+08:00",
+ "generated_myt": "2026-12-10 00:00",
+ "generated_at": "2026-12-10T00:00:18+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 51.9,
   "nproc": 4,
   "load": [
-   0.4,
-   0.46,
-   0.46
+   1.28,
+   1.04,
+   0.72
   ],
-  "cpu_pct": 10.0,
-  "cpu_pct_sample": 2.2,
+  "cpu_pct": 32.0,
+  "cpu_pct_sample": 2.1,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5039,
-   "avail_mb": 2901,
+   "used_mb": 5043,
+   "avail_mb": 2898,
    "pct": 63.5,
    "swap_total_mb": 2047,
    "swap_used_mb": 138
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2928632,
+    "age_s": 2930429,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2674659,
+    "age_s": 2676457,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-09 23:30 MYT"
+   "status_updated": "2026-12-10 00:00 MYT"
   },
   "last_clinic_push": "2026-12-09"
  },
@@ -239,14 +239,14 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2836105,
+    "revenue": 2827272,
     "direct": {
-     "locum": 916346,
-     "lab": 278016,
-     "materials": 295352,
-     "total": 1489714
+     "locum": 913336,
+     "lab": 277124,
+     "materials": 294433,
+     "total": 1484894
     },
-    "gross_profit": 1346391,
+    "gross_profit": 1342378,
     "fixed": {
      "staff": 490655,
      "director": 339792,
@@ -255,13 +255,13 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 102822,
+    "ebitda": 98809,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -254594,
+    "net_profit": -258607,
     "one_off": {
      "total": 104211,
      "bonus": 39000,
@@ -356,14 +356,14 @@
      {
       "month": "2026-12",
       "basis": "projection",
-      "revenue": 314313,
-      "ebitda": 20674,
-      "net_profit": -9098
+      "revenue": 305480,
+      "ebitda": 16661,
+      "net_profit": -13111
      }
     ],
     "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
     "runrate_revenue_month": 273818,
-    "remaining_months": 0.71
+    "remaining_months": 0.68
    },
    "months": [
     {
@@ -782,37 +782,8 @@
   "checked": "2026-12-09"
  },
  "social": {
-  "available": true,
-  "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2026-12-09",
-  "window_days": 30,
-  "accounts": [
-   {
-    "platform": "linkedin",
-    "username": "iSmile Dental Clinic",
-    "display": "iSmile Dental Clinic",
-    "followers": 46.0,
-    "growth_30d": 28.0,
-    "growth_pct_30d": 155.56,
-    "posts_on_platform": null,
-    "last_updated": "2026-12-09T10:42:28.884000Z",
-    "active": true
-   },
-   {
-    "platform": "facebook",
-    "username": "ismile.com.my",
-    "display": "iSmile Dental",
-    "followers": 1522.0,
-    "growth_30d": -3.0,
-    "growth_pct_30d": -0.2,
-    "posts_on_platform": null,
-    "last_updated": "2026-12-09T10:43:34.181000Z",
-    "active": true
-   }
-  ],
-  "instagram_30d": null,
-  "posts_published_via_zernio": 0,
-  "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
+  "available": false,
+  "note": "Zernio call failed: TimeoutError('The read operation timed out')"
  },
  "geo": {
   "generated_myt": "2026-12-06 01:30",
