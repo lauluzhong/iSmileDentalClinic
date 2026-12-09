@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-09 09:30",
- "generated_at": "2026-12-09T09:30:15+08:00",
+ "generated_myt": "2026-12-09 09:56",
+ "generated_at": "2026-12-09T09:56:57+08:00",
  "vps": {
   "hostname": "vmi3374460",
-  "uptime_days": 51.3,
+  "uptime_days": 51.4,
   "nproc": 4,
   "load": [
-   0.22,
-   0.13,
-   0.21
+   0.14,
+   0.48,
+   0.38
   ],
-  "cpu_pct": 5.5,
-  "cpu_pct_sample": 2.3,
+  "cpu_pct": 3.5,
+  "cpu_pct_sample": 1.1,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4657,
-   "avail_mb": 3283,
-   "pct": 58.7,
+   "used_mb": 4839,
+   "avail_mb": 3101,
+   "pct": 60.9,
    "swap_total_mb": 2047,
    "swap_used_mb": 156
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 2878226,
+    "age_s": 2879828,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2624254,
+    "age_s": 2625856,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -46,10 +46,8 @@
     "content_brief",
     "snippet_batch"
    ],
-   "running": [
-    "social_post"
-   ],
-   "status_updated": "2026-12-09 09:30 MYT"
+   "running": [],
+   "status_updated": "2026-12-09 09:56 MYT"
   },
   "last_clinic_push": "2026-12-08"
  },
@@ -184,15 +182,15 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 182,
+    "ebitda": 7182,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -357234,
+    "net_profit": -350234,
     "one_off": {
-     "total": 111211,
+     "total": 104211,
      "bonus": 39000,
      "codecapsule": 12000,
      "hrms": 1139,
@@ -200,7 +198,7 @@
      "hardware": 2080,
      "legal": 15000,
      "migration_blast": 3700,
-     "jia_yin": 7673,
+     "jia_yin": 673,
      "social_hire": 3000,
      "kids_area": 20000
     },
@@ -241,57 +239,127 @@
     "basis": "actual",
     "revenue": 2826265,
     "direct": {
-     "locum": 911983,
-     "lab": 276825,
-     "materials": 294329,
-     "total": 1483138
+     "locum": 915500,
+     "lab": 277408,
+     "materials": 294328,
+     "total": 1487237
     },
-    "gross_profit": 1343126,
+    "gross_profit": 1339028,
     "fixed": {
-     "staff": 520230,
-     "director": 359887,
-     "owner_salary": 71371,
-     "premises": 186789,
-     "other_opex": 74249,
-     "total": 1212526
+     "staff": 490655,
+     "director": 339792,
+     "owner_salary": 62500,
+     "premises": 176574,
+     "other_opex": 69837,
+     "total": 1139358
     },
-    "ebitda": 228,
+    "ebitda": 95459,
     "below": {
-     "depreciation": 348419,
-     "hp_interest": 30126,
-     "total": 378545
+     "depreciation": 328976,
+     "hp_interest": 28441,
+     "total": 357416
     },
-    "net_profit": -378317,
+    "net_profit": -261957,
     "one_off": {
-     "total": 130372,
+     "total": 104211,
      "bonus": 39000,
-     "codecapsule": 12355,
+     "codecapsule": 12000,
      "hrms": 1139,
      "autocount": 7619,
      "hardware": 2080,
      "legal": 15000,
      "migration_blast": 3700,
-     "jia_yin": 10157,
-     "social_hire": 5129,
-     "kids_area": 34194
+     "jia_yin": 673,
+     "social_hire": 3000,
+     "kids_area": 20000
     },
-    "actual_months": [
-     "2026-01",
-     "2026-02",
-     "2026-03",
-     "2026-04"
+    "months_detail": [
+     {
+      "month": "2026-01",
+      "basis": "actual",
+      "revenue": 170454,
+      "ebitda": -42299,
+      "net_profit": -72078
+     },
+     {
+      "month": "2026-02",
+      "basis": "actual",
+      "revenue": 154720,
+      "ebitda": -28829,
+      "net_profit": -58541
+     },
+     {
+      "month": "2026-03",
+      "basis": "actual",
+      "revenue": 189110,
+      "ebitda": 20815,
+      "net_profit": -8829
+     },
+     {
+      "month": "2026-04",
+      "basis": "actual",
+      "revenue": 283183,
+      "ebitda": 76512,
+      "net_profit": 46407
+     },
+     {
+      "month": "2026-05",
+      "basis": "estimate",
+      "revenue": 162780,
+      "ebitda": -20890,
+      "net_profit": -50662
+     },
+     {
+      "month": "2026-06",
+      "basis": "estimate",
+      "revenue": 282520,
+      "ebitda": 39043,
+      "net_profit": 9271
+     },
+     {
+      "month": "2026-07",
+      "basis": "estimate",
+      "revenue": 243920,
+      "ebitda": 5538,
+      "net_profit": -24234
+     },
+     {
+      "month": "2026-08",
+      "basis": "estimate",
+      "revenue": 213650,
+      "ebitda": -7734,
+      "net_profit": -37506
+     },
+     {
+      "month": "2026-09",
+      "basis": "estimate",
+      "revenue": 227790,
+      "ebitda": 1768,
+      "net_profit": -28004
+     },
+     {
+      "month": "2026-10",
+      "basis": "estimate",
+      "revenue": 297265,
+      "ebitda": 22380,
+      "net_profit": -7392
+     },
+     {
+      "month": "2026-11",
+      "basis": "estimate",
+      "revenue": 296400,
+      "ebitda": 15844,
+      "net_profit": -13928
+     },
+     {
+      "month": "2026-12",
+      "basis": "projection",
+      "revenue": 304473,
+      "ebitda": 13311,
+      "net_profit": -16461
+     }
     ],
-    "estimate_months": [
-     "2026-05",
-     "2026-06",
-     "2026-07",
-     "2026-08",
-     "2026-09",
-     "2026-10",
-     "2026-11",
-     "2026-12"
-    ],
-    "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 32.3% and lab 9.8% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
+    "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (YTD), materials 10.4% (model driver), fixed lines per config.",
     "runrate_revenue_month": 273818,
     "remaining_months": 0.71
    },
@@ -626,18 +694,17 @@
      },
      "one_off": {
       "legal": 5000,
-      "jia_yin": 3500,
       "migration_blast": 1700,
       "codecapsule": 500,
-      "total": 10700
+      "total": 7200
      },
-     "ebitda": 12344,
+     "ebitda": 15844,
      "below": {
       "depreciation": 27397,
       "hp_interest": 2375,
       "total": 29772
      },
-     "net_profit": -17428
+     "net_profit": -13928
     },
     {
      "month": "2026-12",
@@ -659,19 +726,18 @@
       "total": 103101
      },
      "one_off": {
-      "jia_yin": 3500,
       "social_hire": 3000,
       "codecapsule": 500,
       "kids_area": 20000,
-      "total": 27000
+      "total": 23500
      },
-     "ebitda": -78466,
+     "ebitda": -74966,
      "below": {
       "depreciation": 27397,
       "hp_interest": 2375,
       "total": 29772
      },
-     "net_profit": -108238
+     "net_profit": -104738
     }
    ],
    "config_source": "FY2026 Projection Refresh 2026-08-27.md (model v6, Financials/00_Models & Analysis): staff 41,674 (Apr-26 actual run-rate) \u00b7 director remuneration 28,316 \u00b7 owner salary 12,500 from Aug-26 \u00b7 premises & utilities 14,394 \u00b7 other operating 6,217 \u00b7 depreciation 27,397 (FY2026 328,760/12) \u00b7 HP interest 2,375 (TTM).",
