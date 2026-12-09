@@ -7,7 +7,7 @@
 //   - same credentials rule: AIRWAY_SERVICE_ACCOUNT_JSON, else
 //     GOOGLE_SERVICE_ACCOUNT_JSON (see airway.js header for why that is allowed)
 //   - CORS allowlist, honeypot, per-IP limit, valueInputOption=RAW, the body is
-//     NEVER logged, a failure is alerted on Telegram only
+//     NEVER logged, a failure is alerted on WhatsApp only
 //   - after the append, the submission goes to the SAME Edith bridge path
 //     (POST /airway) gated by AIRWAY_BRIDGE_ENABLED=1; the box routes on
 //     meta.doctor === 'lau'. The bridge writes PDF link / status / sent-at back
@@ -22,10 +22,11 @@
 //
 // Env vars: AIRWAY_SHEET_ID, AIRWAY_LAU_SHEET_TAB (default "Airway Dr Lau"),
 // AIRWAY_SERVICE_ACCOUNT_JSON / GOOGLE_SERVICE_ACCOUNT_JSON, AIRWAY_BRIDGE_ENABLED,
-// EDITH_BRIDGE_URL / _TOKEN / _CA, TELEGRAM_BOT_TOKEN / _CHAT_ID.
+// EDITH_BRIDGE_URL / _TOKEN / _CA, WhatsApp via the Edith bridge for failure alerts.
 
 import { JWT } from 'google-auth-library';
 import https from 'node:https';
+import { notifyWhatsApp, telegramHtmlToWhatsApp } from './_whatsapp.js';
 
 const ALLOWED_ORIGINS = [
   'https://ismile-forms.vercel.app',
@@ -366,21 +367,11 @@ async function appendRow(row) {
 
 const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Failure alerts go to WhatsApp (9 Dec 2026, LZ): the Telegram booking bot's
+// key leaked via the public repo history and the bot was hijacked, so Telegram
+// is retired. Same group as bookings, via the Edith bridge ("airway_failed").
 async function notifyFailure(text) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_REGISTRATION_CHAT_ID || process.env.TELEGRAM_CHAT_ID;
-  if (token && chatId) {
-    try {
-      const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true }),
-      });
-      const j = await r.json();
-      if (!j.ok) console.error('Telegram notify error:', j.description);
-    } catch (err) {
-      console.error('Telegram notify failed:', err.message);
-    }
-  }
+  await notifyWhatsApp('airway_failed', telegramHtmlToWhatsApp(text));
 }
 
 // Hand the recorded submission to the Edith bridge (POST /airway → 202).
