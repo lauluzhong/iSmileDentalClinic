@@ -414,7 +414,7 @@ function renderFin(){
     g.appendChild(stat("EBITDA · day",fmtRM(p.ebitda_day),p.ebitda_day>=0?"ok":"bad"));
     g.appendChild(stat("Net · day",fmtRM(p.net_day),p.net_day>=0?"ok":"bad"));
     box.appendChild(g);
-    box.appendChild(el("div","verdict "+(p.ebitda_day>=0?"ok":"bad"),`<i></i>${p.ebitda_day>=0?"Cash-positive day":"Cash-negative day"} · GP ${fmtRM(p.gp)} − overhead ${fmtRM(p.overhead_day)}`));
+    box.appendChild(el("div","verdict "+(p.ebitda_day>=0?"ok":"bad"),`<i></i>${p.ebitda_day>=0?"Profitable day":"Loss-making day"} · GP ${fmtRM(p.gp)} − overhead ${fmtRM(p.overhead_day)}`));
     box.appendChild(el("div","verdict "+(p.net_day>=0?"ok":"bad"),`<i></i>${p.net_day>=0?"Net profit for the day":"Net loss for the day"} after ${fmtRM(p.depreciation_day)} depreciation`));
     if(c.utilization) box.appendChild(el("div","verdict na",`<i></i>Chairs ${pct(c.utilization.pct)} used · ${c.doctors_worked?c.doctors_worked.count+" doctors":""}`));
   } else {
@@ -748,7 +748,7 @@ function brief(){
   if(c){
     const t=c.today||{}, when=c.as_of===todayISO()?(c.mode==="midday"?"So far today":"Today"):"On "+isoSpoken(c.as_of);
     L.push(`${when} the clinic produced ${fmtRM(t.produced)} and collected ${fmtRM(t.collected)} from ${t.patients_seen??0} patients${t.new_patients?`, ${t.new_patients} of them new`:""}.`);
-    if(c.pnl&&c.pnl.available) L.push(`The day was ${c.pnl.ebitda_day>=0?"cash-positive":"cash-negative"} with EBITDA of ${fmtRM(c.pnl.ebitda_day)}, and ${c.pnl.net_day>=0?"a net profit":"a net loss"} of ${fmtRM(Math.abs(c.pnl.net_day))} after depreciation.`);
+    if(c.pnl&&c.pnl.available) L.push(`The day was ${c.pnl.ebitda_day>=0?"profitable":"loss-making"} with EBITDA of ${fmtRM(c.pnl.ebitda_day)}, and ${c.pnl.net_day>=0?"a net profit":"a net loss"} of ${fmtRM(Math.abs(c.pnl.net_day))} after depreciation.`);
     if(c.mtd) L.push(`Month to date, production is ${fmtRM(c.mtd.produced)} over ${c.mtd.trading_days} trading day${c.mtd.trading_days==1?"":"s"}; collection is running at ${fmtRM(c.mtd.run_rate_26d)} over 26 trading days.`);
     const fb=c.forward_book&&c.forward_book.next_7d; if(fb) L.push(`The forward book has ${fb.appts} appointments in the next seven days, ${Math.round(fb.pct)} percent of capacity.`);
   }
