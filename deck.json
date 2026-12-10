@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-10 23:30",
- "generated_at": "2026-12-10T23:30:23+08:00",
+ "generated_myt": "2026-12-11 00:00",
+ "generated_at": "2026-12-11T00:00:21+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 52.9,
   "nproc": 4,
   "load": [
-   0.26,
-   0.31,
-   0.38
+   1.16,
+   1.01,
+   0.72
   ],
-  "cpu_pct": 6.5,
-  "cpu_pct_sample": 2.1,
+  "cpu_pct": 29.0,
+  "cpu_pct_sample": 2.6,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5074,
-   "avail_mb": 2866,
-   "pct": 63.9,
+   "used_mb": 5161,
+   "avail_mb": 2779,
+   "pct": 65.0,
    "swap_total_mb": 2047,
    "swap_used_mb": 166
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 3015034,
+    "age_s": 3016833,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2761062,
+    "age_s": 2762860,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-10 23:30 MYT"
+   "status_updated": "2026-12-11 00:00 MYT"
   },
   "last_clinic_push": "2026-12-10"
  },
@@ -239,14 +239,14 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2844422,
+    "revenue": 2835589,
     "direct": {
-     "locum": 920338,
-     "lab": 279260,
-     "materials": 296217,
-     "total": 1495816
+     "locum": 917328,
+     "lab": 278368,
+     "materials": 295298,
+     "total": 1490995
     },
-    "gross_profit": 1348606,
+    "gross_profit": 1344594,
     "fixed": {
      "staff": 490655,
      "director": 339792,
@@ -255,13 +255,13 @@
      "other_opex": 69837,
      "total": 1139358
     },
-    "ebitda": 105037,
+    "ebitda": 101025,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -252379,
+    "net_profit": -256391,
     "one_off": {
      "total": 104211,
      "bonus": 39000,
@@ -356,14 +356,14 @@
      {
       "month": "2026-12",
       "basis": "projection",
-      "revenue": 322630,
-      "ebitda": 22889,
-      "net_profit": -6883
+      "revenue": 313797,
+      "ebitda": 18877,
+      "net_profit": -10895
      }
     ],
-    "method": "YTD actual + 0.7 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
+    "method": "YTD actual + 0.6 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
     "runrate_revenue_month": 273818,
-    "remaining_months": 0.68
+    "remaining_months": 0.65
    },
    "months": [
     {
@@ -782,8 +782,37 @@
   "checked": "2026-12-10"
  },
  "social": {
-  "available": false,
-  "note": "Zernio call failed: TimeoutError('The read operation timed out')"
+  "available": true,
+  "source": "Zernio MCP (Edith's connection)",
+  "as_of": "2026-12-10",
+  "window_days": 30,
+  "accounts": [
+   {
+    "platform": "linkedin",
+    "username": "iSmile Dental Clinic",
+    "display": "iSmile Dental Clinic",
+    "followers": 46.0,
+    "growth_30d": 28.0,
+    "growth_pct_30d": 155.56,
+    "posts_on_platform": null,
+    "last_updated": "2026-12-10T11:16:11.155000Z",
+    "active": true
+   },
+   {
+    "platform": "facebook",
+    "username": "ismile.com.my",
+    "display": "iSmile Dental",
+    "followers": 1522.0,
+    "growth_30d": -3.0,
+    "growth_pct_30d": -0.2,
+    "posts_on_platform": null,
+    "last_updated": "2026-12-10T11:17:34.919000Z",
+    "active": true
+   }
+  ],
+  "instagram_30d": null,
+  "posts_published_via_zernio": 0,
+  "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
  },
  "geo": {
   "generated_myt": "2026-12-06 01:30",
