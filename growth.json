@@ -1,5 +1,5 @@
 {
- "generated_myt": "2026-12-12T18:37:08+08:00",
+ "generated_myt": "2026-12-12T19:37:09+08:00",
  "as_of": "2026-12-12",
  "dedupe": "one person counts once per month per stage. Lead = social/web lead, or a recall/blast recipient who CLICKED (replies not tracked yet). Front desk = carded social/web leads + BTL clickers (on the follow-up list). Booked = a lead who booked within 90 days, credited to that lead's source AND to the month of the lead (cohort), one patient once; btl sent = messages, clicked = unique people who clicked = BTL leads; booked after, not because of. btl.*.booked_after_send = booked after a send with no click (outside the funnel). btl sent/clicked = e10 messages (same source as recall.json). recall.json value.mtd differs on purpose: it counts only matured cohorts (90 days) with production, so a fresh booking shows here first and there later",
  "months": {
@@ -16,9 +16,9 @@
      "replied": null,
      "leads": 12,
      "booked_after_send": 7,
-     "booked_household": 102,
+     "booked_household": 103,
      "booked_household_30d": 6,
-     "came_in": 59
+     "came_in": 60
     },
     "blast": {
      "sent": 0,
@@ -94,9 +94,9 @@
      "replied": null,
      "leads": 3,
      "booked_after_send": 17,
-     "booked_household": 49,
+     "booked_household": 47,
      "booked_household_30d": 3,
-     "came_in": 23
+     "came_in": 20
     },
     "blast": {
      "sent": 0,
@@ -172,9 +172,9 @@
      "replied": null,
      "leads": 40,
      "booked_after_send": 68,
-     "booked_household": 318,
+     "booked_household": 319,
      "booked_household_30d": 27,
-     "came_in": 171
+     "came_in": 174
     },
     "blast": {
      "sent": 0,
@@ -250,8 +250,8 @@
      "replied": null,
      "leads": 19,
      "booked_after_send": 78,
-     "booked_household": 187,
-     "booked_household_30d": 29,
+     "booked_household": 189,
+     "booked_household_30d": 26,
      "came_in": 99
     },
     "blast": {
@@ -328,9 +328,9 @@
      "replied": null,
      "leads": 32,
      "booked_after_send": 74,
-     "booked_household": 147,
-     "booked_household_30d": 20,
-     "came_in": 80
+     "booked_household": 146,
+     "booked_household_30d": 17,
+     "came_in": 75
     },
     "blast": {
      "sent": 0,
@@ -406,9 +406,9 @@
      "replied": null,
      "leads": 22,
      "booked_after_send": 60,
-     "booked_household": 149,
-     "booked_household_30d": 43,
-     "came_in": 99
+     "booked_household": 148,
+     "booked_household_30d": 40,
+     "came_in": 101
     },
     "blast": {
      "sent": 1,
@@ -484,9 +484,9 @@
      "replied": null,
      "leads": 24,
      "booked_after_send": 70,
-     "booked_household": 110,
-     "booked_household_30d": 69,
-     "came_in": 72
+     "booked_household": 116,
+     "booked_household_30d": 72,
+     "came_in": 73
     },
     "blast": {
      "sent": 676,
@@ -494,9 +494,9 @@
      "replied": null,
      "leads": 21,
      "booked_after_send": 0,
-     "booked_household": 108,
+     "booked_household": 111,
      "booked_household_30d": 86,
-     "came_in": 73
+     "came_in": 75
     },
     "calls": null
    },
@@ -574,9 +574,9 @@
      "replied": null,
      "leads": 18,
      "booked_after_send": 78,
-     "booked_household": 66,
-     "booked_household_30d": 65,
-     "came_in": 36
+     "booked_household": 68,
+     "booked_household_30d": 67,
+     "came_in": 38
     },
     "blast": {
      "sent": 2940,
@@ -584,9 +584,9 @@
      "replied": null,
      "leads": 62,
      "booked_after_send": 0,
-     "booked_household": 125,
+     "booked_household": 130,
      "booked_household_30d": 111,
-     "came_in": 67
+     "came_in": 70
     },
     "calls": null
    },
@@ -655,9 +655,9 @@
      "replied": null,
      "leads": 14,
      "booked_after_send": 29,
-     "booked_household": 6,
-     "booked_household_30d": 6,
-     "came_in": 2
+     "booked_household": 10,
+     "booked_household_30d": 10,
+     "came_in": 3
     },
     "blast": {
      "sent": 0,
@@ -728,9 +728,9 @@
     "2026-10-29"
    ],
    "sent": 676,
-   "booked": 108,
+   "booked": 111,
    "booked_30d": 86,
-   "came_in": 73
+   "came_in": 75
   },
   {
    "wave": 2,
@@ -738,9 +738,9 @@
     "2026-11-02"
    ],
    "sent": 951,
-   "booked": 68,
+   "booked": 71,
    "booked_30d": 57,
-   "came_in": 39
+   "came_in": 41
   },
   {
    "wave": 3,
@@ -748,9 +748,9 @@
     "2026-11-06"
    ],
    "sent": 1989,
-   "booked": 57,
+   "booked": 59,
    "booked_30d": 54,
-   "came_in": 28
+   "came_in": 29
   }
  ],
  "headline_rule": "btl.*.booked_household = the daily WhatsApp blast report rule (household, booked on/after send with NO time limit, excl. prior future bookings and Broken); btl.*.booked_household_30d = same rule but booked within 30 days of the send; funnel booked = clicked people who booked (subset)"
