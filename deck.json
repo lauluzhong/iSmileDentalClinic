@@ -1,39 +1,39 @@
 {
- "generated_myt": "2026-12-13 05:00",
- "generated_at": "2026-12-13T05:00:16+08:00",
+ "generated_myt": "2026-12-13 05:30",
+ "generated_at": "2026-12-13T05:30:18+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 55.2,
   "nproc": 4,
   "load": [
-   0.6,
-   0.51,
-   0.99
+   0.4,
+   0.62,
+   0.65
   ],
-  "cpu_pct": 15.0,
-  "cpu_pct_sample": 3.7,
+  "cpu_pct": 10.0,
+  "cpu_pct_sample": 3.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 3481,
-   "avail_mb": 4459,
-   "pct": 43.8,
+   "used_mb": 3537,
+   "avail_mb": 4403,
+   "pct": 44.6,
    "swap_total_mb": 2047,
    "swap_used_mb": 265
   },
   "disk": {
    "total_gb": 154.9,
-   "used_gb": 58.7,
+   "used_gb": 58.6,
    "pct": 37.9
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 3207627,
+    "age_s": 3209429,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2953655,
+    "age_s": 2955457,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,9 +49,9 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-13 05:00 MYT"
+   "status_updated": "2026-12-13 05:30 MYT"
   },
-  "last_clinic_push": "2026-12-12"
+  "last_clinic_push": "2026-12-13"
  },
  "agents": [],
  "finance": {
@@ -782,37 +782,8 @@
   "checked": "2026-12-12"
  },
  "social": {
-  "available": true,
-  "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2026-12-12",
-  "window_days": 30,
-  "accounts": [
-   {
-    "platform": "linkedin",
-    "username": "iSmile Dental Clinic",
-    "display": "iSmile Dental Clinic",
-    "followers": 46.0,
-    "growth_30d": 19.0,
-    "growth_pct_30d": 70.37,
-    "posts_on_platform": null,
-    "last_updated": "2026-12-12T09:55:45.697000Z",
-    "active": true
-   },
-   {
-    "platform": "facebook",
-    "username": "ismile.com.my",
-    "display": "iSmile Dental",
-    "followers": 1523.0,
-    "growth_30d": -2.0,
-    "growth_pct_30d": -0.13,
-    "posts_on_platform": null,
-    "last_updated": "2026-12-12T09:56:23.720000Z",
-    "active": true
-   }
-  ],
-  "instagram_30d": null,
-  "posts_published_via_zernio": 0,
-  "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
+  "available": false,
+  "note": "Zernio call failed: URLError(ConnectionResetError(104, 'Connection reset by peer'))"
  },
  "geo": {
   "generated_myt": "2026-12-13 01:30",
