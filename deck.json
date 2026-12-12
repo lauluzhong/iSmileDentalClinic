@@ -1,24 +1,24 @@
 {
- "generated_myt": "2026-12-13 06:30",
- "generated_at": "2026-12-13T06:30:20+08:00",
+ "generated_myt": "2026-12-13 07:00",
+ "generated_at": "2026-12-13T07:00:32+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 55.2,
   "nproc": 4,
   "load": [
-   1.56,
-   0.63,
-   0.54
+   2.49,
+   0.99,
+   0.85
   ],
-  "cpu_pct": 39.0,
-  "cpu_pct_sample": 49.3,
+  "cpu_pct": 62.3,
+  "cpu_pct_sample": 5.9,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4267,
-   "avail_mb": 3673,
-   "pct": 53.7,
+   "used_mb": 4750,
+   "avail_mb": 3190,
+   "pct": 59.8,
    "swap_total_mb": 2047,
-   "swap_used_mb": 263
+   "swap_used_mb": 262
   },
   "disk": {
    "total_gb": 154.9,
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 3213031,
+    "age_s": 3214843,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 2959059,
+    "age_s": 2960871,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "review_curation",
     "social_post"
    ],
-   "status_updated": "2026-12-13 06:30 MYT"
+   "status_updated": "2026-12-13 07:00 MYT"
   },
   "last_clinic_push": "2026-12-13"
  },
@@ -785,7 +784,7 @@
  "social": {
   "available": true,
   "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2026-12-12",
+  "as_of": "2026-12-13",
   "window_days": 30,
   "accounts": [
    {
@@ -793,8 +792,8 @@
     "username": "iSmile Dental Clinic",
     "display": "iSmile Dental Clinic",
     "followers": 46.0,
-    "growth_30d": 19.0,
-    "growth_pct_30d": 70.37,
+    "growth_30d": 16.0,
+    "growth_pct_30d": 53.33,
     "posts_on_platform": null,
     "last_updated": "2026-12-12T09:55:45.697000Z",
     "active": true
