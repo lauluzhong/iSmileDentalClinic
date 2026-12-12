@@ -1,12 +1,13 @@
 {
   "updated": "2026-12-13 06:00 MYT",
   "running": [
+    "gbp_reply",
     "competitor_watch",
     "social_post"
   ],
   "jobs": {
     "gbp_reply": {
-      "state": "idle",
+      "state": "running",
       "last": "2026-12-12 06:03 MYT"
     },
     "competitor_watch": {
