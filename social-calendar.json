@@ -379,8 +379,8 @@
   }
  },
  "attribution": {
-  "as_of": "2026-12-13T07:25:26+08:00",
-  "persons": 5567,
+  "as_of": "2026-12-14T07:25:32+08:00",
+  "persons": 5576,
   "booked_unique_patients": 660,
   "by_source": {
    "FB-DM": {
@@ -409,8 +409,8 @@
     "booked_last_touch": 0
    },
    "RECALL": {
-    "touched": 1640,
-    "first_touch": 1635,
+    "touched": 1649,
+    "first_touch": 1644,
     "booked_last_touch": 489
    },
    "RECALL-CLICK": {
@@ -430,7 +430,7 @@
   "note": "booked = booked on/after a touch, credited to the last touch before booking; existing patients book anyway, so this is correlation, not lift"
  },
  "insights": {
-  "day": "2026-12-13",
+  "day": "2026-12-14",
   "channels": {
    "facebook": {
     "clicks": 18.0,
