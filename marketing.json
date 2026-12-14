@@ -1,5 +1,5 @@
 {
- "generated_myt": "2026-12-14 09:40",
+ "generated_myt": "2026-12-14 10:40",
  "pending": [],
  "items": [
   {
@@ -173,6 +173,14 @@
   {
    "date": "2026-12-10",
    "text": "Google profile: New photo: treatment room (second view)"
+  },
+  {
+   "date": "2026-12-14",
+   "text": "Link family first visits directly to the children's dentistry page"
+  },
+  {
+   "date": "2026-12-14",
+   "text": "Link myofunctional care directly to its dedicated children's service page"
   }
  ],
  "shipped": [
@@ -220,6 +228,16 @@
    "date": "2026-11-11",
    "type": "approved",
    "text": "7 · LinkedIn job post: Front Desk Executive"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "shipped",
+   "text": "link · https://ismile.com.my/blog/family-dental-care-damansara-jaya-all-ages · The family dental clinic PJ query is at position 15.9 from 50 impressions and no clicks, while children's queries are at "
+  },
+  {
+   "date": "2026-12-14",
+   "type": "shipped",
+   "text": "link · https://ismile.com.my/blog/family-dental-care-damansara-jaya-all-ages · Orthodontist pediatric dentist is at position 13.9 from 14 impressions, and children's dentist and orthodontist is at po "
   }
  ]
 }
