@@ -52,10 +52,10 @@ We focus on coordinating care across different age groups within families. Under
 At iSmile Damansara Jaya, we offer a [full range of dental services](https://ismile.com.my/services) so your family doesn't need to visit multiple clinics for different needs:
 
 **For Children:**
-- **First dental visits** starting from age one
+- **[First dental visits](/services/children/pediatric-dentistry)** starting from age one
 - **Preventive care** including cleanings, fluoride treatments, and sealants
 - **Early orthodontic assessments** to monitor development
-- **Myofunctional orthodontics** with systems like LM Activator for addressing functional habits
+- **[Myofunctional orthodontics](/services/children/myofunctional)** with systems like LM Activator for addressing functional habits
 - **Clear aligner options** including Invisalign First for children
 
 **For Adults:**
