@@ -1,78 +1,59 @@
 {
-  "as_of": "2026-12-14",
-  "mode": "eod",
+  "as_of": "2026-12-15",
+  "mode": "midday",
   "fresh": true,
-  "generated_myt": "2026-12-14 19:50",
-  "source_max_paydate": "2026-12-14",
-  "source_max_procdate": "2026-12-14",
+  "generated_myt": "2026-12-15 12:05",
+  "source_max_paydate": "2026-12-15",
+  "source_max_procdate": "2026-12-15",
   "today": {
-    "collected": 5890.0,
-    "produced": 6030.0,
-    "patients_seen": 33,
-    "new_patients": 4,
+    "collected": 1300.0,
+    "produced": 1650.0,
+    "patients_seen": 4,
+    "new_patients": 2,
     "by_paytype": {
-      "Credit Card": 5610.0,
-      "Internet Banking": 200.0,
-      "PBB QR": 50.0,
-      "Cash": 30.0
+      "Credit Card": 1300.0
     }
   },
   "mtd": {
-    "collected": 156820.0,
-    "produced": 151610.0,
-    "trading_days": 11,
-    "avg_per_trading_day": 14256.36,
-    "run_rate_26d": 370665.45,
+    "collected": 158120.0,
+    "produced": 153260.0,
+    "trading_days": 12,
+    "avg_per_trading_day": 13176.67,
+    "run_rate_26d": 342593.33,
     "by_paytype": {
-      "Credit Card": 136030.0,
+      "Credit Card": 137330.0,
       "Internet Banking": 13040.0,
       "PBB QR": 5140.0,
       "Cash": 2610.0
     }
   },
-  "booked_next_14d": 275,
+  "booked_next_14d": 294,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 171,
-      "booked_min": 8880,
+      "appts": 165,
+      "booked_min": 8910,
       "capacity_min": 11120,
-      "pct": 79.85611510791367
+      "pct": 80.12589928057554
     },
     "next_14d": {
       "days": 14,
-      "appts": 261,
-      "booked_min": 14000,
+      "appts": 248,
+      "booked_min": 13720,
       "capacity_min": 22240,
-      "pct": 62.94964028776978
+      "pct": 61.69064748201439
     }
   },
   "doctors_worked": {
-    "count": 3,
+    "count": 2,
     "abbrs": [
-      "Azeli",
-      "Jean",
-      "Mah"
+      "Amy",
+      "Jean"
     ]
   },
-  "utilization": {
-    "chair_minutes": 1060,
-    "operatories": 4,
-    "open_minutes": 480,
-    "capacity_minutes": 1920,
-    "pct": 55.2
-  },
+  "utilization": null,
   "pnl": {
-    "locum_est": 1579,
-    "lab_est": 56,
-    "materials_est": 627.12,
-    "gp": 3767.88,
-    "overhead_day": 3965.42,
-    "ebitda_day": -197.54,
-    "depreciation_day": 1145.08,
-    "net_day": -1342.62,
-    "visits_matched": 33,
-    "available": true,
-    "produced": 6030.0
+    "available": false,
+    "reason": "n/a (midday)"
   }
 }
