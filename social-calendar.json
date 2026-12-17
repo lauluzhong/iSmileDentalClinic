@@ -413,7 +413,7 @@
   }
  },
  "attribution": {
-  "as_of": "2026-12-17T07:25:30+08:00",
+  "as_of": "2026-12-18T07:25:36+08:00",
   "persons": 5582,
   "booked_unique_patients": 677,
   "by_source": {
@@ -464,7 +464,7 @@
   "note": "booked = booked on/after a touch, credited to the last touch before booking; existing patients book anyway, so this is correlation, not lift"
  },
  "insights": {
-  "day": "2026-12-17",
+  "day": "2026-12-18",
   "channels": {
    "facebook": {
     "clicks": 18.0,
