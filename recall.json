@@ -1,9 +1,9 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "source": "e10 recall messages only (blast excluded)",
   "note": "Funnel = event counts (per-message callbacks), not distinct patients. Conversion = matured-cohort recall->appointment rate (correlation, not proven causal lift); as-of the latest OpenDent export only.",
   "funnel_live": true,
-  "funnel_as_of": "2026-12-17",
+  "funnel_as_of": "2026-12-18",
   "cumulative": {
     "sent": 3005,
     "delivered": 3005,
@@ -22,18 +22,18 @@
   },
   "all_messages": {
     "cumulative": {
-      "total": 50608,
-      "sent": 17553,
-      "delivered": 21783,
-      "read": 5997,
+      "total": 50672,
+      "sent": 17571,
+      "delivered": 21804,
+      "read": 6018,
       "failed": 2379,
-      "clicks": 388,
-      "replies": 2508
+      "clicks": 389,
+      "replies": 2511
     },
     "this_month": {
-      "sent": 387,
-      "clicks": 30,
-      "replies": 147
+      "sent": 405,
+      "clicks": 31,
+      "replies": 150
     }
   },
   "conversion": {
@@ -49,7 +49,7 @@
     "cohort_source": "blastlog (e10_blastlog.tsv)",
     "cohort_from": "2026-04-16",
     "cohort_to": "2026-12-16",
-    "cohort_age_days": 1,
+    "cohort_age_days": 2,
     "cohort_static": false,
     "join": "external_patient_id -> PatNum (direct)",
     "available": true,
@@ -64,13 +64,13 @@
   },
   "value": {
     "available": true,
-    "as_of": "2026-12-17",
+    "as_of": "2026-12-18",
     "bridge": "e8_patient_master.tsv (2026-12-13)",
     "sends": 767,
     "patients_in_cohort": 1142,
     "attrib_window_days": 90,
     "mature_days": 21,
-    "production_lines": 22246,
+    "production_lines": 22253,
     "month": "2026-12",
     "rule": "production by a recalled patient within 90 days after their first recall send, credited to the line's doctor; correlation, not proven lift",
     "all_time": {
