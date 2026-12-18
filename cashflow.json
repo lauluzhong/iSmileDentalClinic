@@ -1,77 +1,61 @@
 {
-  "as_of": "2026-12-16",
-  "mode": "eod",
+  "as_of": "2026-12-18",
+  "mode": "midday",
   "fresh": true,
-  "generated_myt": "2026-12-16 19:50",
-  "source_max_paydate": "2026-12-16",
-  "source_max_procdate": "2026-12-16",
+  "generated_myt": "2026-12-18 12:05",
+  "source_max_paydate": "2026-12-18",
+  "source_max_procdate": "2026-12-18",
   "today": {
-    "collected": 12918.0,
-    "produced": 4860.0,
-    "patients_seen": 19,
-    "new_patients": 1,
+    "collected": 2020.0,
+    "produced": 2670.0,
+    "patients_seen": 10,
+    "new_patients": 0,
     "by_paytype": {
-      "Credit Card": 10648.0,
-      "PBB QR": 1420.0,
-      "Internet Banking": 850.0
+      "Credit Card": 2020.0
     }
   },
   "mtd": {
-    "collected": 177138.0,
-    "produced": 164430.0,
-    "trading_days": 13,
-    "avg_per_trading_day": 13626.0,
-    "run_rate_26d": 354276.0,
+    "collected": 179158.0,
+    "produced": 167100.0,
+    "trading_days": 14,
+    "avg_per_trading_day": 12797.0,
+    "run_rate_26d": 332722.0,
     "by_paytype": {
-      "Credit Card": 153958.0,
+      "Credit Card": 155978.0,
       "Internet Banking": 13890.0,
       "PBB QR": 6560.0,
       "Cash": 2730.0
     }
   },
-  "booked_next_14d": 247,
+  "booked_next_14d": 258,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 169,
-      "booked_min": 8920,
+      "appts": 126,
+      "booked_min": 6890,
       "capacity_min": 11120,
-      "pct": 80.2158273381295
+      "pct": 61.96043165467626
     },
     "next_14d": {
       "days": 14,
-      "appts": 241,
-      "booked_min": 13290,
+      "appts": 202,
+      "booked_min": 11560,
       "capacity_min": 22240,
-      "pct": 59.757194244604314
+      "pct": 51.97841726618705
     }
   },
   "doctors_worked": {
-    "count": 3,
+    "count": 4,
     "abbrs": [
       "Amy",
       "Jean",
-      "Mah"
+      "Mah",
+      "Pris"
     ]
   },
-  "utilization": {
-    "chair_minutes": 780,
-    "operatories": 4,
-    "open_minutes": 480,
-    "capacity_minutes": 1920,
-    "pct": 40.6
-  },
+  "utilization": null,
   "pnl": {
-    "locum_est": 1679,
-    "lab_est": 168,
-    "materials_est": 505.44,
-    "gp": 2507.56,
-    "overhead_day": 3965.42,
-    "ebitda_day": -1457.86,
-    "depreciation_day": 1145.08,
-    "net_day": -2602.94,
-    "visits_matched": 24,
-    "available": true,
-    "produced": 4860.0
+    "available": false,
+    "reason": "n/a (midday)"
   }
 }
