@@ -1,15 +1,15 @@
 {
-  "as_of": "2026-12-20",
+  "as_of": "2026-12-21",
   "source": "e10 recall messages only (blast excluded)",
   "note": "Funnel = event counts (per-message callbacks), not distinct patients. Conversion = matured-cohort recall->appointment rate (correlation, not proven causal lift); as-of the latest OpenDent export only.",
   "funnel_live": true,
-  "funnel_as_of": "2026-12-20",
+  "funnel_as_of": "2026-12-21",
   "cumulative": {
     "sent": 3048,
     "delivered": 3048,
     "read": 2988,
     "clicks": 200,
-    "failed": 2,
+    "failed": 24,
     "replies": null
   },
   "this_month": {
@@ -17,14 +17,14 @@
     "delivered": 187,
     "read": 187,
     "clicks": 17,
-    "failed": 0,
+    "failed": 22,
     "replies": null
   },
   "all_messages": {
     "cumulative": {
-      "total": 50965,
+      "total": 50971,
       "sent": 17673,
-      "delivered": 21915,
+      "delivered": 21921,
       "read": 6072,
       "failed": 2388,
       "clicks": 394,
@@ -39,8 +39,8 @@
   "conversion": {
     "mature_days": 21,
     "attrib_window_days": 90,
-    "data_as_of": "2026-12-19",
-    "appt_export": "inbox/2026-12-19 e5+e6+backfill",
+    "data_as_of": "2026-12-20",
+    "appt_export": "inbox/2026-12-20 e5+e6+backfill",
     "appt_range": [
       "2024-11-16",
       "2027-04-17"
@@ -48,23 +48,23 @@
     "stale": false,
     "cohort_source": "blastlog (e10_blastlog.tsv)",
     "cohort_from": "2026-04-16",
-    "cohort_to": "2026-12-19",
+    "cohort_to": "2026-12-20",
     "cohort_age_days": 1,
     "cohort_static": false,
     "join": "external_patient_id -> PatNum (direct)",
     "available": true,
     "bridge": "external_patient_id (direct PatNum)",
-    "sent_total": 1952,
-    "matured_cohort": 1878,
-    "resolved_to_patient": 1877,
-    "resolved_via_patnum": 1877,
-    "booked_within_window": 372,
-    "booked_anytime": 675,
+    "sent_total": 1957,
+    "matured_cohort": 1888,
+    "resolved_to_patient": 1887,
+    "resolved_via_patnum": 1887,
+    "booked_within_window": 373,
+    "booked_anytime": 676,
     "conversion_pct": 19.8
   },
   "value": {
     "available": true,
-    "as_of": "2026-12-20",
+    "as_of": "2026-12-21",
     "bridge": "e8_patient_master.tsv (2026-12-20)",
     "sends": 767,
     "patients_in_cohort": 1144,
