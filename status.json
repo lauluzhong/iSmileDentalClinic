@@ -1,8 +1,6 @@
 {
-  "updated": "2026-12-21 08:00 MYT",
-  "running": [
-    "search_report"
-  ],
+  "updated": "2026-12-21 08:05 MYT",
+  "running": [],
   "jobs": {
     "gbp_reply": {
       "state": "idle",
@@ -121,8 +119,8 @@
       "last": "2026-12-14 10:11 MYT"
     },
     "search_report": {
-      "state": "running",
-      "last": "2026-12-14 08:04 MYT"
+      "state": "idle",
+      "last": "2026-12-21 08:05 MYT"
     }
   }
 }
