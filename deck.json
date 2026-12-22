@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-23 00:30",
- "generated_at": "2026-12-23T00:30:17+08:00",
+ "generated_myt": "2026-12-23 00:39",
+ "generated_at": "2026-12-23T00:39:48+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 65.0,
   "nproc": 4,
   "load": [
-   0.51,
-   0.69,
-   0.63
+   0.48,
+   0.39,
+   0.47
   ],
-  "cpu_pct": 12.8,
-  "cpu_pct_sample": 6.1,
+  "cpu_pct": 12.0,
+  "cpu_pct_sample": 24.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5171,
-   "avail_mb": 2769,
-   "pct": 65.1,
+   "used_mb": 5388,
+   "avail_mb": 2552,
+   "pct": 67.9,
    "swap_total_mb": 2047,
    "swap_used_mb": 204
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4055428,
+    "age_s": 4056000,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 3801456,
+    "age_s": 3802028,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -46,10 +46,8 @@
     "content_brief",
     "snippet_batch"
    ],
-   "running": [
-    "social_post"
-   ],
-   "status_updated": "2026-12-23 00:30 MYT"
+   "running": [],
+   "status_updated": "2026-12-23 00:39 MYT"
   },
   "last_clinic_push": "2026-12-22"
  },
@@ -177,20 +175,20 @@
     },
     "gross_profit": 1316277,
     "fixed": {
-     "staff": 490655,
+     "staff": 494680,
      "director": 339792,
      "owner_salary": 62500,
      "premises": 176574,
      "other_opex": 69837,
-     "total": 1139358
+     "total": 1143383
     },
-    "ebitda": 95381,
+    "ebitda": 91356,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -262035,
+    "net_profit": -266060,
     "one_off": {
      "total": 81538,
      "bonus": 39000,
@@ -247,20 +245,20 @@
     },
     "gross_profit": 1348378,
     "fixed": {
-     "staff": 490655,
+     "staff": 494680,
      "director": 339792,
      "owner_salary": 62500,
      "premises": 176574,
      "other_opex": 69837,
-     "total": 1139358
+     "total": 1143383
     },
-    "ebitda": 127482,
+    "ebitda": 123457,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -229934,
+    "net_profit": -233959,
     "one_off": {
      "total": 81538,
      "bonus": 39000,
@@ -355,8 +353,8 @@
       "month": "2026-12",
       "basis": "projection",
       "revenue": 339603,
-      "ebitda": 44661,
-      "net_profit": 14889
+      "ebitda": 40636,
+      "net_profit": 10864
      }
     ],
     "method": "YTD actual + 0.3 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
@@ -718,12 +716,12 @@
      },
      "gross_profit": 117161,
      "fixed": {
-      "staff": 41674,
+      "staff": 45699,
       "director": 28316,
       "owner_salary": 12500,
       "premises": 14394,
       "other_opex": 6217,
-      "total": 103101
+      "total": 107126
      },
      "one_off": {
       "jia_yin": 0,
@@ -731,13 +729,13 @@
       "codecapsule": 500,
       "total": 1500
      },
-     "ebitda": 12560,
+     "ebitda": 8535,
      "below": {
       "depreciation": 27397,
       "hp_interest": 2375,
       "total": 29772
      },
-     "net_profit": -17212
+     "net_profit": -21237
     }
    ],
    "config_source": "FY2026 Projection Refresh 2026-08-27.md (model v6, Financials/00_Models & Analysis): staff 41,674 (Apr-26 actual run-rate) \u00b7 director remuneration 28,316 \u00b7 owner salary 12,500 from Aug-26 \u00b7 premises & utilities 14,394 \u00b7 other operating 6,217 \u00b7 depreciation 27,397 (FY2026 328,760/12) \u00b7 HP interest 2,375 (TTM).",
