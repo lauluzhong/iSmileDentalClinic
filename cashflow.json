@@ -1,59 +1,75 @@
 {
   "as_of": "2026-12-22",
-  "mode": "midday",
+  "mode": "eod",
   "fresh": true,
-  "generated_myt": "2026-12-22 12:05",
+  "generated_myt": "2026-12-22 19:50",
   "source_max_paydate": "2026-12-22",
   "source_max_procdate": "2026-12-22",
   "today": {
-    "collected": 1450.0,
-    "produced": 1000.0,
-    "patients_seen": 5,
-    "new_patients": 0,
+    "collected": 14520.0,
+    "produced": 10270.0,
+    "patients_seen": 23,
+    "new_patients": 1,
     "by_paytype": {
-      "Credit Card": 1450.0
+      "Credit Card": 14520.0
     }
   },
   "mtd": {
-    "collected": 265554.5,
-    "produced": 259670.0,
+    "collected": 278384.5,
+    "produced": 268940.0,
     "trading_days": 18,
-    "avg_per_trading_day": 14753.03,
-    "run_rate_26d": 383578.72,
+    "avg_per_trading_day": 15465.81,
+    "run_rate_26d": 402110.94,
     "by_paytype": {
-      "Credit Card": 236504.5,
+      "Credit Card": 249334.5,
       "Internet Banking": 13890.0,
       "Cash": 7680.0,
       "PBB QR": 7480.0
     }
   },
-  "booked_next_14d": 252,
+  "booked_next_14d": 233,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 108,
-      "booked_min": 6160,
+      "appts": 112,
+      "booked_min": 6590,
       "capacity_min": 11120,
-      "pct": 55.39568345323741
+      "pct": 59.26258992805755
     },
     "next_14d": {
       "days": 14,
-      "appts": 213,
-      "booked_min": 11800,
+      "appts": 222,
+      "booked_min": 12400,
       "capacity_min": 22240,
-      "pct": 53.05755395683454
+      "pct": 55.75539568345324
     }
   },
   "doctors_worked": {
-    "count": 2,
+    "count": 3,
     "abbrs": [
       "Amy",
+      "Ling",
       "Mah"
     ]
   },
-  "utilization": null,
+  "utilization": {
+    "chair_minutes": 910,
+    "operatories": 4,
+    "open_minutes": 480,
+    "capacity_minutes": 1920,
+    "pct": 47.4
+  },
   "pnl": {
-    "available": false,
-    "reason": "n/a (midday)"
+    "locum_est": 4286,
+    "lab_est": 811,
+    "materials_est": 1068.08,
+    "gp": 4104.92,
+    "overhead_day": 3965.42,
+    "ebitda_day": 139.5,
+    "depreciation_day": 1145.08,
+    "net_day": -1005.58,
+    "visits_matched": 35,
+    "available": true,
+    "produced": 10270.0
   }
 }
