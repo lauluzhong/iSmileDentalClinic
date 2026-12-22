@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-23 01:00",
- "generated_at": "2026-12-23T01:00:22+08:00",
+ "generated_myt": "2026-12-23 01:01",
+ "generated_at": "2026-12-23T01:01:33+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 65.0,
   "nproc": 4,
   "load": [
-   2.0,
+   1.46,
    1.15,
-   0.84
+   0.86
   ],
-  "cpu_pct": 50.0,
-  "cpu_pct_sample": 4.7,
+  "cpu_pct": 36.5,
+  "cpu_pct_sample": 13.6,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5130,
-   "avail_mb": 2810,
-   "pct": 64.6,
+   "used_mb": 5004,
+   "avail_mb": 2936,
+   "pct": 63.0,
    "swap_total_mb": 2047,
    "swap_used_mb": 204
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4057233,
+    "age_s": 4057305,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 3803261,
+    "age_s": 3803332,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -46,10 +46,8 @@
     "content_brief",
     "snippet_batch"
    ],
-   "running": [
-    "social_post"
-   ],
-   "status_updated": "2026-12-23 01:00 MYT"
+   "running": [],
+   "status_updated": "2026-12-23 01:01 MYT"
   },
   "last_clinic_push": "2026-12-22"
  },
@@ -254,15 +252,15 @@
      "other_opex": 69837,
      "total": 1143383
     },
-    "ebitda": 123457,
+    "ebitda": 102361,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -233959,
+    "net_profit": -255055,
     "one_off": {
-     "total": 81538,
+     "total": 102634,
      "bonus": 39000,
      "codecapsule": 12000,
      "hrms": 1139,
@@ -271,7 +269,8 @@
      "legal": 15000,
      "migration_blast": 3700,
      "jia_yin": 0,
-     "marketing": 1000
+     "marketing": 1000,
+     "estimate_allowance": 21096
     },
     "months_detail": [
      {
@@ -359,7 +358,7 @@
       "net_profit": 10864
      }
     ],
-    "method": "YTD actual + 0.3 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config.",
+    "method": "YTD actual + 0.3 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config. Less an allowance of RM2,637 per estimated month, because the estimates ran above the accountant's figures on the 12 closed months tested.",
     "runrate_revenue_month": 273818,
     "remaining_months": 0.26
    },
@@ -752,7 +751,8 @@
     "hrms": "HRMS payroll software (annual)",
     "codecapsule": "CodeCapsule integration",
     "autocount": "AutoCount software",
-    "hardware": "Hardware upgrade"
+    "hardware": "Hardware upgrade",
+    "estimate_allowance": "Allowance: estimates run high (projection only)"
    }
   }
  },
