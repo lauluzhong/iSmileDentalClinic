@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-25 19:30",
- "generated_at": "2026-12-25T19:30:14+08:00",
+ "generated_myt": "2026-12-25 20:00",
+ "generated_at": "2026-12-25T20:00:14+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 67.8,
   "nproc": 4,
   "load": [
-   0.65,
-   0.32,
-   0.29
+   0.92,
+   0.59,
+   0.49
   ],
-  "cpu_pct": 16.2,
-  "cpu_pct_sample": 5.0,
+  "cpu_pct": 23.0,
+  "cpu_pct_sample": 3.9,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5099,
-   "avail_mb": 2842,
-   "pct": 64.2,
+   "used_mb": 5148,
+   "avail_mb": 2793,
+   "pct": 64.8,
    "swap_total_mb": 2047,
    "swap_used_mb": 141
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4296626,
+    "age_s": 4298425,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 4042653,
+    "age_s": 4044453,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,14 +49,14 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-25 19:30 MYT"
+   "status_updated": "2026-12-25 20:00 MYT"
   },
   "last_clinic_push": "2026-12-25"
  },
  "agents": [],
  "finance": {
-  "as_of": "2026-12-24",
-  "generated_myt": "2026-12-24 19:40",
+  "as_of": "2026-12-25",
+  "generated_myt": "2026-12-25 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
   "mtd": {
    "production": 308050,
@@ -164,7 +164,7 @@
   "pnl": {
    "basis": "Hybrid: months closed by the accountant are their actual income statement (every line, incl. revenue; locum reclassified to direct cost). Later months are estimates on a PRODUCTION basis: revenue = OpenDent production; locum + lab as in the margin dashboard; materials at the FY2026 model driver; fixed cost and depreciation from the FY2026 model v6 (27 Aug 2026). Dr Ong is salaried (inside Director remuneration).",
    "year": "2026",
-   "as_of": "2026-12-24",
+   "as_of": "2026-12-25",
    "ytd": {
     "month": "2026-01",
     "basis": "actual",
