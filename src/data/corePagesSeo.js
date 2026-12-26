@@ -12,7 +12,7 @@ export const CORE_PAGES = [
   {
     path: 'contact',
     title: "Contact iSmile Dental Clinic — Damansara Jaya, PJ",
-    description: "iSmile Dental Clinic, 75 & 75A Jalan SS 22/23, Damansara Jaya PJ. Open Mon–Fri 9:30am–5:30pm, Sat till 3:30pm. Rated ${RATING}★ by ${COUNT} patients — WhatsApp to book.",
+    description: "iSmile Dental Clinic, 75 & 75A Jalan SS 22/23, Damansara Jaya PJ. Open Mon–Fri 9:30am–5:30pm, Sat till 3:30pm. Rated ${RATING} stars on Google. WhatsApp to book.",
     h1: "Get in Touch",
     intro: "iSmile Dental Clinic is a family dental practice in Damansara Jaya, Petaling Jaya, caring for Selangor families since 2006. Appointments are by booking — call or WhatsApp us.",
     facts: [
@@ -61,8 +61,8 @@ export const CORE_PAGES = [
   },
   {
     path: 'reviews',
-    title: "iSmile Reviews — ${RATING}★ Dentist in Petaling Jaya",
-    description: "Rated ${RATING}★ from ${COUNT} Google reviews. See what patients say about iSmile Dental Clinic in Damansara Jaya, Petaling Jaya — then WhatsApp us to book.",
+    title: "Patient Reviews | iSmile Dental Clinic, Petaling Jaya",
+    description: "Rated ${RATING} stars on Google. See what patients say about iSmile Dental Clinic in Damansara Jaya, Petaling Jaya — then WhatsApp us to book.",
     h1: "Stories from our community",
     intro: "iSmile Dental Clinic is rated ${RATING}★ from ${COUNT} Google reviews by patients in Damansara Jaya and across Petaling Jaya.",
   },

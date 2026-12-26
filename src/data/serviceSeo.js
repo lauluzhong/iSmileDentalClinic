@@ -20,7 +20,7 @@ export const SERVICE_CATEGORIES = [
   {
     path: 'services/straighten',
     title: "Braces & Clear Aligners in Petaling Jaya | iSmile",
-    description: "Straighten your teeth at our Damansara Jaya clinic, braces & clear aligners for adults and teens. Rated ${RATING}★ on Google. WhatsApp us to book.",
+    description: "Straighten your teeth at our Damansara Jaya clinic, braces & clear aligners for adults and teens. Rated ${RATING} stars on Google. WhatsApp us to book.",
     canonical: "https://ismile.com.my/services/straighten",
   },
   {
@@ -81,7 +81,7 @@ export const SERVICE_SPECIALTIES = [
     component: 'ClearAligners',
     path: 'services/straighten/clear-aligners',
     title: "Clear Aligners in Petaling Jaya | iSmile Dental Clinic",
-    description: "Invisalign & clear aligners at our Damansara Jaya clinic, discreet teeth straightening for adults & teens. Rated ${RATING}★ on Google. WhatsApp us to book.",
+    description: "Invisalign & clear aligners at our Damansara Jaya clinic, discreet teeth straightening for adults & teens. Rated ${RATING} stars on Google. WhatsApp us to book.",
     canonical: "https://ismile.com.my/services/straighten/clear-aligners",
     h1: "Clear Aligners in Petaling Jaya",
     lead: "A modern orthodontic solution using a series of custom-made, transparent plastic trays to gradually shift teeth into alignment. Think of it as a sequence of almost-invisible molds, each tray slightly different from the last, with you moving to the next tray every 1 to 2 weeks. There are no brackets, no wires, and no food restrictions. We offer Invisalign, Angel Aligner, Dr Clear Aligners and Smartee systems.",
