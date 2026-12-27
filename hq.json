@@ -644,7 +644,7 @@
     {
      "id": "d4",
      "dot": "blocked",
-     "chip": "supplier list mid-Nov",
+     "chip": "Q1 2027 focus",
      "name": "AP \u00b7 suppliers + inventory",
      "one": "Supplier register \u2192 lab + equipment AP in AutoCount \u2192 inventory with PO\u2192invoice\u2192receipt flow.",
      "steps": [
@@ -691,9 +691,9 @@
      ],
      "flag": {
       "k": "due",
-      "by": "2026-11-15",
+      "by": "2027-01-15",
       "who": "Emily",
-      "w": "Full supplier list (incl. the dental sundries) by mid-November."
+      "w": "Full supplier list, with dental sundries."
      },
      "owner": "emily",
      "dept": "finance",
@@ -704,8 +704,8 @@
       21,
       23
      ],
-     "next": "After #1 go-live, stand up the AutoCount procurement/inventory module and define the SKUs/labs to track.",
-     "endMonth": "2026-11"
+     "next": "Q1 2027 focus: supplier bills, buying and stock. See the timeline.",
+     "endMonth": "2027-03"
     },
     {
      "id": "d5",
@@ -2401,7 +2401,7 @@
       32,
       33
      ],
-     "next": "Lau finishes the account set-up (the guide is in the Social Automation folder), then says go. First cross-posts: the two carousels already written.",
+     "next": "Lau will probably hire an agency in Q1 2027 for marketing and social media. First step: the brief. See the timeline.",
      "endMonth": "2026-12",
      "flag": {
       "k": "due",
@@ -2782,7 +2782,7 @@
     {
      "id": "h2",
      "dot": "wait",
-     "chip": "Q4",
+     "chip": "letters drafted",
      "name": "Year-end increments",
      "one": "Decided: year end, BASE only, <1yr staff pro-rated, Elaine none. Amounts = the Q4 sit-down.",
      "steps": [
@@ -2811,9 +2811,10 @@
       "From the initiatives board: Deliberate design: bonus <b>early</b> (cash goodwill now, when the team can feel it) and increment <b>late</b> (a permanent cost \u2014 hold it until the year is known). Announced at clinic level with \"details one-to-one\" as the safety valve, so no individual number was disclosed in the room. Individual "
      ],
      "flag": {
-      "k": "talk",
-      "by": "2026-12-15",
-      "w": "December: Dr Ong + Elaine job-description talk; year-end increment sit-down with Emily."
+      "k": "due",
+      "by": "2026-12-31",
+      "who": "Lau",
+      "w": "Review and send the staff letters."
      },
      "owner": "lu",
      "dept": "people",
@@ -2821,7 +2822,7 @@
      "from_initiatives": [
       17
      ],
-     "next": "Dr Ong meets Elaine on Tue 6 Oct for the job-description conversation. Remaining scope = the YEAR-END INCREMENT only (bonus paid Jul). Owner + Emily to sit down and set per-person amounts. Settled: staff under 1 year (Erincy/Ruth/Suriza) are PRO-RATED in their one-to-ones; Elaine gets none (decided 2 Sep).",
+     "next": "Letters are drafted and waiting for Lau's review.",
      "endMonth": "2026-12"
     },
     {
@@ -2850,19 +2851,13 @@
       "Lau chose fuller calendar utilisation as the strategic response, reducing the opportunity for junior-left-alone behaviour rather than opening a conduct investigation now.",
       "Next conversation is led by Lau with Siti and Eida about DSA training, targeted for October after the doctors' agreement work."
      ],
-     "flag": {
-      "k": "talk",
-      "by": "2026-12-15",
-      "who": "Lau",
-      "w": "December: conversation with Siti and Eida about DSA training."
-     },
      "owner": "lu",
      "dept": "people",
      "lens": "efficiency",
      "from_initiatives": [
       26
      ],
-     "next": "Lau to lead the conversation with Siti and Eida about DSA training in October, after the doctors' agreement work. Keep the junior-left-alone allegation as an unresolved patient-safety watch-out; utilisation is the chosen response for now, rather than opening a conduct investigation.",
+     "next": "Lau has told Siti and Eida what is expected on training and goals (Dec 2026). They start in January.",
      "endMonth": "2026-12"
     },
     {
@@ -3231,7 +3226,7 @@
     {
      "id": "f10",
      "dot": "now",
-     "chip": "RM110k credits \u00b7 RM52k bad debt to decide",
+     "chip": "30 Nov: RM187k owed to us \u00b7 RM106k credits",
      "name": "Patient balances: prepaid credits + amounts owed",
      "one": "One exercise with the marketing session, both directions: prepaid credits patients hold with us (~RM113k) and balances patients owe us.",
      "steps": [
@@ -3302,14 +3297,14 @@
      ],
      "flag": {
       "k": "decide",
-      "by": "2026-10-23",
-      "w": "Next week: decide the bad-debt write-off from Emily's grouped list (45 people, RM52k) and approve the prepaid-credit deadlines (RM85k).",
-      "who": "Lu"
+      "by": "2027-01-02",
+      "who": "Lau",
+      "w": "Go through every amount owed and close it. Set new deadlines for unused credits."
      },
      "owner": "lu",
      "dept": "finance",
      "lens": "cost",
-     "next": "Query run 14 Oct: 258 families, RM110k. RM85k is genuine prepaid credit; ~RM25k across 97 families needs Emily to check (no prepayment on record, or credit above what they prepaid). Then Lau approves the three deadlines."
+     "next": "This week: Lau goes through every amount owed, one by one. Tue 29 Dec: ask Emily if all patient credits are in AutoCount."
     },
     {
      "dept": "finance",
@@ -3898,11 +3893,296 @@
       "who": "Dr Jia Yin"
      }
     ]
+   },
+   {
+    "id": "q1-close",
+    "name": "Close 2026",
+    "color": "ffin",
+    "streams": [
+     "f10",
+     "h2"
+    ],
+    "owner": "Lau \u00b7 Emily",
+    "summary": "Patient credits, money owed to us, stock count and staff letters.",
+    "items": [
+     {
+      "label": "Ask Emily: are all patient credits in AutoCount?",
+      "start": "2026-12-29",
+      "end": null,
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": "They are in OpenDent. Check the AutoCount total matches."
+     },
+     {
+      "label": "Go through every amount owed to us, one by one",
+      "start": "2026-12-28",
+      "end": "2027-01-02",
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": "Decide each one: chase, reverse or write off."
+     },
+     {
+      "label": "Staff letters out",
+      "start": "2026-12-30",
+      "end": "2026-12-31",
+      "status": "next",
+      "who": "Lau \u00b7 Dr Ong",
+      "note": ""
+     },
+     {
+      "label": "Count the stock on hand",
+      "start": "2026-12-31",
+      "end": null,
+      "status": "next",
+      "who": "Emily \u00b7 DSAs",
+      "note": "Year-end count for the accounts. Also the start of the stock list."
+     },
+     {
+      "label": "Decide the deadlines for unused patient credits",
+      "start": "2026-12-28",
+      "end": "2027-01-08",
+      "status": "next",
+      "who": "Lau",
+      "note": "The first draft deadline was 31 Dec and was not approved, so it needs a new date."
+     }
+    ]
+   },
+   {
+    "id": "q1-agency",
+    "name": "Marketing agency",
+    "color": "p3",
+    "streams": [
+     "g6"
+    ],
+    "owner": "Lau",
+    "summary": "Choose an agency for marketing and social media. Draft dates (27 Dec), Lau to confirm.",
+    "items": [
+     {
+      "label": "Write the brief: goal, budget, what we keep in-house",
+      "start": "2027-01-04",
+      "end": "2027-01-09",
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     },
+     {
+      "label": "Talk to about three agencies",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     },
+     {
+      "label": "Compare and choose",
+      "start": "2027-01-25",
+      "end": "2027-01-30",
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     },
+     {
+      "label": "Agreement signed",
+      "start": "2027-02-03",
+      "end": null,
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     },
+     {
+      "label": "Hand over accounts, agree the first month's plan",
+      "start": "2027-02-10",
+      "end": "2027-02-19",
+      "status": "next",
+      "who": "Lau \u00b7 Agency",
+      "note": ""
+     },
+     {
+      "label": "First full month live",
+      "start": "2027-03-01",
+      "end": "2027-03-31",
+      "status": "next",
+      "who": "Agency",
+      "note": ""
+     },
+     {
+      "label": "Review: keep, change or stop",
+      "start": "2027-03-31",
+      "end": null,
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "id": "q1-ap",
+    "name": "Paying suppliers (AP)",
+    "color": "p1",
+    "streams": [
+     "d4"
+    ],
+    "owner": "Lau \u00b7 Emily",
+    "summary": "Every supplier bill in AutoCount, one clear payment run a month. Draft dates (27 Dec), Lau to confirm.",
+    "items": [
+     {
+      "label": "Finish the full supplier list, with dental sundries",
+      "start": "2027-01-04",
+      "end": "2027-01-15",
+      "status": "next",
+      "who": "Emily",
+      "note": ""
+     },
+     {
+      "label": "Supplier-side AutoCount training with Leow",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "status": "next",
+      "who": "Lau \u00b7 Emily \u00b7 Leow",
+      "note": "Planned for Q4. Skip if already done."
+     },
+     {
+      "label": "Enter what we owe each supplier at 31 Dec",
+      "start": "2027-01-18",
+      "end": "2027-01-29",
+      "status": "next",
+      "who": "Emily \u00b7 Sarah",
+      "note": ""
+     },
+     {
+      "label": "Tag bills by type: crowns, dentures, braces, aligners, sundries",
+      "start": "2027-01-25",
+      "end": "2027-02-05",
+      "status": "next",
+      "who": "Emily \u00b7 Sarah",
+      "note": ""
+     },
+     {
+      "label": "First monthly payment run from AutoCount",
+      "start": "2027-02-26",
+      "end": null,
+      "status": "next",
+      "who": "Emily \u00b7 Lau",
+      "note": ""
+     },
+     {
+      "label": "Review the first report of what we owe",
+      "start": "2027-03-05",
+      "end": null,
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "id": "q1-buy",
+    "name": "Buying better (procurement)",
+    "color": "p2",
+    "streams": [
+     "d4"
+    ],
+    "owner": "Lau",
+    "summary": "Find the biggest items, get quotes, agree better prices. Draft dates (27 Dec), Lau to confirm.",
+    "items": [
+     {
+      "label": "Add up 2026 spend by supplier",
+      "start": "2027-01-11",
+      "end": "2027-01-22",
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": ""
+     },
+     {
+      "label": "Pick the 10 biggest items",
+      "start": "2027-01-25",
+      "end": "2027-01-29",
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": ""
+     },
+     {
+      "label": "Get two or three quotes for each",
+      "start": "2027-02-10",
+      "end": "2027-02-26",
+      "status": "next",
+      "who": "Emily",
+      "note": ""
+     },
+     {
+      "label": "Agree prices and payment terms",
+      "start": "2027-03-01",
+      "end": "2027-03-12",
+      "status": "next",
+      "who": "Lau \u00b7 Emily",
+      "note": ""
+     },
+     {
+      "label": "New ordering rule starts: one person orders, one approves",
+      "start": "2027-03-15",
+      "end": null,
+      "status": "next",
+      "who": "Emily",
+      "note": ""
+     },
+     {
+      "label": "Measure the saving",
+      "start": "2027-03-31",
+      "end": null,
+      "status": "next",
+      "who": "Lau",
+      "note": ""
+     }
+    ]
+   },
+   {
+    "id": "q1-stock",
+    "name": "Stock (inventory)",
+    "color": "fhr",
+    "streams": [
+     "d4"
+    ],
+    "owner": "Emily",
+    "summary": "Know what we have, what we use and when to reorder. Draft dates (27 Dec), Lau to confirm.",
+    "items": [
+     {
+      "label": "List the items to track and the lowest level for each",
+      "start": "2027-02-01",
+      "end": "2027-02-13",
+      "status": "next",
+      "who": "Emily \u00b7 DSAs",
+      "note": ""
+     },
+     {
+      "label": "Set up stock in AutoCount with Leow",
+      "start": "2027-02-15",
+      "end": "2027-02-26",
+      "status": "next",
+      "who": "Emily \u00b7 Leow",
+      "note": ""
+     },
+     {
+      "label": "Opening stock count",
+      "start": "2027-02-27",
+      "end": null,
+      "status": "next",
+      "who": "Emily \u00b7 DSAs",
+      "note": ""
+     },
+     {
+      "label": "Weekly count, taking turns",
+      "start": "2027-03-01",
+      "end": "2027-03-31",
+      "status": "next",
+      "who": "DSAs \u00b7 Front desk",
+      "note": ""
+     }
+    ]
    }
   ]
  },
  "meta": {
-  "asof": "MON 09 NOV 2026",
-  "updated": "2026-11-09T00:32:53+08:00"
+  "asof": "SUN 27 DEC 2026",
+  "updated": "2026-12-27T19:49:52+08:00"
  }
 }

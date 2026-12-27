@@ -1,9 +1,14 @@
 {
- "updated": "2026-11-09T00:32:53+08:00",
+ "updated": "2026-12-27T19:49:52+08:00",
  "source": "DERIVED from hq.store.json (one task store since 2026-09-02)",
  "owners": {
-  "Dr Ong": {
-   "init": "DO",
+  "Edith": {
+   "init": "E",
+   "role": "",
+   "color": "#45C4FF"
+  },
+  "Lydia": {
+   "init": "L",
    "role": "",
    "color": "#45C4FF"
   },
@@ -12,13 +17,8 @@
    "role": "",
    "color": "#45C4FF"
   },
-  "Edith": {
-   "init": "E",
-   "role": "",
-   "color": "#45C4FF"
-  },
-  "Lau": {
-   "init": "L",
+  "Dr Ong": {
+   "init": "DO",
    "role": "",
    "color": "#45C4FF"
   },
@@ -27,7 +27,7 @@
    "role": "",
    "color": "#45C4FF"
   },
-  "Lydia": {
+  "Lau": {
    "init": "L",
    "role": "",
    "color": "#45C4FF"
@@ -144,10 +144,10 @@
    "status": "blocked",
    "owner": "Emily",
    "why": "Supplier register \u2192 lab + equipment AP in AutoCount \u2192 inventory with PO\u2192invoice\u2192receipt flow.",
-   "next": "After #1 go-live, stand up the AutoCount procurement/inventory module and define the SKUs/labs to track.",
+   "next": "Q1 2027 focus: supplier bills, buying and stock. See the timeline.",
    "dept": "finance",
    "lens": "cost",
-   "endMonth": "2026-11",
+   "endMonth": "2027-03",
    "note": "",
    "tasks": [
     "Supplier register seeded (4 rows)",
@@ -720,7 +720,7 @@
    "status": "review",
    "owner": "Lau",
    "why": "LinkedIn is posting on the company page (first four posts 4\u20137 Nov). Posting to the other channels is built and switched off until Lau finishes the account set-up. The video plan with Mandy is unchanged: no shoot scheduled.",
-   "next": "Lau finishes the account set-up (the guide is in the Social Automation folder), then says go. First cross-posts: the two carousels already written.",
+   "next": "Lau will probably hire an agency in Q1 2027 for marketing and social media. First step: the brief. See the timeline.",
    "dept": "growth",
    "lens": "revenue",
    "endMonth": "2026-12",
@@ -906,7 +906,7 @@
    "status": "review",
    "owner": "Lau",
    "why": "Decided: year end, BASE only, <1yr staff pro-rated, Elaine none. Amounts = the Q4 sit-down.",
-   "next": "Dr Ong meets Elaine on Tue 6 Oct for the job-description conversation. Remaining scope = the YEAR-END INCREMENT only (bonus paid Jul). Owner + Emily to sit down and set per-person amounts. Settled: staff under 1 year (Erincy/Ruth/Suriza) are PRO-RATED in their one-to-ones; Elaine gets none (decided 2 Sep).",
+   "next": "Letters are drafted and waiting for Lau's review.",
    "dept": "people",
    "lens": "cost",
    "endMonth": "2026-12",
@@ -925,7 +925,7 @@
    "status": "review",
    "owner": "Lau",
    "why": "Lau is prioritising fuller calendar utilisation to reduce the opportunity for junior-left-alone behaviour; the patient-safety allegation remains an unresolved watch-out.",
-   "next": "Lau to lead the conversation with Siti and Eida about DSA training in October, after the doctors' agreement work. Keep the junior-left-alone allegation as an unresolved patient-safety watch-out; utilisation is the chosen response for now, rather than opening a conduct investigation.",
+   "next": "Lau has told Siti and Eida what is expected on training and goals (Dec 2026). They start in January.",
    "dept": "people",
    "lens": "efficiency",
    "endMonth": "2026-12",
@@ -1094,7 +1094,7 @@
    "status": "active",
    "owner": "Lau",
    "why": "One exercise with the marketing session, both directions: prepaid credits patients hold with us (~RM113k) and balances patients owe us.",
-   "next": "Query run 14 Oct: 258 families, RM110k. RM85k is genuine prepaid credit; ~RM25k across 97 families needs Emily to check (no prepayment on record, or credit above what they prepaid). Then Lau approves the three deadlines.",
+   "next": "This week: Lau goes through every amount owed, one by one. Tue 29 Dec: ask Emily if all patient credits are in AutoCount.",
    "dept": "finance",
    "lens": "cost",
    "endMonth": null,
