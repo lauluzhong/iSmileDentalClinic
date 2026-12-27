@@ -1,39 +1,39 @@
 {
- "generated_myt": "2026-12-27 16:30",
- "generated_at": "2026-12-27T16:30:19+08:00",
+ "generated_myt": "2026-12-27 17:00",
+ "generated_at": "2026-12-27T17:00:20+08:00",
  "vps": {
   "hostname": "vmi3374460",
-  "uptime_days": 69.6,
+  "uptime_days": 69.7,
   "nproc": 4,
   "load": [
-   0.21,
-   0.3,
-   0.42
+   2.74,
+   1.04,
+   0.89
   ],
-  "cpu_pct": 5.2,
-  "cpu_pct_sample": 26.5,
+  "cpu_pct": 68.5,
+  "cpu_pct_sample": 1.7,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4110,
-   "avail_mb": 3830,
-   "pct": 51.8,
+   "used_mb": 5091,
+   "avail_mb": 2850,
+   "pct": 64.1,
    "swap_total_mb": 2047,
-   "swap_used_mb": 278
+   "swap_used_mb": 277
   },
   "disk": {
    "total_gb": 154.9,
    "used_gb": 60.5,
-   "pct": 39.0
+   "pct": 39.1
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4458630,
+    "age_s": 4460431,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 4204658,
+    "age_s": 4206459,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "seo_geo_audit",
     "social_post"
    ],
-   "status_updated": "2026-12-27 16:30 MYT"
+   "status_updated": "2026-12-27 17:00 MYT"
   },
   "last_clinic_push": "2026-12-27"
  },
@@ -795,7 +794,7 @@
     "growth_30d": -1.0,
     "growth_pct_30d": -2.13,
     "posts_on_platform": null,
-    "last_updated": "2026-12-26T08:17:02.875000Z",
+    "last_updated": "2026-12-27T08:46:00.331000Z",
     "active": true
    },
    {
@@ -806,7 +805,7 @@
     "growth_30d": -2.0,
     "growth_pct_30d": -0.13,
     "posts_on_platform": null,
-    "last_updated": "2026-12-26T08:17:20.056000Z",
+    "last_updated": "2026-12-27T08:46:02.060000Z",
     "active": true
    }
   ],
