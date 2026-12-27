@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-27 19:30",
- "generated_at": "2026-12-27T19:30:17+08:00",
+ "generated_myt": "2026-12-27 19:46",
+ "generated_at": "2026-12-27T19:46:25+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 69.8,
   "nproc": 4,
   "load": [
-   0.33,
-   0.2,
-   0.23
+   0.85,
+   0.41,
+   0.26
   ],
-  "cpu_pct": 8.2,
-  "cpu_pct_sample": 6.6,
+  "cpu_pct": 21.2,
+  "cpu_pct_sample": 2.5,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 5065,
-   "avail_mb": 2875,
-   "pct": 63.8,
+   "used_mb": 5139,
+   "avail_mb": 2801,
+   "pct": 64.7,
    "swap_total_mb": 2047,
    "swap_used_mb": 283
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4469428,
+    "age_s": 4470397,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 4215456,
+    "age_s": 4216424,
     "last_myt": "2026-11-09 00:32 MYT",
     "detail": "asof=MON 09 NOV 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -46,17 +46,15 @@
     "content_brief",
     "snippet_batch"
    ],
-   "running": [
-    "social_post"
-   ],
-   "status_updated": "2026-12-27 19:30 MYT"
+   "running": [],
+   "status_updated": "2026-12-27 19:46 MYT"
   },
   "last_clinic_push": "2026-12-27"
  },
  "agents": [],
  "finance": {
-  "as_of": "2026-12-26",
-  "generated_myt": "2026-12-26 19:40",
+  "as_of": "2026-12-27",
+  "generated_myt": "2026-12-27 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
   "mtd": {
    "production": 317030,
@@ -164,7 +162,7 @@
   "pnl": {
    "basis": "Hybrid: months closed by the accountant are their actual income statement (every line, incl. revenue; locum reclassified to direct cost). Later months are estimates on a PRODUCTION basis: revenue = OpenDent production; locum + lab as in the margin dashboard; materials at the FY2026 model driver; fixed cost and depreciation from the FY2026 model v6 (27 Aug 2026). Dr Ong is salaried (inside Director remuneration).",
    "year": "2026",
-   "as_of": "2026-12-26",
+   "as_of": "2026-12-27",
    "ytd": {
     "month": "2026-01",
     "basis": "actual",
