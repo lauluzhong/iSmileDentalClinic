@@ -281,7 +281,7 @@
     "g": "Rules locked: one invoice per patient, fixed-amount line discounts, the 30-second rule (line edits in OpenDent only), no vendor spend on auto patient creation.",
     "t": "OpenDent \u2192 AutoCount link on since 1 Oct; digital receipts live since 7 Oct. Still open with Jason: service-type GL tagging and payment types posting back to OpenDental.",
     "p": "To write: receipts SOP, digital-form handling SOP, weekly inventory-count SOP (rotated staff; possibly WhatsApp-to-brain updates).",
-    "pe": "FOH training held 3 Oct (AutoCount receipts, the digital form, WhatsApp shortcuts, how we talk). Next: supplier-side AutoCount training with Leow, in person, in Q4."
+    "pe": "FOH training held 3 Oct (AutoCount receipts, the digital form, WhatsApp shortcuts, how we talk). No more AutoCount training planned (Lau, 28 Dec)."
    },
    "streams": [
     {
@@ -658,9 +658,9 @@
        "w": "mid-Nov (moved 12 Oct)"
       },
       {
-       "t": "Supplier-side (AP) AutoCount training with Leow, in person \u2014 Lau + Emily",
-       "s": "",
-       "w": "mid-Oct \u00b7 with Leow"
+       "t": "Supplier-side AutoCount: no separate training. Leow is the contact; exact part to be confirmed",
+       "s": "done",
+       "w": "Lau \u00b7 28 Dec"
       },
       {
        "t": "Suppliers + lab AP into AutoCount",
@@ -3642,14 +3642,6 @@
       "status": "done",
       "who": "Lau \u00b7 Emily",
       "note": "Topics master list drafted 25 Sep (6 pillars: money & pricing, systems, patient conversations, contract duties, conduct, operations + 4 draft scripts). On the box at workspace/memory/operational/foh-training-topics.md. Lau to settle it in the L&D chat and confirm the deck by Wed 30 Sep."
-     },
-     {
-      "label": "Supplier-side (AP) training with Leow",
-      "start": "2026-10-19",
-      "end": "2026-12-18",
-      "status": "next",
-      "who": "Lau \u00b7 Emily \u00b7 Leow",
-      "note": "Q4, in person. Exact date still to set."
      }
     ]
    },
@@ -4033,14 +4025,6 @@
       "note": ""
      },
      {
-      "label": "Supplier-side AutoCount training with Leow",
-      "start": "2027-01-11",
-      "end": "2027-01-22",
-      "status": "next",
-      "who": "Lau \u00b7 Emily \u00b7 Leow",
-      "note": "Planned for Q4. Skip if already done."
-     },
-     {
       "label": "Enter what we owe each supplier at 31 Dec",
       "start": "2027-01-18",
       "end": "2027-01-29",
@@ -4182,6 +4166,6 @@
  },
  "meta": {
   "asof": "MON 28 DEC 2026",
-  "updated": "2026-12-28T16:50:18+08:00"
+  "updated": "2026-12-28T18:07:14+08:00"
  }
 }
