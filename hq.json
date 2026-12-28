@@ -275,7 +275,7 @@
    "color": "var(--p1)",
    "num": "Pillar 1",
    "name": "Digital Transformation",
-   "mission": "One server, one flow: OpenDent \u2192 AutoCount carrying all AR and AP, e-invoicing ready before the Jan 2027 mandate \u2014 then a brain on top.",
+   "mission": "One server, one flow: OpenDent \u2192 AutoCount carrying all AR and AP \u2014 then a brain on top.",
    "lead": "PMO: Lu \u00b7 prime EPM: Code Capsule",
    "gtpp": {
     "g": "Rules locked: one invoice per patient, fixed-amount line discounts, the 30-second rule (line edits in OpenDent only), no vendor spend on auto patient creation.",
@@ -485,7 +485,7 @@
      "dot": "parked",
      "chip": "dropped \u00b7 not offered",
      "name": "E-invoicing readiness",
-     "one": "The original why: transactions >RM10k need e-invoices; LHDN mandate lands Jan 2027.",
+     "one": "Not required while our yearly revenue is under RM3M. The limit went up from RM1M on 30 Aug 2026.",
      "steps": [
       {
        "t": "AutoCount chosen as the accounting layer",
@@ -524,7 +524,7 @@
      "dept": "tech",
      "lens": "efficiency",
      "from_initiatives": [],
-     "next": "Dropped (LZ 30 Sep): we are under RM3M so exempt, and issuing any e-invoice means submitting to LHDN. Not offered."
+     "next": "Nothing to do now. If a year reaches RM3M, e-invoicing starts on 1 January of the second year after it (2027 would mean 1 Jan 2029)."
     },
     {
      "id": "d3",
@@ -2355,7 +2355,7 @@
       {
        "t": "Buy clip-on mic \u00b7 pick shoot days",
        "s": "next",
-       "w": "after the social media hire"
+       "w": "after the agency is chosen"
       },
       {
        "t": "First Dr Ling consult footage",
@@ -2367,9 +2367,9 @@
        "w": "waits on Lau: create the Meta app, accept the tester invites, connect LinkedIn and X"
       },
       {
-       "t": "Idea: hire a part-time social media person (~RM2,500\u20133,000/mo) to film content (doctors explaining to kids) and run all channels \u2014 pending cash",
-       "s": "",
-       "w": "Lau \u00b7 role advertised on the new careers page (5 Nov)"
+       "t": "Social media hire: replaced by the marketing agency",
+       "s": "done",
+       "w": "Lau \u00b7 28 Dec"
       },
       {
        "t": "LinkedIn review sheet set up: Lau approves or asks for changes, then posts are scheduled",
@@ -2391,8 +2391,7 @@
       "Stalled on your time \u2014 decide whether Mandy/DSAs can run it without you",
       "Consent forms before any face-on-camera recording (parents sign for minors)",
       "From the initiatives board: Overlaps the marketing agent vehicle (Edith runs reviews, GBP and the website); keep the split clear \u2014 this is brand voice and social content, not infrastructure.",
-      "From the initiatives board: Overlaps id 32 (Mandy branding/social refresh \u2014 bring this to the 18 Aug meeting) and the marketing agent vehicle (Edith/website infra). Governance: CONTENT-CONTRACT currently steers blog copy away from named dentists \u2014 this initiative deliberately creates a consented, doctor-attributed lane; update",
-      "Exploratory: source and assess a social media manager within RM2,000\u2013RM2,500 per month."
+      "From the initiatives board: Overlaps id 32 (Mandy branding/social refresh \u2014 bring this to the 18 Aug meeting) and the marketing agent vehicle (Edith/website infra). Governance: CONTENT-CONTRACT currently steers blog copy away from named dentists \u2014 this initiative deliberately creates a consented, doctor-attributed lane; update"
      ],
      "owner": "lu",
      "dept": "growth",
@@ -2401,7 +2400,7 @@
       32,
       33
      ],
-     "next": "Lau will probably hire an agency in Q1 2027 for marketing and social media. First step: the brief. See the timeline.",
+     "next": "The agency replaces the social media hire (Lau, 28 Dec). First step: the brief. See the timeline.",
      "endMonth": "2026-12",
      "flag": {
       "k": "due",
@@ -3955,7 +3954,7 @@
      "g6"
     ],
     "owner": "Lau",
-    "summary": "Choose an agency for marketing and social media. Draft dates (27 Dec), Lau to confirm.",
+    "summary": "Choose an agency for marketing and social media. It replaces the social media hire. Draft dates (27 Dec), Lau to confirm.",
     "items": [
      {
       "label": "Write the brief: goal, budget, what we keep in-house",
@@ -4182,7 +4181,7 @@
   ]
  },
  "meta": {
-  "asof": "SUN 27 DEC 2026",
-  "updated": "2026-12-27T19:49:52+08:00"
+  "asof": "MON 28 DEC 2026",
+  "updated": "2026-12-28T16:50:18+08:00"
  }
 }

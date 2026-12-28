@@ -1,19 +1,24 @@
 {
- "updated": "2026-12-27T19:49:52+08:00",
+ "updated": "2026-12-28T16:50:18+08:00",
  "source": "DERIVED from hq.store.json (one task store since 2026-09-02)",
  "owners": {
+  "Code Capsule": {
+   "init": "CC",
+   "role": "",
+   "color": "#45C4FF"
+  },
   "Edith": {
    "init": "E",
    "role": "",
    "color": "#45C4FF"
   },
-  "Lydia": {
+  "Lau": {
    "init": "L",
    "role": "",
    "color": "#45C4FF"
   },
-  "Code Capsule": {
-   "init": "CC",
+  "Lydia": {
+   "init": "L",
    "role": "",
    "color": "#45C4FF"
   },
@@ -24,11 +29,6 @@
   },
   "Emily": {
    "init": "E",
-   "role": "",
-   "color": "#45C4FF"
-  },
-  "Lau": {
-   "init": "L",
    "role": "",
    "color": "#45C4FF"
   }
@@ -88,8 +88,8 @@
    "title": "E-invoicing readiness",
    "status": "parked",
    "owner": "Code Capsule",
-   "why": "The original why: transactions >RM10k need e-invoices; LHDN mandate lands Jan 2027.",
-   "next": "Dropped (LZ 30 Sep): we are under RM3M so exempt, and issuing any e-invoice means submitting to LHDN. Not offered.",
+   "why": "Not required while our yearly revenue is under RM3M. The limit went up from RM1M on 30 Aug 2026.",
+   "next": "Nothing to do now. If a year reaches RM3M, e-invoicing starts on 1 January of the second year after it (2027 would mean 1 Jan 2029).",
    "dept": "tech",
    "lens": "efficiency",
    "endMonth": null,
@@ -720,7 +720,7 @@
    "status": "review",
    "owner": "Lau",
    "why": "LinkedIn is posting on the company page (first four posts 4\u20137 Nov). Posting to the other channels is built and switched off until Lau finishes the account set-up. The video plan with Mandy is unchanged: no shoot scheduled.",
-   "next": "Lau will probably hire an agency in Q1 2027 for marketing and social media. First step: the brief. See the timeline.",
+   "next": "The agency replaces the social media hire (Lau, 28 Dec). First step: the brief. See the timeline.",
    "dept": "growth",
    "lens": "revenue",
    "endMonth": "2026-12",
@@ -730,7 +730,7 @@
     "Buy clip-on mic \u00b7 pick shoot days",
     "First Dr Ling consult footage",
     "Connect the channels: Instagram, Facebook and Threads directly with Meta; LinkedIn and X through Zernio",
-    "Idea: hire a part-time social media person (~RM2,500\u20133,000/mo) to film content (doctors explaining to kids) and run all channels \u2014 pending cash",
+    "Social media hire: replaced by the marketing agency",
     "LinkedIn review sheet set up: Lau approves or asks for changes, then posts are scheduled",
     "First four LinkedIn posts scheduled on the company page",
     "Automatic posting built and tested without sending; switched off until Lau says go"
