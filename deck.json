@@ -1,22 +1,22 @@
 {
- "generated_myt": "2026-12-28 23:30",
- "generated_at": "2026-12-28T23:30:29+08:00",
+ "generated_myt": "2026-12-29 00:00",
+ "generated_at": "2026-12-29T00:00:32+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 70.9,
   "nproc": 4,
   "load": [
-   0.92,
-   0.52,
-   0.5
+   2.03,
+   1.23,
+   0.85
   ],
-  "cpu_pct": 23.0,
-  "cpu_pct_sample": 10.1,
+  "cpu_pct": 50.7,
+  "cpu_pct_sample": 25.9,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4508,
-   "avail_mb": 3432,
-   "pct": 56.8,
+   "used_mb": 4640,
+   "avail_mb": 3300,
+   "pct": 58.4,
    "swap_total_mb": 2047,
    "swap_used_mb": 1140
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4570241,
+    "age_s": 4572044,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 19408,
+    "age_s": 21211,
     "last_myt": "2026-12-28 18:07 MYT",
     "detail": "asof=MON 28 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2026-12-28 23:30 MYT"
+   "status_updated": "2026-12-29 00:00 MYT"
   },
   "last_clinic_push": "2026-12-28"
  },
@@ -238,14 +238,14 @@
    "projected": {
     "month": "2026-01",
     "basis": "actual",
-    "revenue": 2872911,
+    "revenue": 2864078,
     "direct": {
-     "locum": 942237,
-     "lab": 283701,
-     "materials": 299179,
-     "total": 1525118
+     "locum": 939227,
+     "lab": 282809,
+     "materials": 298261,
+     "total": 1520298
     },
-    "gross_profit": 1347792,
+    "gross_profit": 1343780,
     "fixed": {
      "staff": 494680,
      "director": 339792,
@@ -254,13 +254,13 @@
      "other_opex": 69837,
      "total": 1143383
     },
-    "ebitda": 101775,
+    "ebitda": 97763,
     "below": {
      "depreciation": 328976,
      "hp_interest": 28441,
      "total": 357416
     },
-    "net_profit": -255641,
+    "net_profit": -259653,
     "one_off": {
      "total": 102634,
      "bonus": 39000,
@@ -355,14 +355,14 @@
      {
       "month": "2026-12",
       "basis": "projection",
-      "revenue": 351119,
-      "ebitda": 40050,
-      "net_profit": 10278
+      "revenue": 342286,
+      "ebitda": 36038,
+      "net_profit": 6266
      }
     ],
     "method": "YTD actual + 0.1 remaining months at the last-3-complete-month production run-rate (RM273,818/mo); locum 34.1% and lab 10.1% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config. Less an allowance of RM2,637 per estimated month, because the estimates ran above the accountant's figures on the 12 closed months tested.",
     "runrate_revenue_month": 273818,
-    "remaining_months": 0.1
+    "remaining_months": 0.06
    },
    "months": [
     {
