@@ -658,9 +658,9 @@
        "w": "mid-Nov (moved 12 Oct)"
       },
       {
-       "t": "Supplier-side AutoCount: no separate training. Leow is the contact; exact part to be confirmed",
-       "s": "done",
-       "w": "Lau \u00b7 28 Dec"
+       "t": "Leow sets up the supplier side in AutoCount; Emily does most of the work after that. No separate training",
+       "s": "",
+       "w": "Leow \u00b7 Emily \u00b7 before 18 Jan"
       },
       {
        "t": "Suppliers + lab AP into AutoCount",
@@ -4025,6 +4025,14 @@
       "note": ""
      },
      {
+      "label": "Leow sets up the supplier side in AutoCount",
+      "start": "2027-01-11",
+      "end": "2027-01-15",
+      "status": "next",
+      "who": "Leow \u00b7 Emily",
+      "note": ""
+     },
+     {
       "label": "Enter what we owe each supplier at 31 Dec",
       "start": "2027-01-18",
       "end": "2027-01-29",
@@ -4165,7 +4173,7 @@
   ]
  },
  "meta": {
-  "asof": "MON 28 DEC 2026",
-  "updated": "2026-12-28T18:07:14+08:00"
+  "asof": "TUE 29 DEC 2026",
+  "updated": "2026-12-29T10:59:59+08:00"
  }
 }

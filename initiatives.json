@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T18:07:14+08:00",
+ "updated": "2026-12-29T10:59:59+08:00",
  "source": "DERIVED from hq.store.json (one task store since 2026-09-02)",
  "owners": {
   "Code Capsule": {
@@ -7,13 +7,8 @@
    "role": "",
    "color": "#45C4FF"
   },
-  "Lau": {
+  "Lydia": {
    "init": "L",
-   "role": "",
-   "color": "#45C4FF"
-  },
-  "Edith": {
-   "init": "E",
    "role": "",
    "color": "#45C4FF"
   },
@@ -27,7 +22,12 @@
    "role": "",
    "color": "#45C4FF"
   },
-  "Lydia": {
+  "Edith": {
+   "init": "E",
+   "role": "",
+   "color": "#45C4FF"
+  },
+  "Lau": {
    "init": "L",
    "role": "",
    "color": "#45C4FF"
@@ -152,7 +152,7 @@
    "tasks": [
     "Supplier register seeded (4 rows)",
     "Full register from Emily \u2014 committed end Aug",
-    "Supplier-side AutoCount: no separate training. Leow is the contact; exact part to be confirmed",
+    "Leow sets up the supplier side in AutoCount; Emily does most of the work after that. No separate training",
     "Suppliers + lab AP into AutoCount",
     "Inventory module on \u00b7 opening stock count",
     "Weekly rotated stock-count routine live",
