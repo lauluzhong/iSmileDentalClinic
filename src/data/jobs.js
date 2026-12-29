@@ -46,7 +46,7 @@ export const JOBS = [
     location: 'Damansara Jaya, Petaling Jaya',
     hours: '',
     experience: 'Fresh graduates welcome',
-    open: true,
+    open: false,
     summary: 'Build iSmile\'s presence on social media with real clinic content, run our channels and look after the people who talk to us online.',
     responsibilities: [
       ['Content creation', 'Plan, shoot and edit short-form videos for the clinic\'s channels, including patient experience and educational content.'],
