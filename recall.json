@@ -1,76 +1,76 @@
 {
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "source": "e10 recall messages only (blast excluded)",
   "note": "Funnel = event counts (per-message callbacks), not distinct patients. Conversion = matured-cohort recall->appointment rate (correlation, not proven causal lift); as-of the latest OpenDent export only.",
   "funnel_live": true,
-  "funnel_as_of": "2026-12-30",
+  "funnel_as_of": "2026-12-31",
   "cumulative": {
-    "sent": 3179,
-    "delivered": 3179,
-    "read": 3119,
+    "sent": 3193,
+    "delivered": 3193,
+    "read": 3133,
     "clicks": 212,
     "failed": 2,
     "replies": null
   },
   "this_month": {
-    "sent": 318,
-    "delivered": 318,
-    "read": 318,
+    "sent": 332,
+    "delivered": 332,
+    "read": 332,
     "clicks": 26,
     "failed": 0,
     "replies": null
   },
   "all_messages": {
     "cumulative": {
-      "total": 52088,
-      "sent": 18027,
-      "delivered": 22323,
-      "read": 6270,
-      "failed": 2433,
+      "total": 52199,
+      "sent": 18060,
+      "delivered": 22359,
+      "read": 6285,
+      "failed": 2442,
       "clicks": 410,
-      "replies": 2625
+      "replies": 2643
     },
     "this_month": {
-      "sent": 861,
+      "sent": 894,
       "clicks": 52,
-      "replies": 264
+      "replies": 282
     }
   },
   "conversion": {
     "mature_days": 21,
     "attrib_window_days": 90,
-    "data_as_of": "2026-12-29",
-    "appt_export": "inbox/2026-12-29 e5+e6+backfill",
+    "data_as_of": "2026-12-30",
+    "appt_export": "inbox/2026-12-30 e5+e6+backfill",
     "appt_range": [
       "2024-11-16",
-      "2027-04-27"
+      "2027-04-28"
     ],
     "stale": false,
     "cohort_source": "blastlog (e10_blastlog.tsv)",
     "cohort_from": "2026-04-16",
     "cohort_to": "2026-12-29",
-    "cohort_age_days": 1,
+    "cohort_age_days": 2,
     "cohort_static": false,
     "join": "external_patient_id -> PatNum (direct)",
     "available": true,
     "bridge": "external_patient_id (direct PatNum)",
     "sent_total": 1991,
-    "matured_cohort": 1913,
-    "resolved_to_patient": 1912,
-    "resolved_via_patnum": 1912,
-    "booked_within_window": 379,
-    "booked_anytime": 704,
+    "matured_cohort": 1919,
+    "resolved_to_patient": 1918,
+    "resolved_via_patnum": 1918,
+    "booked_within_window": 380,
+    "booked_anytime": 706,
     "conversion_pct": 19.8
   },
   "value": {
     "available": true,
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "bridge": "e8_patient_master.tsv (2026-12-27)",
     "sends": 767,
     "patients_in_cohort": 1143,
     "attrib_window_days": 90,
     "mature_days": 21,
-    "production_lines": 22640,
+    "production_lines": 22674,
     "month": "2026-12",
     "rule": "production by a recalled patient within 90 days after their first recall send, credited to the line's doctor; correlation, not proven lift",
     "all_time": {
