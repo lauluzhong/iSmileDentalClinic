@@ -1,6 +1,7 @@
 {
   "updated": "2027-01-01 07:00 MYT",
   "running": [
+    "seo_outcome",
     "social_post"
   ],
   "jobs": {
@@ -17,7 +18,7 @@
       "last": "2026-12-27 06:37 MYT"
     },
     "seo_outcome": {
-      "state": "idle",
+      "state": "running",
       "last": "2026-12-01 07:07 MYT"
     },
     "weekly_digest": {
