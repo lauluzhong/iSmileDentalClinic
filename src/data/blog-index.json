@@ -1,5 +1,41 @@
 [
   {
+    "slug": "in-clinic-or-take-home-whitening",
+    "title": "In-Clinic or Take-Home Whitening?",
+    "categories": [
+      "Cosmetic Dentistry"
+    ],
+    "tags": [
+      "Cosmetic Dentistry"
+    ],
+    "date": "2026-12-07",
+    "img": "/images/blog/whitening-coffee-smile.png",
+    "excerpt": "A practical guide to professional in-clinic and take-home teeth whitening for people weighing routine, flexibility and supervision.",
+    "seo_title": "In-Clinic vs Take-Home Teeth Whitening",
+    "seo_description": "Understand in-clinic and take-home teeth whitening, including supervision, routine, sensitivity and questions to ask.",
+    "featured": false,
+    "faq": [
+      {
+        "q": "Is in-clinic whitening better than take-home whitening?",
+        "a": "Neither option suits everyone. In-clinic whitening is carried out during booked visits, while professional take-home whitening uses custom trays and gel according to your dentist's instructions. Your oral health, sensitivity and preferred routine help determine which approach may suit you."
+      },
+      {
+        "q": "Can I whiten my teeth if they are sensitive?",
+        "a": "Whitening may still be considered, but sensitivity should be discussed before treatment. A dentist can assess your teeth and gums, explain suitable options and advise what to do if discomfort develops."
+      },
+      {
+        "q": "Does professional teeth whitening damage enamel?",
+        "a": "Professionally supervised whitening is considered safe when it is appropriately selected and used as instructed. Unsupervised or incorrectly used products may cause sensitivity or gum irritation."
+      },
+      {
+        "q": "Should I have a dental check-up before whitening?",
+        "a": "Yes. A dental assessment can identify concerns that may affect whether whitening is suitable and helps the dentist recommend an appropriate approach."
+      }
+    ],
+    "content_type": "educational",
+    "canonical_url": null
+  },
+  {
     "slug": "dental-implant-bridge-denture-comparison",
     "title": "Dental Implant, Bridge or Denture: A Treatment Comparison",
     "categories": [
