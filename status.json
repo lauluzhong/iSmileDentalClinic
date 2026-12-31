@@ -1,8 +1,6 @@
 {
-  "updated": "2027-01-01 07:01 MYT",
-  "running": [
-    "seo_outcome"
-  ],
+  "updated": "2027-01-01 07:06 MYT",
+  "running": [],
   "jobs": {
     "gbp_reply": {
       "state": "idle",
@@ -17,8 +15,8 @@
       "last": "2026-12-27 06:37 MYT"
     },
     "seo_outcome": {
-      "state": "running",
-      "last": "2026-12-01 07:07 MYT"
+      "state": "idle",
+      "last": "2027-01-01 07:06 MYT"
     },
     "weekly_digest": {
       "state": "idle",
