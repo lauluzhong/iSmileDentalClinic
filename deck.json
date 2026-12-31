@@ -1,39 +1,39 @@
 {
- "generated_myt": "2027-01-01 07:00",
- "generated_at": "2027-01-01T07:00:30+08:00",
+ "generated_myt": "2027-01-01 07:30",
+ "generated_at": "2027-01-01T07:30:18+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 1.4,
   "nproc": 4,
   "load": [
-   3.61,
-   1.17,
-   0.66
+   2.22,
+   0.81,
+   0.7
   ],
-  "cpu_pct": 90.2,
-  "cpu_pct_sample": 75.7,
+  "cpu_pct": 55.5,
+  "cpu_pct_sample": 22.4,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4153,
-   "avail_mb": 3787,
-   "pct": 52.3,
+   "used_mb": 4223,
+   "avail_mb": 3717,
+   "pct": 53.2,
    "swap_total_mb": 2047,
    "swap_used_mb": 0
   },
   "disk": {
    "total_gb": 154.9,
    "used_gb": 59.7,
-   "pct": 38.5
+   "pct": 38.6
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4856441,
+    "age_s": 4858230,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 244842,
+    "age_s": 246631,
     "last_myt": "2026-12-29 11:00 MYT",
     "detail": "asof=TUE 29 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,10 @@
     "snippet_batch"
    ],
    "running": [
-    "seo_outcome",
+    "recall_funnel",
     "social_post"
    ],
-   "status_updated": "2027-01-01 07:00 MYT"
+   "status_updated": "2027-01-01 07:30 MYT"
   },
   "last_clinic_push": "2027-01-01"
  },
@@ -142,18 +142,18 @@
  },
  "seo": {
   "window": [
-   "2026-11-01",
-   "2026-11-30"
+   "2026-12-01",
+   "2026-12-31"
   ],
-  "clicks": 226,
-  "impressions": 14649,
-  "avg_position": 13.8,
-  "nonbrand_clicks": 46,
-  "nonbrand_ctr_pct": 0.51,
-  "organic_sessions": 355,
-  "organic_sessions_mobile": 234,
-  "whatsapp_submit_click": 50,
-  "source": "seo_scorecard_2026-11.json"
+  "clicks": 183,
+  "impressions": 19717,
+  "avg_position": 16.8,
+  "nonbrand_clicks": 22,
+  "nonbrand_ctr_pct": 0.18,
+  "organic_sessions": 274,
+  "organic_sessions_mobile": 174,
+  "whatsapp_submit_click": 34,
+  "source": "seo_scorecard_2026-12.json"
  },
  "reviews": {
   "rating": "4.8",
