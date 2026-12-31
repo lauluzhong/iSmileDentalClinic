@@ -1,6 +1,6 @@
 {
- "generated_myt": "2027-01-01T06:37:10+08:00",
- "as_of": "2026-12-31",
+ "generated_myt": "2027-01-01T07:25:35+08:00",
+ "as_of": "2027-01-01",
  "dedupe": "one person counts once per month per stage. Lead = social/web lead, or a recall/blast recipient who CLICKED (replies not tracked yet). Front desk = carded social/web leads + BTL clickers (on the follow-up list). Booked = a lead who booked within 90 days, credited to that lead's source AND to the month of the lead (cohort), one patient once; btl sent = messages, clicked = unique people who clicked = BTL leads; booked after, not because of. btl.*.booked_after_send = booked after a send with no click (outside the funnel). btl sent/clicked = e10 messages (same source as recall.json). recall.json value.mtd differs on purpose: it counts only matured cohorts (90 days) with production, so a fresh booking shows here first and there later",
  "months": {
   "2026-04": {
@@ -651,10 +651,10 @@
    "btl": {
     "recall": {
      "sent": 343,
-     "clicked": 35,
+     "clicked": 36,
      "replied": null,
-     "leads": 35,
-     "booked_after_send": 75,
+     "leads": 36,
+     "booked_after_send": 77,
      "booked_household": 36,
      "booked_household_30d": 36,
      "came_in": 20
@@ -669,7 +669,7 @@
     "calls": null
    },
    "leads": {
-    "total": 36,
+    "total": 37,
     "by_source": {
      "instagram": 0,
      "facebook": 0,
@@ -677,13 +677,13 @@
      "x": 0,
      "google": 0,
      "web": 0,
-     "recall": 35,
+     "recall": 36,
      "blast": 1,
      "calls": 0
     }
    },
    "handed": {
-    "total": 36,
+    "total": 37,
     "by_source": {
      "instagram": 0,
      "facebook": 0,
@@ -691,7 +691,7 @@
      "x": 0,
      "google": 0,
      "web": 0,
-     "recall": 35,
+     "recall": 36,
      "blast": 1,
      "calls": 0
     }
