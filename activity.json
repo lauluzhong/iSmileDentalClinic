@@ -4,6 +4,13 @@
     {
       "ts": "2027-01-01 19:52 MYT",
       "agent": "analytics",
+      "job": "cash_digest",
+      "event": "finished",
+      "result": "failed"
+    },
+    {
+      "ts": "2027-01-01 19:52 MYT",
+      "agent": "analytics",
       "job": "doctor_view",
       "event": "finished",
       "result": "ok"
@@ -1393,13 +1400,6 @@
       "job": "social_post",
       "event": "finished",
       "result": "ok"
-    },
-    {
-      "ts": "2027-01-01 05:00 MYT",
-      "agent": "analytics",
-      "job": "social_post",
-      "event": "started",
-      "result": ""
     }
   ]
 }
