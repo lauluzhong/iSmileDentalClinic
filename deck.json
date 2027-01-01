@@ -1,22 +1,22 @@
 {
- "generated_myt": "2027-01-01 19:30",
- "generated_at": "2027-01-01T19:30:18+08:00",
+ "generated_myt": "2027-01-01 20:00",
+ "generated_at": "2027-01-01T20:00:17+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 1.9,
   "nproc": 4,
   "load": [
-   2.95,
-   0.98,
-   0.71
+   1.51,
+   0.78,
+   0.69
   ],
-  "cpu_pct": 73.8,
-  "cpu_pct_sample": 4.2,
+  "cpu_pct": 37.8,
+  "cpu_pct_sample": 2.3,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4433,
-   "avail_mb": 3508,
-   "pct": 55.8,
+   "used_mb": 4422,
+   "avail_mb": 3518,
+   "pct": 55.7,
    "swap_total_mb": 2047,
    "swap_used_mb": 0
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4901429,
+    "age_s": 4903228,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 289830,
+    "age_s": 291629,
     "last_myt": "2026-12-29 11:00 MYT",
     "detail": "asof=TUE 29 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -50,14 +50,14 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2027-01-01 19:30 MYT"
+   "status_updated": "2027-01-01 20:00 MYT"
   },
   "last_clinic_push": "2027-01-01"
  },
  "agents": [],
  "finance": {
-  "as_of": "2026-12-31",
-  "generated_myt": "2026-12-31 19:40",
+  "as_of": "2027-01-01",
+  "generated_myt": "2027-01-01 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
   "mtd": null,
   "ytd": {
@@ -163,37 +163,8 @@
   "checked": "2027-01-01"
  },
  "social": {
-  "available": true,
-  "source": "Zernio MCP (Edith's connection)",
-  "as_of": "2027-01-01",
-  "window_days": 30,
-  "accounts": [
-   {
-    "platform": "linkedin",
-    "username": "iSmile Dental Clinic",
-    "display": "iSmile Dental Clinic",
-    "followers": 46.0,
-    "growth_30d": -1.0,
-    "growth_pct_30d": -2.13,
-    "posts_on_platform": null,
-    "last_updated": "2027-01-01T08:38:55.602000Z",
-    "active": true
-   },
-   {
-    "platform": "facebook",
-    "username": "ismile.com.my",
-    "display": "iSmile Dental",
-    "followers": 1523.0,
-    "growth_30d": 0.0,
-    "growth_pct_30d": 0.0,
-    "posts_on_platform": null,
-    "last_updated": "2027-01-01T08:39:27.410000Z",
-    "active": true
-   }
-  ],
-  "instagram_30d": null,
-  "posts_published_via_zernio": 0,
-  "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
+  "available": false,
+  "note": "Zernio call failed: <HTTPError 502: 'Bad Gateway'>"
  },
  "geo": {
   "generated_myt": "2026-12-27 01:30",
