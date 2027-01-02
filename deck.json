@@ -1,22 +1,22 @@
 {
- "generated_myt": "2027-01-02 19:30",
- "generated_at": "2027-01-02T19:30:26+08:00",
+ "generated_myt": "2027-01-02 20:00",
+ "generated_at": "2027-01-02T20:00:18+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 2.9,
   "nproc": 4,
   "load": [
-   1.25,
-   0.57,
-   0.47
+   0.41,
+   0.75,
+   0.76
   ],
-  "cpu_pct": 31.2,
-  "cpu_pct_sample": 5.8,
+  "cpu_pct": 10.2,
+  "cpu_pct_sample": 3.0,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4322,
-   "avail_mb": 3618,
-   "pct": 54.4,
+   "used_mb": 4408,
+   "avail_mb": 3533,
+   "pct": 55.5,
    "swap_total_mb": 2047,
    "swap_used_mb": 0
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 4987838,
+    "age_s": 4989629,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 376238,
+    "age_s": 378030,
     "last_myt": "2026-12-29 11:00 MYT",
     "detail": "asof=TUE 29 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,33 +49,41 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2027-01-02 19:30 MYT"
+   "status_updated": "2027-01-02 20:00 MYT"
   },
   "last_clinic_push": "2027-01-02"
  },
  "agents": [],
  "finance": {
-  "as_of": "2027-01-01",
-  "generated_myt": "2027-01-01 19:40",
+  "as_of": "2027-01-02",
+  "generated_myt": "2027-01-02 19:40",
   "basis": "margin dashboard: true margin = production \u2212 locum est \u2212 lab est \u2212 chair-time burn (RM160/h loaded). Not the statutory P&L.",
-  "mtd": null,
-  "ytd": {
-   "production": 0,
-   "visits": 0,
-   "chair_hours": 0,
+  "mtd": {
+   "production": 2570,
+   "visits": 20,
+   "chair_hours": 11.8,
    "lab_est": 0,
-   "locum_est": 0,
-   "burn_loaded": 0,
-   "true_margin": 0,
-   "months": [],
+   "locum_est": 1115,
+   "burn_loaded": 1893,
+   "true_margin": -438,
+   "months": [
+    "2027-01"
+   ]
+  },
+  "ytd": {
+   "production": 2570,
+   "visits": 20,
+   "chair_hours": 11.8,
+   "lab_est": 0,
+   "locum_est": 1115,
+   "burn_loaded": 1893,
+   "true_margin": -438,
+   "months": [
+    "2027-01"
+   ],
    "year": "2027"
   },
   "months": [
-   {
-    "month": "2025-12",
-    "production": 311760,
-    "true_margin": 115141
-   },
    {
     "month": "2026-01",
     "production": 221890,
@@ -135,9 +143,226 @@
     "month": "2026-12",
     "production": 367740,
     "true_margin": 118932
+   },
+   {
+    "month": "2027-01",
+    "production": 2570,
+    "true_margin": -438
    }
   ],
-  "pnl": null
+  "pnl": {
+   "basis": "Hybrid: months closed by the accountant are their actual income statement (every line, incl. revenue; locum reclassified to direct cost). Later months are estimates on a PRODUCTION basis: revenue = OpenDent production; locum + lab as in the margin dashboard; materials at the FY2026 model driver; fixed cost and depreciation from the FY2026 model v6 (27 Aug 2026). Dr Ong is salaried (inside Director remuneration).",
+   "year": "2027",
+   "as_of": "2027-01-02",
+   "ytd": {
+    "month": "2027-01",
+    "basis": "estimate",
+    "revenue": 2570,
+    "direct": {
+     "locum": 1115,
+     "lab": 0,
+     "materials": 267,
+     "total": 1382
+    },
+    "gross_profit": 1188,
+    "fixed": {
+     "staff": 45528,
+     "director": 28316,
+     "owner_salary": 12500,
+     "premises": 14394,
+     "other_opex": 6217,
+     "total": 106955
+    },
+    "one_off": {
+     "jia_yin": 452,
+     "total": 452
+    },
+    "ebitda": -106219,
+    "below": {
+     "depreciation": 27802,
+     "hp_interest": 2375,
+     "total": 30177
+    },
+    "net_profit": -136396,
+    "months": [
+     "2027-01"
+    ],
+    "actual_months": [],
+    "estimate_months": [
+     "2027-01"
+    ]
+   },
+   "actual_through": null,
+   "projected": {
+    "month": "2027-01",
+    "basis": "projection",
+    "revenue": 3827511,
+    "direct": {
+     "locum": 1381514,
+     "lab": 412275,
+     "materials": 398065,
+     "total": 2191854
+    },
+    "gross_profit": 1635657,
+    "fixed": {
+     "staff": 498726,
+     "director": 339792,
+     "owner_salary": 150000,
+     "premises": 172728,
+     "other_opex": 74604,
+     "total": 1235850
+    },
+    "one_off": {
+     "jia_yin": 21452,
+     "total": 53096,
+     "estimate_allowance": 31644
+    },
+    "ebitda": 346711,
+    "below": {
+     "depreciation": 249886,
+     "hp_interest": 28500,
+     "total": 278386
+    },
+    "net_profit": 68325,
+    "months_detail": [
+     {
+      "month": "2027-01",
+      "basis": "projection",
+      "revenue": 302363,
+      "ebitda": 21888,
+      "net_profit": -8289
+     },
+     {
+      "month": "2027-02",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 22987,
+      "net_profit": -6564
+     },
+     {
+      "month": "2027-03",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 22987,
+      "net_profit": -6505
+     },
+     {
+      "month": "2027-04",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 28277,
+      "net_profit": -1208
+     },
+     {
+      "month": "2027-05",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14359
+     },
+     {
+      "month": "2027-06",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14444
+     },
+     {
+      "month": "2027-07",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14445
+     },
+     {
+      "month": "2027-08",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14494
+     },
+     {
+      "month": "2027-09",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14656
+     },
+     {
+      "month": "2027-10",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14656
+     },
+     {
+      "month": "2027-11",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 14657
+     },
+     {
+      "month": "2027-12",
+      "basis": "projection",
+      "revenue": 320468,
+      "ebitda": 35277,
+      "net_profit": 20824
+     }
+    ],
+    "method": "YTD actual + 11.9 remaining months at the last-3-complete-month production run-rate (RM320,468/mo); locum 36.1% and lab 10.8% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config. Less an allowance of RM2,637 per estimated month, because the estimates ran above the accountant's figures on the 12 closed months tested.",
+    "runrate_revenue_month": 320468,
+    "remaining_months": 11.94
+   },
+   "months": [
+    {
+     "month": "2027-01",
+     "basis": "estimate",
+     "revenue": 2570,
+     "direct": {
+      "locum": 1115,
+      "lab": 0,
+      "materials": 267,
+      "total": 1382
+     },
+     "gross_profit": 1188,
+     "fixed": {
+      "staff": 45528,
+      "director": 28316,
+      "owner_salary": 12500,
+      "premises": 14394,
+      "other_opex": 6217,
+      "total": 106955
+     },
+     "one_off": {
+      "jia_yin": 452,
+      "total": 452
+     },
+     "ebitda": -106219,
+     "below": {
+      "depreciation": 27802,
+      "hp_interest": 2375,
+      "total": 30177
+     },
+     "net_profit": -136396
+    }
+   ],
+   "config_source": "FY2026 Projection Refresh 2026-08-27.md (model v6, Financials/00_Models & Analysis): staff 41,674 (Apr-26 actual run-rate) \u00b7 director remuneration 28,316 \u00b7 owner salary 12,500 from Aug-26 \u00b7 premises & utilities 14,394 \u00b7 other operating 6,217 \u00b7 depreciation 27,397 (FY2026 328,760/12) \u00b7 HP interest 2,375 (TTM).",
+   "known_gap": "config/pnl.json (the day digest / By-day tab) still charges overhead 88,012 + depreciation 29,810 from the June model \u2014 it has NO owner salary. This file is the v6 base; the two were deliberately not reconciled here (owner decision pending, see _context finance page).",
+   "one_off_source": "Mirrors the owner's Google Sheet (Model v6) 'STRATEGIC SPEND' block, rows 102\u2013114, last matched 23 Dec 2026. Taken off before EBITDA, as the Sheet's 'ALL-IN EBITDA (cash view)' does, so capex is counted as cash in the month paid. In accountant-closed months only capex lines apply (opex one-offs are already in the accountant's expense lines). When the Sheet changes, update this list by hand.",
+   "one_off_labels": {
+    "bonus": "Staff bonus (paid July)",
+    "legal": "Legal fees (Lydia)",
+    "jia_yin": "Dr Jia Yin, top-up to RM7k guarantee",
+    "marketing": "Marketing trial (paid reels)",
+    "migration_blast": "OpenDent migration & WhatsApp blast",
+    "hrms": "HRMS payroll software (annual)",
+    "codecapsule": "CodeCapsule integration",
+    "autocount": "AutoCount software",
+    "hardware": "Hardware upgrade",
+    "estimate_allowance": "Allowance: estimates run high (projection only)"
+   }
+  }
  },
  "seo": {
   "window": [
