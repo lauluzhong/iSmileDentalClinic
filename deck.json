@@ -1,39 +1,39 @@
 {
- "generated_myt": "2027-01-03 02:31",
- "generated_at": "2027-01-03T02:31:10+08:00",
+ "generated_myt": "2027-01-03 03:00",
+ "generated_at": "2027-01-03T03:00:13+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 3.2,
   "nproc": 4,
   "load": [
-   30.25,
-   14.74,
-   11.11
+   1.45,
+   0.7,
+   2.17
   ],
-  "cpu_pct": 100.0,
-  "cpu_pct_sample": 28.2,
+  "cpu_pct": 36.2,
+  "cpu_pct_sample": 4.4,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 7095,
-   "avail_mb": 845,
-   "pct": 89.3,
+   "used_mb": 6972,
+   "avail_mb": 968,
+   "pct": 87.8,
    "swap_total_mb": 2047,
-   "swap_used_mb": 2044
+   "swap_used_mb": 2047
   },
   "disk": {
    "total_gb": 154.9,
-   "used_gb": 60.5,
+   "used_gb": 60.3,
    "pct": 39.0
   },
   "gateway_ok": true,
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 5013081,
+    "age_s": 5014825,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 401482,
+    "age_s": 403226,
     "last_myt": "2026-12-29 11:00 MYT",
     "detail": "asof=TUE 29 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -47,10 +47,9 @@
     "snippet_batch"
    ],
    "running": [
-    "geo_visibility",
     "social_post"
    ],
-   "status_updated": "2027-01-03 02:31 MYT"
+   "status_updated": "2027-01-03 03:00 MYT"
   },
   "last_clinic_push": "2027-01-02"
  },
@@ -421,21 +420,21 @@
   "note": "Instagram @ismiledentalclinicmy is connected through Zernio. Posts published outside Zernio are not counted in posts_published_via_zernio."
  },
  "geo": {
-  "generated_myt": "2026-12-27 01:30",
-  "generated_at": "2026-12-27T01:30:18+08:00",
+  "generated_myt": "2027-01-03 01:30",
+  "generated_at": "2027-01-03T01:30:25+08:00",
   "ai_referrals": {
    "available": true,
    "window": [
-    "2026-11-29",
-    "2026-12-26"
+    "2026-12-06",
+    "2027-01-02"
    ],
-   "sessions": 7,
+   "sessions": 11,
    "sessions_prev": 3,
-   "all_sessions": 749,
+   "all_sessions": 773,
    "by_source": [
     {
      "source": "chatgpt.com",
-     "sessions": 7
+     "sessions": 11
     }
    ]
   },
@@ -493,15 +492,15 @@
   "panel": {
    "available": true,
    "engine": "ChatGPT subscription (gpt-5.6-luna, blank agent) + web search",
-   "asked": 19,
-   "failed": 1,
-   "mentioned": 6,
-   "cited_own_site": 6,
-   "mention_rate_pct": 31.6,
+   "asked": 20,
+   "failed": 0,
+   "mentioned": 1,
+   "cited_own_site": 1,
+   "mention_rate_pct": 5.0,
    "by_theme": {
     "family": {
      "asked": 3,
-     "mentioned": 3
+     "mentioned": 1
     },
     "children": {
      "asked": 2,
@@ -525,52 +524,52 @@
     },
     "urgent": {
      "asked": 1,
-     "mentioned": 1
+     "mentioned": 0
     },
     "priority": {
-     "asked": 4,
-     "mentioned": 2
+     "asked": 5,
+     "mentioned": 0
     }
    },
    "top_cited_domains": [
     {
      "domain": "google.com",
-     "questions": 19
-    },
-    {
-     "domain": "ismile.com.my",
-     "questions": 6
-    },
-    {
-     "domain": "bunnydentalclinic.com",
-     "questions": 5
+     "questions": 20
     },
     {
      "domain": "uptowndental.com.my",
      "questions": 5
     },
     {
-     "domain": "biosmiledental.com.my",
+     "domain": "dentistinpj.com",
      "questions": 3
+    },
+    {
+     "domain": "tooth-family.com",
+     "questions": 2
     },
     {
      "domain": "littlegigidental.com",
-     "questions": 3
-    },
-    {
-     "domain": "mdentalclinic.my",
      "questions": 2
     },
     {
-     "domain": "claritydentalclinic.com",
+     "domain": "dzuldental.com",
      "questions": 2
     },
     {
-     "domain": "dentistinpj.com",
+     "domain": "parkhilldental.com.my",
      "questions": 2
     },
     {
-     "domain": "vdental.com.my",
+     "domain": "whitezonedental.com",
+     "questions": 2
+    },
+    {
+     "domain": "biosmiledental.com.my",
+     "questions": 2
+    },
+    {
+     "domain": "smilegramdental.com",
      "questions": 2
     }
    ],
@@ -589,8 +588,8 @@
      "theme": "family",
      "q": "Which dental clinics near Damansara Utama or SS22 in PJ are good for a routine check-up and cleaning?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
@@ -598,8 +597,8 @@
      "theme": "family",
      "q": "I want one dental clinic in Petaling Jaya that can look after my whole family, from kids to grandparents. Where should I go?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
@@ -609,9 +608,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "BioSmile Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "children-2",
@@ -620,9 +617,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "BioSmile Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "braces-1",
@@ -651,7 +646,9 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": []
+     "competitors_named": [
+      "Parkhill Dental (Damansara)"
+     ]
     },
     {
      "id": "implants-1",
@@ -660,9 +657,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "V Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "implants-2",
@@ -671,10 +666,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "The Arc Dental (Damansara Uptown)",
-      "Luxe Dental (Damansara Uptown)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "cosmetic-1",
@@ -683,9 +675,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "V Dental (SS2)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "cosmetic-2",
@@ -694,9 +684,7 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": [
-      "Luxe Dental (Damansara Uptown)"
-     ]
+     "competitors_named": []
     },
     {
      "id": "airway-1",
@@ -705,7 +693,9 @@
      "ok": true,
      "mentioned": false,
      "cited_own_site": false,
-     "competitors_named": []
+     "competitors_named": [
+      "BioSmile Dental (SS2)"
+     ]
     },
     {
      "id": "airway-2",
@@ -721,8 +711,8 @@
      "theme": "urgent",
      "q": "I have a bad toothache. Which dental clinic in Damansara Jaya or nearby in PJ can see me quickly?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
@@ -739,8 +729,8 @@
      "theme": "priority",
      "q": "Which children's dentist in Damansara Jaya would you recommend?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": []
     },
     {
@@ -748,8 +738,8 @@
      "theme": "priority",
      "q": "Where can I take my elderly parents to a dentist in PJ?",
      "ok": true,
-     "mentioned": true,
-     "cited_own_site": true,
+     "mentioned": false,
+     "cited_own_site": false,
      "competitors_named": [
       "BioSmile Dental (SS2)"
      ]
@@ -758,10 +748,10 @@
      "id": "priority-4",
      "theme": "priority",
      "q": "Where can I get dentures in Petaling Jaya?",
-     "ok": false,
-     "mentioned": null,
-     "cited_own_site": null,
-     "competitors_named": null
+     "ok": true,
+     "mentioned": false,
+     "cited_own_site": false,
+     "competitors_named": []
     },
     {
      "id": "priority-5",
@@ -874,6 +864,12 @@
     "mention_rate_pct": 31.6,
     "mentioned": 6,
     "asked": 19
+   },
+   {
+    "date": "2027-01-03",
+    "mention_rate_pct": 5.0,
+    "mentioned": 1,
+    "asked": 20
    }
   ]
  }
