@@ -1,77 +1,57 @@
 {
-  "as_of": "2026-12-31",
-  "mode": "eod",
+  "as_of": "2027-01-02",
+  "mode": "midday",
   "fresh": true,
-  "generated_myt": "2026-12-31 19:50",
-  "source_max_paydate": "2026-12-31",
-  "source_max_procdate": "2026-12-31",
+  "generated_myt": "2027-01-02 12:05",
+  "source_max_paydate": "2027-01-02",
+  "source_max_procdate": "2027-01-02",
   "today": {
-    "collected": 3470.0,
-    "produced": 4010.0,
-    "patients_seen": 18,
+    "collected": 1200.0,
+    "produced": 1320.0,
+    "patients_seen": 7,
     "new_patients": 0,
     "by_paytype": {
-      "Credit Card": 3100.0,
-      "PBB QR": 250.0,
-      "Cash": 120.0
+      "Credit Card": 1200.0
     }
   },
   "mtd": {
-    "collected": 372302.5,
-    "produced": 367740.0,
-    "trading_days": 25,
-    "avg_per_trading_day": 14892.1,
-    "run_rate_26d": 387194.6,
+    "collected": 1200.0,
+    "produced": 1320.0,
+    "trading_days": 1,
+    "avg_per_trading_day": 1200.0,
+    "run_rate_26d": 31200.0,
     "by_paytype": {
-      "Credit Card": 329834.5,
-      "Internet Banking": 25540.0,
-      "PBB QR": 8568.0,
-      "Cash": 8360.0
+      "Credit Card": 1200.0
     }
   },
-  "booked_next_14d": 293,
+  "booked_next_14d": 316,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 154,
-      "booked_min": 7590,
+      "appts": 174,
+      "booked_min": 8940,
       "capacity_min": 11120,
-      "pct": 68.25539568345323
+      "pct": 80.39568345323741
     },
     "next_14d": {
       "days": 14,
-      "appts": 289,
-      "booked_min": 14760,
+      "appts": 294,
+      "booked_min": 15540,
       "capacity_min": 22240,
-      "pct": 66.36690647482014
+      "pct": 69.87410071942446
     }
   },
   "doctors_worked": {
     "count": 3,
     "abbrs": [
+      "Amy",
       "Azeli",
-      "Jean",
       "Mah"
     ]
   },
-  "utilization": {
-    "chair_minutes": 820,
-    "operatories": 4,
-    "open_minutes": 480,
-    "capacity_minutes": 1920,
-    "pct": 42.7
-  },
+  "utilization": null,
   "pnl": {
-    "locum_est": 1501,
-    "lab_est": 56,
-    "materials_est": 417.04,
-    "gp": 2035.96,
-    "overhead_day": 3965.42,
-    "ebitda_day": -1929.46,
-    "depreciation_day": 1145.08,
-    "net_day": -3074.54,
-    "visits_matched": 23,
-    "available": true,
-    "produced": 4010.0
+    "available": false,
+    "reason": "n/a (midday)"
   }
 }
