@@ -1,22 +1,22 @@
 {
- "generated_myt": "2027-01-02 23:30",
- "generated_at": "2027-01-02T23:30:22+08:00",
+ "generated_myt": "2027-01-03 00:00",
+ "generated_at": "2027-01-03T00:00:16+08:00",
  "vps": {
   "hostname": "vmi3374460",
   "uptime_days": 3.1,
   "nproc": 4,
   "load": [
-   0.43,
-   0.47,
-   0.55
+   1.37,
+   0.73,
+   0.65
   ],
-  "cpu_pct": 10.8,
-  "cpu_pct_sample": 1.9,
+  "cpu_pct": 34.2,
+  "cpu_pct_sample": 2.4,
   "mem": {
    "total_mb": 7941,
-   "used_mb": 4388,
-   "avail_mb": 3552,
-   "pct": 55.3,
+   "used_mb": 4413,
+   "avail_mb": 3527,
+   "pct": 55.6,
    "swap_total_mb": 2047,
    "swap_used_mb": 0
   },
@@ -29,11 +29,11 @@
   "bridge_ok": true,
   "pollers": {
    "review_approvals": {
-    "age_s": 5002233,
+    "age_s": 5004027,
     "last_myt": "2026-11-06 02:00 MYT"
    },
    "hq_publish": {
-    "age_s": 390634,
+    "age_s": 392428,
     "last_myt": "2026-12-29 11:00 MYT",
     "detail": "asof=TUE 29 DEC 2026 streams=46 sideboard=19 decisions=1 archive=13"
    }
@@ -49,7 +49,7 @@
    "running": [
     "social_post"
    ],
-   "status_updated": "2027-01-02 23:30 MYT"
+   "status_updated": "2027-01-03 00:00 MYT"
   },
   "last_clinic_push": "2027-01-02"
  },
@@ -174,16 +174,16 @@
      "total": 106955
     },
     "one_off": {
-     "jia_yin": 452,
-     "total": 452
+     "jia_yin": 677,
+     "total": 677
     },
-    "ebitda": -106219,
+    "ebitda": -106445,
     "below": {
      "depreciation": 27802,
      "hp_interest": 2375,
      "total": 30177
     },
-    "net_profit": -136396,
+    "net_profit": -136622,
     "months": [
      "2027-01"
     ],
@@ -196,14 +196,14 @@
    "projected": {
     "month": "2027-01",
     "basis": "projection",
-    "revenue": 3827511,
+    "revenue": 3817173,
     "direct": {
-     "locum": 1381514,
-     "lab": 412275,
-     "materials": 398065,
-     "total": 2191854
+     "locum": 1377783,
+     "lab": 411161,
+     "materials": 396990,
+     "total": 2185934
     },
-    "gross_profit": 1635657,
+    "gross_profit": 1631240,
     "fixed": {
      "staff": 498726,
      "director": 339792,
@@ -213,24 +213,24 @@
      "total": 1235850
     },
     "one_off": {
-     "jia_yin": 21452,
-     "total": 53096,
+     "jia_yin": 21677,
+     "total": 53321,
      "estimate_allowance": 31644
     },
-    "ebitda": 346711,
+    "ebitda": 342068,
     "below": {
      "depreciation": 249886,
      "hp_interest": 28500,
      "total": 278386
     },
-    "net_profit": 68325,
+    "net_profit": 63682,
     "months_detail": [
      {
       "month": "2027-01",
       "basis": "projection",
-      "revenue": 302363,
-      "ebitda": 21888,
-      "net_profit": -8289
+      "revenue": 292025,
+      "ebitda": 17245,
+      "net_profit": -12932
      },
      {
       "month": "2027-02",
@@ -312,7 +312,7 @@
     ],
     "method": "YTD actual + 11.9 remaining months at the last-3-complete-month production run-rate (RM320,468/mo); locum 36.1% and lab 10.8% of revenue (run-rate months, work-done basis), materials 10.4% (model driver), fixed lines per config. Less an allowance of RM2,637 per estimated month, because the estimates ran above the accountant's figures on the 12 closed months tested.",
     "runrate_revenue_month": 320468,
-    "remaining_months": 11.94
+    "remaining_months": 11.9
    },
    "months": [
     {
@@ -335,16 +335,16 @@
       "total": 106955
      },
      "one_off": {
-      "jia_yin": 452,
-      "total": 452
+      "jia_yin": 677,
+      "total": 677
      },
-     "ebitda": -106219,
+     "ebitda": -106445,
      "below": {
       "depreciation": 27802,
       "hp_interest": 2375,
       "total": 30177
      },
-     "net_profit": -136396
+     "net_profit": -136622
     }
    ],
    "config_source": "FY2026 Projection Refresh 2026-08-27.md (model v6, Financials/00_Models & Analysis): staff 41,674 (Apr-26 actual run-rate) \u00b7 director remuneration 28,316 \u00b7 owner salary 12,500 from Aug-26 \u00b7 premises & utilities 14,394 \u00b7 other operating 6,217 \u00b7 depreciation 27,397 (FY2026 328,760/12) \u00b7 HP interest 2,375 (TTM).",
