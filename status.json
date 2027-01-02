@@ -1,6 +1,7 @@
 {
-  "updated": "2027-01-03 02:17 MYT",
+  "updated": "2027-01-03 02:30 MYT",
   "running": [
+    "deck_stats",
     "geo_visibility"
   ],
   "jobs": {
@@ -49,7 +50,7 @@
       "last": "2027-01-02 08:20 MYT"
     },
     "deck_stats": {
-      "state": "idle",
+      "state": "running",
       "last": "2027-01-03 02:01 MYT"
     },
     "seo_geo_audit": {
