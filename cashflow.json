@@ -1,44 +1,46 @@
 {
   "as_of": "2027-01-02",
-  "mode": "midday",
+  "mode": "eod",
   "fresh": true,
-  "generated_myt": "2027-01-02 12:05",
+  "generated_myt": "2027-01-02 19:50",
   "source_max_paydate": "2027-01-02",
   "source_max_procdate": "2027-01-02",
   "today": {
-    "collected": 1200.0,
-    "produced": 1320.0,
-    "patients_seen": 7,
+    "collected": 3720.0,
+    "produced": 2570.0,
+    "patients_seen": 20,
     "new_patients": 0,
     "by_paytype": {
-      "Credit Card": 1200.0
+      "Credit Card": 3500.0,
+      "Cash": 220.0
     }
   },
   "mtd": {
-    "collected": 1200.0,
-    "produced": 1320.0,
+    "collected": 3720.0,
+    "produced": 2570.0,
     "trading_days": 1,
-    "avg_per_trading_day": 1200.0,
-    "run_rate_26d": 31200.0,
+    "avg_per_trading_day": 3720.0,
+    "run_rate_26d": 96720.0,
     "by_paytype": {
-      "Credit Card": 1200.0
+      "Credit Card": 3500.0,
+      "Cash": 220.0
     }
   },
-  "booked_next_14d": 316,
+  "booked_next_14d": 309,
   "forward_book": {
     "next_7d": {
       "days": 7,
-      "appts": 174,
-      "booked_min": 8940,
+      "appts": 176,
+      "booked_min": 8920,
       "capacity_min": 11120,
-      "pct": 80.39568345323741
+      "pct": 80.2158273381295
     },
     "next_14d": {
       "days": 14,
-      "appts": 294,
-      "booked_min": 15540,
+      "appts": 302,
+      "booked_min": 15820,
       "capacity_min": 22240,
-      "pct": 69.87410071942446
+      "pct": 71.13309352517986
     }
   },
   "doctors_worked": {
@@ -49,9 +51,24 @@
       "Mah"
     ]
   },
-  "utilization": null,
+  "utilization": {
+    "chair_minutes": 700,
+    "operatories": 4,
+    "open_minutes": 480,
+    "capacity_minutes": 1520,
+    "pct": 46.1
+  },
   "pnl": {
-    "available": false,
-    "reason": "n/a (midday)"
+    "locum_est": 1115,
+    "lab_est": 0,
+    "materials_est": 267.28,
+    "gp": 1187.72,
+    "overhead_day": 3965.42,
+    "ebitda_day": -2777.7,
+    "depreciation_day": 1145.08,
+    "net_day": -3922.78,
+    "visits_matched": 20,
+    "available": true,
+    "produced": 2570.0
   }
 }
